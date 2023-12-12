@@ -1,6 +1,6 @@
 - The repository includes a UI built using [Avalonia UI](https://www.avaloniaui.net/):
 
-![UI](Diagrams/ui-screenshot.png)
+![UI](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/ui-screenshot.png)
 
 ### Tracking Menu
 
