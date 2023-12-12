@@ -1,4 +1,3 @@
-
 - The UI application includes integration with the AirLabs public APIs for aircraft details lookup:
 
 [AirLabs API Documentation](https://airlabs.co/docs/)
@@ -12,7 +11,7 @@
 | ApplicationSettings | ApiEndpoints   | A list of endpoint definitions, each containing the endpoint type, service and endpoint URL |
 | ApplicationSettings | ApiServiceKeys | A list of entries mapping each service to the API key needed to access that service         |
 
-#### ApiEndpoint Definitions
+## ApiEndpoint Definitions
 
 - An example API endpoint definition is shown below:
 
@@ -34,7 +33,7 @@
 
 - Currently, only the AirLabs APIs are supported
 
-#### ApiServiceKey Definitions
+## ApiServiceKey Definitions
 
 - An example key definition for a service is shown below:
 
