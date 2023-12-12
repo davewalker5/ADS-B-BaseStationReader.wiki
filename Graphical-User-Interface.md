@@ -2,13 +2,13 @@
 
 ![UI](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/ui-screenshot.png)
 
-### Tracking Menu
+## Tracking Menu
 
 - The tracking menu is only available when the "Live View" or "Map View" tabs are selected
 - To start live tracking, select the "Start live tracking" option on this menu
 - To stop live tracking, select the "Stop live tracking" option on this menu
 
-#### Tracking Filters
+### Tracking Filters
 
 - To filter the live tracking view, make sure the application is currently tracking
 - Open the "Tracking Filters" dialog (Tracking > Filters)
@@ -19,7 +19,7 @@
 - To clear the live tracking filters, make sure the application is currently tracking
 - Select "Clear filters"on the Tracking Menu
 
-#### Aircraft Details Lookup
+### Aircraft Details Lookup
 
 - To look-up aircraft details from the Live View or Database Search, click on the row containing the aircraft of interest
 - The aircraft lookup dialog will be displayed, pre-populated with the aircraft address, and the lookup will be completed automatically:
@@ -30,7 +30,7 @@
 - The same dialog is opened, but with no details pre-populated
 - Enter the aircraft's ICAO address and click on the "Lookup" button to perform the lookup
 
-#### Tracking Options
+### Tracking Options
 
 - To view/edit the tracking options, make sure the application is not currently tracking
 - Open the "Tracking Options" dialog (Tracking > Options)
@@ -38,7 +38,7 @@
 
 <img src="https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/tracking-options.png" alt="Tracking Options" width="500">
 
-### Database Menu
+## Database Menu
 
 - The database menu is only available when the "Database Search" tab is selected
 - To search the database, select the "Search" option from the "Database" menu
