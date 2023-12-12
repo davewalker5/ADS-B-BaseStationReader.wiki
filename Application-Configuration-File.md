@@ -1,6 +1,6 @@
 - The console and GUI applications use a common configuration file format, described in this section
 
-### General Settings and Database Connection String
+## General Settings and Database Connection String
 
 - The appsettings.json file in the console application project contains the following keys for controlling the application:
 
@@ -30,7 +30,7 @@
 
 - Values may also be passed using the indicated command line arguments, in which case the values are first read from the configuration file and then any values specified on the command line are then applied
 
-### Column Definitions
+## Column Definitions
 
 - The Columns property in the ApplicationSettings section of the file contains a list of column definitions:
 
@@ -81,7 +81,7 @@
 | TrackedAircraftGrid | Live view only                            |
 | DatabaseGrid        | Database search results only              |
 
-### Row Limits and Column Control
+## Row Limits and Column Control
 
 - The maximum row limit and custom column control are intended to support running the application on small screens
 - The following shows the console application running on a Raspberry Pi with 3.5" LCD screen:
