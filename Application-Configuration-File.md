@@ -6,7 +6,7 @@
 
 | Section             | Key                 | Command Line        | Short Name | Purpose                                                                                                           |
 | ------------------- | ------------------- | ------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| ApplicationSettings | Host                | --host              | -h         | Host the reader connects to for reading messages                                                                  |
+| ApplicationSettings | Host                | --host              | -ho         | Host the reader connects to for reading messages                                                                  |
 | ApplicationSettings | Port                | --port              | -p         | Port the reader connects to for reading messages                                                                  |
 | ApplicationSettings | SocketReadTimeout   | --read-timout       | -t         | Timeout, in ms, for read operations on the message stream                                                         |
 | ApplicationSettings | ApplicationTimeout  | --app-timeout       | -a         | Timeout (ms) after which the terminal application will quit if no messages are recieved                           |
