@@ -4,30 +4,33 @@
 
 - The appsettings.json file in the console application project contains the following keys for controlling the application:
 
-| Section             | Key                 | Command Line        | Short Name | Purpose                                                                                                           |
-| ------------------- | ------------------- | ------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| ApplicationSettings | Host                | --host              | -ho         | Host the reader connects to for reading messages                                                                  |
-| ApplicationSettings | Port                | --port              | -p         | Port the reader connects to for reading messages                                                                  |
-| ApplicationSettings | SocketReadTimeout   | --read-timout       | -t         | Timeout, in ms, for read operations on the message stream                                                         |
-| ApplicationSettings | ApplicationTimeout  | --app-timeout       | -a         | Timeout (ms) after which the terminal application will quit if no messages are recieved                           |
-| ApplicationSettings | RestartOnTimeout    | --auto-restart      | -ar        | Automatically restart the tracker after a timeout                                                                 |
-| ApplicationSettings | TimeToRecent        | --recent            | -r         | Threshold, in ms, after the most recent message at which an aircraft is considered "recent" (see states, below)   |
-| ApplicationSettings | TimeToStale         | --stale             | -s         | Threshold, in ms, after the most recent message at which an aircraft is considered "stale" (see states, below)    |
-| ApplicationSettings | TimeToRemoval       | --remove            | -x         | Threshold, in ms, after the most recent message at which an aircraft is removed from tracking (see states, below) |
-| ApplicationSettings | TimeToLock          | --lock              | -k         | Threshold, in ms, after which an active aircraft record is locked, having received no updates                     |
-| ApplicationSettings | LogFile             | --log-file          | -l         | Path and name of the log file. If this is blank, no log file is created                                           |
-| ApplicationSettings | MinimumLogLevel     | --log-level         | -ll        | Minimum message severity to log (Debug, Info, Warning or Error)                                                   |
-| ApplicationSettings | EnableSqlWriter     | --enable-sql-writer | -w         | Set to true to enable the SQL writer or false to disable it                                                       |
-| ApplicationSettings | WriterInterval      | --writer-interval   | -i         | Interval, in ms, at which the writer writes batches of changes from the queue to the database                     |
-| ApplicationSettings | WriterBatchSize     | --writer-batch-size | -b         | Maximum number of changes to consider on each WriterInterval                                                      |
-| ApplicationSettings | RefreshInterval     | --ui-interval       | -b         | GUI live view refresh interval (ms)                                                                               |
-| ApplicationSettings | MaximumRows         | --max-rows          | -m         | Maximum rows in the live table view at any one time or 0 for unlimited rows                                       |
-| ApplicationSettings | ReceiverLatitude    | --latitude          | -la        | Receiver latitude, used in aircraft distance calculations                                                         |
-| ApplicationSettings | ReceiverLongitude   | --longitude         | -lo        | Receiver longitude, used in aircraft distance calculations                                                        |
-| ApplicationSettings | Columns             | -                   | -          | Set of column definitions for columns to be included in the output                                                |
-| ApplicationSettings | ApiEndpoints        | -                   | -          | Set of endpoint definitions for external APIs (GUI only)                                                          |
-| ApplicationSettings | ApiServiceKeys      | -                   | -          | Set of API key definitions for external APIs (GUI only)                                                           |
-| ConnectionStrings   | BaseStationReaderDB | -                   | -          | SQLite connection string for the database                                                                         |
+| Section             | Key                    | Command Line        | Short Name | Purpose                                                                                                           |
+| ------------------- | ---------------------- | ------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| ApplicationSettings | Host                   | --host              | -ho        | Host the reader connects to for reading messages                                                                  |
+| ApplicationSettings | Port                   | --port              | -p         | Port the reader connects to for reading messages                                                                  |
+| ApplicationSettings | SocketReadTimeout      | --read-timout       | -t         | Timeout, in ms, for read operations on the message stream                                                         |
+| ApplicationSettings | ApplicationTimeout     | --app-timeout       | -a         | Timeout (ms) after which the terminal application will quit if no messages are recieved                           |
+| ApplicationSettings | RestartOnTimeout       | --auto-restart      | -ar        | Automatically restart the tracker after a timeout                                                                 |
+| ApplicationSettings | TimeToRecent           | --recent            | -r         | Threshold, in ms, after the most recent message at which an aircraft is considered "recent" (see states, below)   |
+| ApplicationSettings | TimeToStale            | --stale             | -s         | Threshold, in ms, after the most recent message at which an aircraft is considered "stale" (see states, below)    |
+| ApplicationSettings | TimeToRemoval          | --remove            | -x         | Threshold, in ms, after the most recent message at which an aircraft is removed from tracking (see states, below) |
+| ApplicationSettings | TimeToLock             | --lock              | -k         | Threshold, in ms, after which an active aircraft record is locked, having received no updates                     |
+| ApplicationSettings | LogFile                | --log-file          | -l         | Path and name of the log file. If this is blank, no log file is created                                           |
+| ApplicationSettings | MinimumLogLevel        | --log-level         | -ll        | Minimum message severity to log (Debug, Info, Warning or Error)                                                   |
+| ApplicationSettings | EnableSqlWriter        | --enable-sql-writer | -w         | Set to true to enable the SQL writer or false to disable it                                                       |
+| ApplicationSettings | WriterInterval         | --writer-interval   | -i         | Interval, in ms, at which the writer writes batches of changes from the queue to the database                     |
+| ApplicationSettings | WriterBatchSize        | --writer-batch-size | -b         | Maximum number of changes to consider on each WriterInterval                                                      |
+| ApplicationSettings | RefreshInterval        | --ui-interval       | -b         | GUI live view refresh interval (ms)                                                                               |
+| ApplicationSettings | MaximumRows            | --max-rows          | -m         | Maximum rows in the live table view at any one time or 0 for unlimited rows                                       |
+| ApplicationSettings | ReceiverLatitude       | --latitude          | -la        | Receiver latitude, used in aircraft distance calculations                                                         |
+| ApplicationSettings | ReceiverLongitude      | --longitude         | -lo        | Receiver longitude, used in aircraft distance calculations                                                        |
+| ApplicationSettings | MaximumTrackedDistance | --max-distance      | -md        | Maximum distance (Nm) at which an aircraft will be tracked                                                        |  |
+| ApplicationSettings | MaximumTrackedAltitude | --max-altitude      | -ma        | Maximum altitude (ft) at which an aircraft will be tracked                                                        |  |
+| ApplicationSettings | TrackedBehaviours      | --behaviours        | -b         | A comma-separated list of one or more aircraft behaviours to track from Climbing, Descending and LevelFlight      |  |
+| ApplicationSettings | Columns                | -                   | -          | Set of column definitions for columns to be included in the output                                                |
+| ApplicationSettings | ApiEndpoints           | -                   | -          | Set of endpoint definitions for external APIs (GUI only)                                                          |
+| ApplicationSettings | ApiServiceKeys         | -                   | -          | Set of API key definitions for external APIs (GUI only)                                                           |
+| ConnectionStrings   | BaseStationReaderDB    | -                   | -          | SQLite connection string for the database                                                                         |
 
 - Values may also be passed using the indicated command line arguments, in which case the values are first read from the configuration file and then any values specified on the command line are then applied
 
