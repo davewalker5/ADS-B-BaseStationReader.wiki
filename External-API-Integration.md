@@ -21,7 +21,7 @@
 | Fleets         | https://airlabs.co/docs/fleets   |
 | Airlines       | https://airlabs.co/docs/airlines |
 
-- The number of calls to the AirLabs APIs can be reduced by pre-creating tracking database entries for airlines and aircraft
+- The number of calls to the AirLabs APIs can be reduced by pre-creating tracking database entries for airlines, aircraft, models and manufacturers
 
 ## Configuration
 
