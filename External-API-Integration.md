@@ -6,11 +6,22 @@
 
 - To use the integration, an AirLabs subscription is needed, as this includes an API key needed to acces the AirLabs APIs
 - The integration will work with the free subscription, though with restricted monthly usage
-- When configured, the APIs are used to look up the following details based on the ICAO 24-bit address:
-  - Airline
-  - Model IATA and ICAO codes
-- The model IATA and ICAO codes are used to look up model and manufacturer details from the local SQLite database
-- Airline details and a record mapping the aircraft's ICAO address to the airline, manufacturer and model are stored in the local SQLite database, to improve lookup performance for that address
+
+## Strategy
+
+- Flight, airline, aircraft, model and manufacturer details are all stored in the tracking database
+- Airline, aircraft, model and manufacturer details will preferentially be retrieved from the database
+- The application only resorts to using the API to retrieve those details if they're not stored locally
+- Flight details are always retrieved via the API, to account for changes in operator details, and then stored in the tracking database
+- The following AirLabs APIs are used:
+
+| API            | URL                              |
+| -------------- | -------------------------------- |
+| Active flights | https://airlabs.co/docs/flights  |
+| Fleets         | https://airlabs.co/docs/fleets   |
+| Airlines       | https://airlabs.co/docs/airlines |
+
+- The number of calls to the AirLabs APIs can be reduced by pre-creating tracking database entries for airlines and aircraft
 
 ## Configuration
 
