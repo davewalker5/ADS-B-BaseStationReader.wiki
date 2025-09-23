@@ -39,7 +39,13 @@ The receiver coordinates and elevation are set to those for the airport, where i
 
 [AirportDatabase.net](https://airportdatabase.net/airports)
 
-The section describing the Application Configuration File and Command Line Arguments includes details on how to specify a tracking profile. When a profile is provided, the application settings are built as follows:
+A tracking profile is specified using the "--tracking-profile" command line option:
+
+```bash
+BaseStationReader.Terminal --tracking-profile /path/to/json/file
+```
+
+When a profile is provided, the application settings are built as follows:
 
 1. The application settings file is loaded
 2. Values specified on the command line are then applied
