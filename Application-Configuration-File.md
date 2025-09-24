@@ -17,6 +17,8 @@
 | ApplicationSettings | MinimumLogLevel        | --log-level         | -ll        | Minimum message severity to log (Debug, Info, Warning or Error)                                                                   |
 | ApplicationSettings | EnableSqlWriter        | --enable-sql-writer | -w         | Set to true to enable the SQL writer or false to disable it                                                                       |
 | ApplicationSettings | ClearDown              | --cleardown         | -cd        | If true, pre-existing aircraft tracking data (but not lookup data) is deleted on startup. Only works if the SQL Writer is enabled |
+| ApplicationSettings | AutoLookup             | --auto-lookup       | -al        | If true, aircraft are automatically looked-up using the external API. Only works if the SQL Writer is enabled                     |
+| ApplicationSettings | LiveApi | --live-api | --lapi | Specify the name of the live API to use for flight and aircraft lookup - see External API Integration |
 | ApplicationSettings | WriterInterval         | --writer-interval   | -i         | Interval, in ms, at which the writer writes batches of changes from the queue to the database                                     |
 | ApplicationSettings | WriterBatchSize        | --writer-batch-size | -b         | Maximum number of changes to consider on each WriterInterval                                                                      |
 | ApplicationSettings | MaximumRows            | --max-rows          | -m         | Maximum rows in the live table view at any one time or 0 for unlimited rows                                                       |
