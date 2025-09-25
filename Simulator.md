@@ -1,8 +1,13 @@
+## Overview
+
 - The project includes a simulator that broadcasts messages in BaseStation format on the local machine
+- It is intended for development use when no ADS-B receiver is available to provide a real message stream
 - A set of simulated aircraft, with random ICAO addresses and callsigns, are created
 - At specified intervals, an MSG message with a random transmission type and a randomly selected aircraft is generated and sent to all connected clients
 - Simulated aircraft have a configurable lifespan after which no further messages are sent from them, to simulate real behaviour and exercise the tracking lifecycle (see above)
-- The simulator is intended for development use when no ADS-B receiver is available to provide a real message stream
+
+## Application Configuration File
+
 - The simulator is controlled via an "appsettings.json" configuration file, supporting the following keys:
 
 | Section             | Key                     | Option              | Short Form | Description                                             |
@@ -27,3 +32,31 @@
 | ApplicationSettings | MinimumDescentRate      | --min-descentrate   | -mindr     | Minimum descent rate in m/s                             |
 | ApplicationSettings | MaximumDescentRate      | --max-descentrate   | -maxdr     | Maximum descent rate in m/s                             |
 | ApplicationSettings | MaximumInitialRange     | --max-range         | --maxr     | Maximum initial distance to an aircraft in m            |
+
+## Non-Random Aircraft Addresses
+
+- It is possible to supply a set of aircraft addresses in a text file, in which case the simulator will use those preferentiallly before resorting to random addresses
+- The use case for this functionality is supply of real aircraft adresses for live flights, to support API integration testing in:
+  - The live tracking application, for live flights
+  - The lookup tool, for historic flights
+- The following command-line option allows specification of an address file:
+
+
+| Option                 | Short Form | Purpose                                                                                                            |
+| ---------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| --address-file | -af | Specify a text file containing a list of aircraft addresses to use |
+
+- The supplied file should be a simple text file with no headers, listing one aircraft address per line
+- For example:
+
+```
+4CA836
+8015A6
+4CC52D
+345359
+406445
+440469
+400A5B
+40749B
+400B83
+```
