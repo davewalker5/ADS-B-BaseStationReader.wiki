@@ -1,4 +1,4 @@
-## Overview
+## Overview
 
 - The project includes a simulator that broadcasts messages in BaseStation format on the local machine
 - It is intended for development use when no ADS-B receiver is available to provide a real message stream
