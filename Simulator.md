@@ -4,7 +4,7 @@
 - It is intended for development use when no ADS-B receiver is available to provide a real message stream
 - A set of simulated aircraft, with random ICAO addresses and callsigns, are created
 - At specified intervals, an MSG message with a random transmission type and a randomly selected aircraft is generated and sent to all connected clients
-- Simulated aircraft have a configurable lifespan after which no further messages are sent from them, to simulate real behaviour and exercise the tracking lifecycle (see above)
+- Simulated aircraft have a configurable lifespan after which no further messages are sent from them, to simulate real behaviour and exercise the tracking lifecycle in the live tracking application 
 
 ## Application Configuration File
 
