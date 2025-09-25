@@ -54,8 +54,6 @@
 | Aircraft      | Endpoint used to retrieve aircraft details given a 24-bit ICAO address                  |
 | ActiveFlights | Endpoint used to retrieve active flight details given the aircrafts 24-bit ICAO address |
 
-- Currently, only the AirLabs APIs are supported
-
 ## ApiServiceKey Definitions
 
 - An example key definition for a service is shown below:
