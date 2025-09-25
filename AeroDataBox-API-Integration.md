@@ -5,6 +5,7 @@
 [AeroDataBox API Documentation](https://rapidapi.com/aedbx-aedbx/api/aerodatabox)
 
 - The APIs are used for **historic** flight and aircraft lookup
+- It's supported in the lookup tool but not the live tracking application
 - There is a delay between the live flight time and flight data appearing in the AeroDataBox data set
 - To use the integration, an AeroDataBox subscription is needed, as this includes an API key needed to acces the AirLabs APIs
 - The subscription that has been used in the integration is via RapidAPI
