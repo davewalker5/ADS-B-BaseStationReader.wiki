@@ -16,7 +16,7 @@ The lookup tool application settings file contains the following keys:
 | ApplicationSettings | LogFile         | Path and name of the log file. If this is blank, no log file is created                               |
 | ApplicationSettings | MinimumLogLevel | Minimum message severity to log (Debug, Info, Warning or Error)                                       |
 | ApplicationSettings | CreateSightings | Set to true to create sightings relating flights and aircraft when a lookup is completed              |
-| ApplicationSettings | LiveApi         | Specify the name of the live API to use for flight and aircraft lookup - see External API Integration |
+| ApplicationSettings | LiveApi         | Specify the name of the live API to use for flight and aircraft lookup - see the external API integration sections |
 | ApplicationSettings | ApiEndpoints    | A list of API endpoint definitions - see the section on External API Integration                      |
 | ApplicationSettings | ApiServiceKeys  | A list of API service keys - see the section on External API Integration                              |
 
@@ -31,7 +31,7 @@ The lookup tool supports the following command line options:
 | --import-models        | -imo       | Import a set of aircraft model details from a CSV file                                                    |
 | --address              | -a         | Specify a 24-bit ICAO aircraft address to use to look up active flights, airlines and aircraft            |
 | --create-sightings     | -cs        | If true, create sightings relating flights and aircraft when a lookup is completed                        |
-| --live-api             | --lapi     | Specify the name of the live API to use for flight and aircraft lookup - see External API Integration     |
+| --live-api             | --lapi     | Specify the name of the live API to use for flight and aircraft lookup - see the external API integration sections     |
 | --departure            | -d         | Specify a comma-separated list of departure airport ICAO codes for filtering filter flight lookup results |
 | --arrival              | -ar        | Specify a comma-separated list of arrival airport ICAO codes for filtering flight lookup results          |
 
