@@ -1,9 +1,10 @@
 ## Overview
 
-- The UI application includes integration with the AirLabs public APIs for aircraft details lookup:
+- The UI application includes integration with the AirLabs public APIs:
 
 [AirLabs API Documentation](https://airlabs.co/docs/)
 
+- The APIs are used for **live** flight and aircraft lookup
 - To use the integration, an AirLabs subscription is needed, as this includes an API key needed to acces the AirLabs APIs
 - The integration will work with the free subscription, though with restricted monthly usage
 
