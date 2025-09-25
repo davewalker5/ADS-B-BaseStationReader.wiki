@@ -17,7 +17,7 @@ The lookup tool application settings file contains the following keys:
 | ApplicationSettings | MinimumLogLevel   | Minimum message severity to log (Debug, Info, Warning or Error)                                                    |
 | ApplicationSettings | CreateSightings   | Set to true to create sightings relating flights and aircraft when a lookup is completed                           |
 | ApplicationSettings | LiveApi           | Specify the name of the live API to use for flight and aircraft lookup - see the external API integration sections |
-| ApplicationSettings | ReceiverLatitude  | Receiver latitude, in "flights in range" export                                                                    |
+| ApplicationSettings | ReceiverLatitude  | Receiver latitude, used in "flights in range" export                                                               |
 | ApplicationSettings | ReceiverLongitude | Receiver longitude, used in "flights in range" export                                                              |
 | ApplicationSettings | ApiEndpoints      | A list of API endpoint definitions - see the section on External API Integration                                   |
 | ApplicationSettings | ApiServiceKeys    | A list of API service keys - see the section on External API Integration                                           |
