@@ -1,6 +1,6 @@
 ## Overview
 
-- The UI application includes integration with the AirLabs public APIs:
+- The tracking application includes integration with the AirLabs public APIs:
 
 [AirLabs API Documentation](https://airlabs.co/docs/)
 
