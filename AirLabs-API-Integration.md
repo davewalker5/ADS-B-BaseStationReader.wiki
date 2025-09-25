@@ -5,6 +5,7 @@
 [AirLabs API Documentation](https://airlabs.co/docs/)
 
 - The APIs are used for **live** flight and aircraft lookup
+- It's supported in both the tracking application and the lookup tool
 - To use the integration, an AirLabs subscription is needed, as this includes an API key needed to acces the AirLabs APIs
 - The integration will work with the free subscription, though with restricted monthly usage
 
