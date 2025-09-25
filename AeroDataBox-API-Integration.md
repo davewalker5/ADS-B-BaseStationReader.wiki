@@ -48,10 +48,10 @@
 
 - Possible values for the endpoint type are:
 
-| Type            | Description                                                                             |
-| --------------- | --------------------------------------------------------------------------------------- |
-| Aircraft        | Endpoint used to retrieve aircraft details given a 24-bit ICAO address                  |
-| HistoricFlights | Endpoint used to retrieve active flight details given the aircrafts 24-bit ICAO address |
+| Type              | Description                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| Aircraft          | Endpoint used to retrieve aircraft details given a 24-bit ICAO address                      |
+| HistoricalFlights | Endpoint used to retrieve historical flight details given the aircrafts 24-bit ICAO address |
 
 ## ApiServiceKey Definitions
 
