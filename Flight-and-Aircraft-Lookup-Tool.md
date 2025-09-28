@@ -11,16 +11,17 @@ The project includes a command line lookup tool that can be used to:
 
 The lookup tool application settings file contains the following keys:
 
-| Section             | Key               | Purpose                                                                                                            |
-| ------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------ |
-| ApplicationSettings | LogFile           | Path and name of the log file. If this is blank, no log file is created                                            |
-| ApplicationSettings | MinimumLogLevel   | Minimum message severity to log (Debug, Info, Warning or Error)                                                    |
-| ApplicationSettings | CreateSightings   | Set to true to create sightings relating flights and aircraft when a lookup is completed                           |
-| ApplicationSettings | LiveApi           | Specify the name of the live API to use for flight and aircraft lookup - see the external API integration sections |
-| ApplicationSettings | ReceiverLatitude  | Receiver latitude, used in "flights in range" export                                                               |
-| ApplicationSettings | ReceiverLongitude | Receiver longitude, used in "flights in range" export                                                              |
-| ApplicationSettings | ApiEndpoints      | A list of API endpoint definitions - see the section on External API Integration                                   |
-| ApplicationSettings | ApiServiceKeys    | A list of API service keys - see the section on External API Integration                                           |
+| Section             | Key               | Purpose                                                                                                                  |
+| ------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ApplicationSettings | LogFile           | Path and name of the log file. If this is blank, no log file is created                                                  |
+| ApplicationSettings | MinimumLogLevel   | Minimum message severity to log (Debug, Info, Warning or Error)                                                          |
+| ApplicationSettings | CreateSightings   | Set to true to create sightings relating flights and aircraft when a lookup is completed                                 |
+| ApplicationSettings | LiveApi           | Specify the name of the live API to use for flight and aircraft lookup - see the external API integration sections       |
+| ApplicationSettings | HistoricalApi     | Specify the name of the API to use for historical flight and aircraft lookup - see the external API integration sections |
+| ApplicationSettings | ReceiverLatitude  | Receiver latitude, used in "flights in range" export                                                                     |
+| ApplicationSettings | ReceiverLongitude | Receiver longitude, used in "flights in range" export                                                                    |
+| ApplicationSettings | ApiEndpoints      | A list of API endpoint definitions - see the section on External API Integration                                         |
+| ApplicationSettings | ApiServiceKeys    | A list of API service keys - see the section on External API Integration                                                 |
 
 ## Command Line Options
 
@@ -39,6 +40,7 @@ The lookup tool supports the following command line options:
 | --latitude             | -la        | Receiver latitude, used in "flights in range" export                                                               |
 | --longitude            | -lo        | Receiver longitude, used in "flights in range" export                                                              |
 | --export-in-range      | -eir       | Export flights within the specified range (Nm) of the receiver to a CSV file                                       |
+| --historical-lookup    | -hl        | Lookup all tracked aircraft that have not already been looked up                                                   |
 
 ## Data Import
 
