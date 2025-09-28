@@ -1,6 +1,6 @@
 ## Overview
 
-- The tracking application includes integration with the AeroDataBox public APIs:
+- The lookup tool includes integration with the AeroDataBox public APIs:
 
 [AeroDataBox API Documentation](https://rapidapi.com/aedbx-aedbx/api/aerodatabox)
 
