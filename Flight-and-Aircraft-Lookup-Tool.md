@@ -3,6 +3,7 @@
 The project includes a command line lookup tool that can be used to:
 
 - Look up active flights and aircraft given an aircraft 24-bit ICAO address
+- Look up details for historical flights and aircraft given an aircraft 24-bit ICAO address
 - Import airline details into the database
 - Import manufacturer details into the database
 - Import model details into the database
