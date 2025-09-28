@@ -31,7 +31,7 @@
 
 | Section             | Sub-Section    | Purpose                                                                                     |
 | ------------------- | -------------- | ------------------------------------------------------------------------------------------- |
-| ApplicationSettings | LiveApi        | Member of the ApiServiceType enumeration - to use AirLabs, set this to "AeroDataBox"        |
+| ApplicationSettings | HistoricalApi        | Member of the ApiServiceType enumeration - to use AeroDataBox, set this to "AeroDataBox"        |
 | ApplicationSettings | ApiEndpoints   | A list of endpoint definitions, each containing the endpoint type, service and endpoint URL |
 | ApplicationSettings | ApiServiceKeys | A list of entries mapping each service to the API key needed to access that service         |
 
