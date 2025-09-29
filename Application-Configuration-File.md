@@ -18,7 +18,7 @@
 | ApplicationSettings | EnableSqlWriter        | --enable-sql-writer | -w         | Set to true to enable the SQL writer or false to disable it                                                                       |
 | ApplicationSettings | ClearDown              | --cleardown         | -cd        | If true, pre-existing aircraft tracking data (but not lookup data) is deleted on startup. Only works if the SQL Writer is enabled |
 | ApplicationSettings | AutoLookup             | --auto-lookup       | -al        | If true, aircraft are automatically looked-up using the external API. Only works if the SQL Writer is enabled                     |
-| ApplicationSettings | LiveApi | --live-api | --lapi | Specify the name of the live API to use for flight and aircraft lookup - see the external API integration sections |
+| ApplicationSettings | LiveApi                | --live-api          | --lapi     | Specify the name of the live API to use for flight and aircraft lookup - see the external API integration sections                |
 | ApplicationSettings | WriterInterval         | --writer-interval   | -i         | Interval, in ms, at which the writer writes batches of changes from the queue to the database                                     |
 | ApplicationSettings | WriterBatchSize        | --writer-batch-size | -b         | Maximum number of changes to consider on each WriterInterval                                                                      |
 | ApplicationSettings | MaximumRows            | --max-rows          | -m         | Maximum rows in the live table view at any one time or 0 for unlimited rows                                                       |
@@ -29,8 +29,8 @@
 | ApplicationSettings | MaximumTrackedAltitude | --max-altitude      | -maxa      | Maximum altitude (ft) at which an aircraft will be tracked                                                                        |
 | ApplicationSettings | TrackedBehaviours      | --behaviours        | -b         | A comma-separated list of one or more aircraft behaviours to track from Climbing, Descending and LevelFlight                      |
 | ApplicationSettings | Columns                | -                   | -          | Set of column definitions for columns to be included in the output                                                                |
-| ApplicationSettings | ApiEndpoints           | -                   | -          | Set of endpoint definitions for external APIs - see the external API integration sections                                                      |
-| ApplicationSettings | ApiServiceKeys         | -                   | -          | Set of API key definitions for external APIs - see the external API integration sections                                                       |
+| ApplicationSettings | ApiEndpoints           | -                   | -          | Set of endpoint definitions for external APIs - see the external API integration sections                                         |
+| ApplicationSettings | ApiServices            | -                   | -          | Set of API service definitions for external APIs - see the external API integration sections                                      |
 | ConnectionStrings   | BaseStationReaderDB    | -                   | -          | SQLite connection string for the database                                                                                         |
 
 - Values may also be passed using the indicated command line arguments, in which case the values are first read from the configuration file and then any values specified on the command line are then applied
