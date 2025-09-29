@@ -22,7 +22,7 @@ The lookup tool application settings file contains the following keys:
 | ApplicationSettings | ReceiverLatitude  | Receiver latitude, used in "flights in range" export                                                                     |
 | ApplicationSettings | ReceiverLongitude | Receiver longitude, used in "flights in range" export                                                                    |
 | ApplicationSettings | ApiEndpoints      | A list of API endpoint definitions - see the section on External API Integration                                         |
-| ApplicationSettings | ApiServiceKeys    | A list of API service keys - see the section on External API Integration                                                 |
+| ApplicationSettings | ApiServices       | A list of API service definitions - see the section on External API Integration                                          |
 
 ## Command Line Options
 
