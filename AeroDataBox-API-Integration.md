@@ -29,11 +29,11 @@
 
 - The integration is configured via the following keys in the configuration file:
 
-| Section             | Sub-Section    | Purpose                                                                                     |
-| ------------------- | -------------- | ------------------------------------------------------------------------------------------- |
-| ApplicationSettings | HistoricalApi        | Member of the ApiServiceType enumeration - to use AeroDataBox, set this to "AeroDataBox"        |
-| ApplicationSettings | ApiEndpoints   | A list of endpoint definitions, each containing the endpoint type, service and endpoint URL |
-| ApplicationSettings | ApiServiceKeys | A list of entries mapping each service to the API key needed to access that service         |
+| Section             | Sub-Section   | Purpose                                                                                     |
+| ------------------- | ------------- | ------------------------------------------------------------------------------------------- |
+| ApplicationSettings | HistoricalApi | Member of the ApiServiceType enumeration - to use AeroDataBox, set this to "AeroDataBox"    |
+| ApplicationSettings | ApiEndpoints  | A list of endpoint definitions, each containing the endpoint type, service and endpoint URL |
+| ApplicationSettings | ApiServices   | A list of API service definitions                                                           |
 
 ## ApiEndpoint Definitions
 
@@ -54,13 +54,16 @@
 | Aircraft          | Endpoint used to retrieve aircraft details given a 24-bit ICAO address                      |
 | HistoricalFlights | Endpoint used to retrieve historical flight details given the aircrafts 24-bit ICAO address |
 
-## ApiServiceKey Definitions
+## ApiService Definitions
 
-- An example key definition for a service is shown below:
+- An example service definition for a service is shown below:
 
 ```json
 {
   "Service": "AeroDataBox",
+  "RateLimit": 15,
   "Key": "put-your-api-key-here"
 }
 ```
+
+The rate limit is the maximum number of calls per minute.
