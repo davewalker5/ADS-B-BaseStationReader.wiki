@@ -1,48 +1,48 @@
 ## Database Schema
 
-- Each aircraft tracked in a given session has a record in the AIRCRAFT table that is created when the aircraft is first seen and updated as further messages are received from that aircraft:
+![Database Schema](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/diagrams/database-schema.png)
 
-![Tracking Table](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/aircraft_table.png)
+## Live Tracking Data
 
-- The altitude, latitude and longitude of an aircraft are recorded in the AIRCRAFT_POSITION table as changes are reported
-- The AIRCRAFT_POSITION table has a foreign key back to the related record in the AIRCRAFT table:
+- Live tracking data, extracted from BaseStation messages, is written to the following tables:
 
-<img src="https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/position_table.png" alt="Tracking Table" width="300">
+| Table Name       | Contents                                                                          |
+| ---------------- | --------------------------------------------------------------------------------- |
+| TRACKED_AIRCRAFT | Aircraft 24-bit ICAO address and latest tracking details for an aircraft          |
+| POSITION         | Timestamped position records, recorded as latitude, longitude and altitude change |
+
+- Each aircraft tracked in a given session has a record in the TRACKED_AIRCRAFT table that is created when the aircraft is first seen and updated as further messages are received from that aircraft
+- New records are created in the POSITION table as changes are reported, providing a live track of the aircraft
+- Recording of position data can be enabled/disabled via the tracking application configuration file and/or command line arguments to the application
+
+## Sighting Lookup Data
+
+| Table Name   | Contents                                                                      |
+| ------------ | ----------------------------------------------------------------------------- |
+| AIRCRAFT     | Aircraft registration and manufacturing details                               |
+| MODEL        | Aircraft model codes and name                                                 |
+| MANUFACTURER | Aircraft model manufacturer details                                           |
+| FLIGHT       | Flight codes, number and route                                                |
+| AIRLINE      | Airline codes and name                                                        |
+| SIGHTING     | Records a sighting of an aircraft operating a given flight at a date and time |
 
 ## Database Management
 
 - The application uses Entity Framework Core and initial creation and management of the database is achieved using EF Core database migrations
-- To create the database for the first time, first install the .NET Core SDK and then install the "dotnet ef" tool:
+- Both the tracking application and lookup application run the latest migrations on startup
+- This will:
+  - Create the database if it doesn't exist
+  - Apply the latest database structure changes, if not already done
 
-```bash
-dotnet tool install --global dotnet-ef
-```
+## Data Import
 
-- Update the database path in the "appsettings.json" file in the terminal application project to point to the required database location
-- Build the solution
-- Open a terminal window and change to the BaseStation.Data project
-- Run the following command, making sure to use the path separator appropriate for your OS:
-
-```bash
-dotnet ef database update -s ../BaseStationReader.Terminal/BaseStationReader.Terminal.csproj
-```
-
-- If the database doesn't exist, it will create it
-- It will then bring the database up to date by applying all pending migrations
-
-## Model Lookup Data
-
-- If the intention is to use the API integration to provide aircraft details lookup, the aircraft model data should be created
-- To do this, run the following SQL scripts from the "sql\lookup" folder against the database, in the order shown:
-
-```
-PopulateManufacturers.sql
-PopulateAircraftModels.sql
-```
+- The lookup tool provides options to import airline, manufacturer and model information ahead of time
+- This potentially reduces the number of API calls needed to fully populate the lookup data for an aircraft and flight
+- This has both performance and cost advantages, especially if a paid external API is used
 
 ## Record Locking
 
-- As stated above, the [ICAO 24-bit address](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes) is used as the unique identifier for an aircraft when writing updates to the database
+- The [ICAO 24-bit address](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes) is used as the unique identifier for an aircraft when writing updates to the database
 - Consequently, if an aircraft goes out of range then comes back into range, the original record would be picked up again on the second pass, though that pass may represent a different flight on a different date
 - Further, from [this article](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes):
 
