@@ -1,6 +1,6 @@
 ## Database Schema
 
-![Database Schema](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/diagrams/database-schema.png)
+![Database Schema](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/database-schema.png)
 
 ## Live Tracking Data
 
