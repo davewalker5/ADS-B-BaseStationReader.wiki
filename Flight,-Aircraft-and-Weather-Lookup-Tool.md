@@ -42,6 +42,7 @@ The lookup tool supports the following command line options:
 | --longitude            | -lo        | Receiver longitude, used in "flights in range" export                                                              |
 | --export-in-range      | -eir       | Export flights within the specified range (Nm) of the receiver to a CSV file                                       |
 | --historical-lookup    | -hl        | Lookup all tracked aircraft that have not already been looked up                                                   |
+| --weather              | -w         | Lookup the current weather for an airport given its ICAO code                                                      |
 
 ## Data Import
 
