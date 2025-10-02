@@ -15,6 +15,7 @@
 | ApplicationSettings | TimeToLock             | --lock              | -k         | Threshold, in ms, after which an active aircraft record is locked, having received no updates                                     |
 | ApplicationSettings | LogFile                | --log-file          | -l         | Path and name of the log file. If this is blank, no log file is created                                                           |
 | ApplicationSettings | MinimumLogLevel        | --log-level         | -ll        | Minimum message severity to log (Debug, Info, Warning or Error)                                                                   |
+| ApplicationSettings | VerboseLogging         | --verbose           | -v         | Enable verbose logging at debug log level                                                                                         |
 | ApplicationSettings | EnableSqlWriter        | --enable-sql-writer | -w         | Set to true to enable the SQL writer or false to disable it                                                                       |
 | ApplicationSettings | ClearDown              | --cleardown         | -cd        | If true, pre-existing aircraft tracking data (but not lookup data) is deleted on startup. Only works if the SQL Writer is enabled |
 | ApplicationSettings | AutoLookup             | --auto-lookup       | -al        | If true, aircraft are automatically looked-up using the external API. Only works if the SQL Writer is enabled                     |
