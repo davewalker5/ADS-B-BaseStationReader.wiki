@@ -19,6 +19,7 @@ The lookup tool application settings file contains the following keys:
 | ApplicationSettings | CreateSightings   | Set to true to create sightings relating flights and aircraft when a lookup is completed                                 |
 | ApplicationSettings | LiveApi           | Specify the name of the live API to use for flight and aircraft lookup - see the external API integration sections       |
 | ApplicationSettings | HistoricalApi     | Specify the name of the API to use for historical flight and aircraft lookup - see the external API integration sections |
+| ApplicationSettings | WeatherApi        | Specify the name of the API to use for weather lookups - see the external API integration sections                       |
 | ApplicationSettings | ReceiverLatitude  | Receiver latitude, used in "flights in range" export                                                                     |
 | ApplicationSettings | ReceiverLongitude | Receiver longitude, used in "flights in range" export                                                                    |
 | ApplicationSettings | ApiEndpoints      | A list of API endpoint definitions - see the section on External API Integration                                         |
@@ -42,7 +43,10 @@ The lookup tool supports the following command line options:
 | --longitude            | -lo        | Receiver longitude, used in "flights in range" export                                                              |
 | --export-in-range      | -eir       | Export flights within the specified range (Nm) of the receiver to a CSV file                                       |
 | --historical-lookup    | -hl        | Lookup all tracked aircraft that have not already been looked up                                                   |
-| --weather              | -w         | Lookup the current weather for an airport given its ICAO code                                                      |
+| --metar                | -m         | Lookup the current weather for a given airport ICAO code                                                           |
+| --taf                  | -t         | Lookup the weather forecast for a given airport ICAO code                                                          |
+| --weather-api          | -wapi      | Specify the name of an API to use for weather lookups                                                              |
+| --convert-callsigns    | -cc        | Convert tracked aircraft callsigns to flight numbers and export to a CSV file                                      |
 
 ## Data Import
 
