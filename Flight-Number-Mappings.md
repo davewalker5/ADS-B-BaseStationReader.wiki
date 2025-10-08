@@ -17,7 +17,7 @@ Each flight number mapping has the following properties:
 | Callsign    | Callsign returned in the ADS-B messages        | Used to lookup a flight number for an active flight            |
 | FileName    | Schedule file from which the record was loaded | Useful metadata, not used during lookup                        |
 
-If an external API doesn't support use of aircraft address for live flight lookup, the API integration first uses the callsign from the ADS-B messages to lookup a flight number in the mapping table and then uses that flight number to perform a lookup of the flight details.
+If an external API doesn't support use of aircraft address for live flight lookup but does support use of flight number, the API integration first uses the callsign from the ADS-B messages to lookup a flight number in the mapping table and then uses that flight number to perform a lookup of the flight details.
 
 ## Populating the Flight Number Mapping Table
 
