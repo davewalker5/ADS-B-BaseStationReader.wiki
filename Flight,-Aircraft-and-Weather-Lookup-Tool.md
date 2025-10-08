@@ -46,7 +46,10 @@ The lookup tool supports the following command line options:
 | --metar                | -m         | Lookup the current weather for a given airport ICAO code                                                           |
 | --taf                  | -t         | Lookup the weather forecast for a given airport ICAO code                                                          |
 | --weather-api          | -wapi      | Specify the name of an API to use for weather lookups                                                              |
+| --convert-single       | -csc       | Convert a single callsign to a flight number and report on the console                                             |
+| --convert-list         | -ccl       | Convert a list of callsigns supplied in a text file to flight numbers export to a CSV file                         |
 | --convert-callsigns    | -cc        | Convert tracked aircraft callsigns to flight numbers and export to a CSV file                                      |
+| --import-mappings      | -im        | Import a set of callsign/flight number mappings from a CSV file                                                    |
 
 ## Data Import
 
