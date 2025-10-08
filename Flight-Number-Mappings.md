@@ -120,4 +120,4 @@ Once the script completes, load the CSV file into the database per the above ins
 | Context                                 | Strategy                                                                                          |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Tracking activity at a specific airport | Load departure and arrival schedules for that airport for the day of interest                     |
-| Tracking general activity               | Load departure and arrival schedules for local airports and those relating to over-flying flights |
+| Tracking general activity               | Load departure and arrival schedules for local airports and those likely to relate to over-flying flights |
