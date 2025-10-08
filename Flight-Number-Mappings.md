@@ -72,7 +72,7 @@ Where &lt;iata&gt; is the 3-letter IATA code for the airport and &lt;from&gt; an
 | withLocation   | false |
 | codeType       | iata  |
 
-For example, to retrieve the data for Stanstead airport in the UK on 7th October 2025, the full URL would be:
+For example, to retrieve the data for Stansted airport in the UK on 7th October 2025, the full URL would be:
 
 ```
 https://aerodatabox.p.rapidapi.com/flights/airports/iata/STN/2025-10-07T06:00/2025-10-07T18:00?withLeg=false&direction=both&withCancelled=true&withCodeshared=true&withCargo=true&withPrivate=false&withLocation=false&codeType=iata
