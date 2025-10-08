@@ -59,7 +59,7 @@ https://aerodatabox.p.rapidapi.com/flights/airports/iata/<iata>/<from>/<to>
 2025-10-07T06:00/2025-10-07T18:00?withLeg=false&direction=both&withCancelled=true&withCodeshared=true&withCargo=true&withPrivate=false&withLocation=false&codeType=iata
 ```
 
-Where &lt;iata&gt; is the 3-letter IATA code for the airport and &lt;from&gt; and &lt;to&gt; provide start and end date and time in YYY-MM-DDTHH:MM format. In addtion, the following query string parameters are advisable:
+Where &lt;iata&gt; is the 3-letter IATA code for the airport and &lt;from&gt; and &lt;to&gt; provide start and end date and time in YYYY-MM-DDTHH:MM format. In addtion, the following query string parameters are advisable:
 
 | Parameter      | Value |
 | -------------- | ----- |
