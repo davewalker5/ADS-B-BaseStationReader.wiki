@@ -105,7 +105,8 @@ The key parts of the response look like this:
 }
 ```
 
-For each airport of interest, use a suitable REST API tool (curl, Insomina, Postman) to query the API for schedule information and store the JSON response. Then, use the "create-flight-mapping.csv.py" Python script to generate a CSV file from the responses:
+
+For each airport of interest, use the Lookup Tool (see below) or a suitable REST API tool (curl, Insomina, Postman) to query the API for schedule information and store the JSON response. Then, use the "create-flight-mapping.csv.py" Python script to generate a CSV file from the responses:
 
 ```bash
 python3 create-flight-mapping-csv.py -i /path/to/folder/containing/json/response/files -o /path/to/csv/file
@@ -114,6 +115,39 @@ python3 create-flight-mapping-csv.py -i /path/to/folder/containing/json/response
 The script extracts flight details from the departures and arrivals lists in each JSON response file, filters out those that can't be used (missing callsign or flight number) and writes the results to the specified CSV file.
 
 Once the script completes, load the CSV file into the database per the above instructions.
+
+## Using the Lookup Tool to Download Schedules
+
+The lookup tool provides options to request and store schedule information from the AeroDataBox API:
+
+```bash
+BaseStationReader.LookupTool --export-schedule <iata>
+BaseStationReader.LookupTool --export-schedule <iata> <file-path>
+BaseStationReader.LookupTool --export-schedule <iata> <from> <to>
+BaseStationReader.LookupTool --export-schedule <iata> <from> <to> <file-path>
+```
+
+The first form of the command constructs a time-window from one hour prior to the current time extending to the maximum time allowed by the API, requests the scheduling information and stores the resulting JSON in a file named as follows, where the date is derived from the start of the time-window:
+
+```
+YYYY-MM-DD-<iata>.json
+```
+
+The second form is similar but the output file name is specifed.
+
+The third form uses the data range specified by the user and emits the schedule to a file named as per the first form of the command. Date/time can be specified in any valid form but it's strongly recommended that, to avoid any ambiguity, the dates be double-quoted and the following form used:
+
+```
+YYYY-MMM-DD HH:MM
+```
+
+Where "MMM" is the three-letter month abbreviation and HH is the hour expressed using the 24-hour clock. For example:
+
+```
+2025-Oct-10 16:17
+```
+
+The fourth form is similar to the third but the output file name is specified.
 
 ## Strategy
 
