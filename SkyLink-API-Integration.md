@@ -4,8 +4,8 @@
 
 [SkyLink API Documentation](https://rapidapi.com/skylink-api-skylink-api-default/api/skylink-api)
 
-- The APIs are used for **live** flight and aircraft lookup
-- It's supported **only** in the tracking application, **not** the lookup tool
+- The APIs are used for **live** flight and aircraft lookup in the tracking application
+- They're also used for **historical** flight and aircraft lookup via the lookup tool
 - To use the integration, a SkyLink subscription is needed, as this includes an API key needed to acces the APIs
 - The integration will work with the free subscription, though with restricted monthly usage
 
@@ -50,11 +50,12 @@
 
 - Possible values for the endpoint type are:
 
-| Type          | Description                                                                             |
-| ------------- | --------------------------------------------------------------------------------------- |
-| Airlines      | Endpoint used to retrieve airline details given an airline IATA/ICAO code               |
-| Aircraft      | Endpoint used to retrieve aircraft details given a 24-bit ICAO address                  |
-| ActiveFlights | Endpoint used to retrieve active flight details given the aircrafts 24-bit ICAO address |
+| Type              | Description                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| Airlines          | Endpoint used to retrieve airline details given an airline IATA/ICAO code                   |
+| Aircraft          | Endpoint used to retrieve aircraft details given a 24-bit ICAO address                      |
+| ActiveFlights     | Endpoint used to retrieve active flight details given the aircrafts 24-bit ICAO address     |
+| HistoricalFlights | Endpoint used to retrieve historical flight details given the aircrafts 24-bit ICAO address |
 
 ## ApiService Definitions
 
