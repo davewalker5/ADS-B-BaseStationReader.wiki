@@ -121,21 +121,19 @@ Once the script completes, load the CSV file into the database per the above ins
 The lookup tool provides options to request and store schedule information from the AeroDataBox API:
 
 ```bash
-BaseStationReader.LookupTool --export-schedule <iata>
-BaseStationReader.LookupTool --export-schedule <iata> <file-path>
-BaseStationReader.LookupTool --export-schedule <iata> <from> <to>
-BaseStationReader.LookupTool --export-schedule <iata> <from> <to> <file-path>
+BaseStationReader.LookupTool --export-schedule <iata|file-name> <output-folder>
+BaseStationReader.LookupTool --export-schedule <iata|file-name> <from> <to>  <output-folder>
 ```
 
-The first form of the command constructs a time-window from one hour prior to the current time extending to the maximum time allowed by the API, requests the scheduling information and stores the resulting JSON in a file named as follows, where the date is derived from the start of the time-window:
+The first argument is either a 3-letter airport IATA code or the path to a file containing a list of codes, one per line, in which case the application will download the schedule for each in turn.
+
+The first form of the command constructs a time-window for today, using the ScheduleStartTime and ScheduleEndTime keys in the application settings to supply the times, requests the scheduling information and stores the resulting JSON in a file in the specified output folder, named as follows, where the date is derived from the start of the time-window:
 
 ```
 YYYY-MM-DD-<iata>.json
 ```
 
-The second form is similar but the output file name is specifed.
-
-The third form uses the data range specified by the user and emits the schedule to a file named as per the first form of the command. Date/time can be specified in any valid form but it's strongly recommended that, to avoid any ambiguity, the dates be double-quoted and the following form used:
+The seconde form uses the data range specified by the user and emits the schedule to a file in the output folder named as per the first form of the command. Date/time can be specified in any valid form but it's strongly recommended that, to avoid any ambiguity, the dates be double-quoted and the following form used:
 
 ```
 YYYY-MMM-DD HH:MM
