@@ -22,6 +22,8 @@ The lookup tool application settings file contains the following keys:
 | ApplicationSettings | WeatherApi        | Specify the name of the API to use for weather lookups - see the external API integration sections                       |
 | ApplicationSettings | ReceiverLatitude  | Receiver latitude, used in "flights in range" export                                                                     |
 | ApplicationSettings | ReceiverLongitude | Receiver longitude, used in "flights in range" export                                                                    |
+| ApplicationSettings | ScheduleStartTime | Start time for the time window for airport schedule download, in HH:MM format using the 24-hour clock                    |
+| ApplicationSettings | ScheduleStartEnd  | Finish time for the time window for airport schedule download, in HH:MM format using the 24-hour clock                   |
 | ApplicationSettings | ApiEndpoints      | A list of API endpoint definitions - see the section on External API Integration                                         |
 | ApplicationSettings | ApiServices       | A list of API service definitions - see the section on External API Integration                                          |
 
@@ -46,9 +48,6 @@ The lookup tool supports the following command line options:
 | --metar                | -m         | Lookup the current weather for a given airport ICAO code                                                           |
 | --taf                  | -t         | Lookup the weather forecast for a given airport ICAO code                                                          |
 | --weather-api          | -wapi      | Specify the name of an API to use for weather lookups                                                              |
-| --convert-single       | -csc       | Convert a single callsign to a flight number and report on the console                                             |
-| --convert-list         | -ccl       | Convert a list of callsigns supplied in a text file to flight numbers export to a CSV file                         |
-| --convert-callsigns    | -cc        | Convert tracked aircraft callsigns to flight numbers and export to a CSV file                                      |
 | --import-mappings      | -im        | Import a set of callsign/flight number mappings from a CSV file                                                    |
 
 ## Data Import
