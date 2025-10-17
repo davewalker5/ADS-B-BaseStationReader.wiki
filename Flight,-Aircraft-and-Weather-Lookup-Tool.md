@@ -44,12 +44,13 @@ The lookup tool supports the following command line options:
 | --arrival              | -ar        | Specify a comma-separated list of arrival airport ICAO codes for filtering flight lookup results                   |
 | --latitude             | -la        | Receiver latitude, used in "flights in range" export                                                               |
 | --longitude            | -lo        | Receiver longitude, used in "flights in range" export                                                              |
-| --export-in-range      | -eir       | Export flights within the specified range (Nm) of the receiver to a CSV file                                       |
 | --historical-lookup    | -hl        | Lookup all tracked aircraft that have not already been looked up                                                   |
 | --metar                | -m         | Lookup the current weather for a given airport ICAO code                                                           |
 | --taf                  | -t         | Lookup the weather forecast for a given airport ICAO code                                                          |
 | --weather-api          | -wapi      | Specify the name of an API to use for weather lookups                                                              |
 | --import-mappings      | -im        | Import a set of callsign/flight number mappings from a CSV file                                                    |
+| --exclude              | -ex        | Add a 24-bit ICAO aircraft address to the excluded addresses list                                                  |
+| --list-exclusions      | -lex       | List the excluded aircraft addresses                                                                               |
 
 ## Data Import
 
