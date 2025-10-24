@@ -96,3 +96,13 @@ BaseStationReader.Terminal --settings /path/to/my/settings.json
 This will ignore appsettings.json and load the application settings from the file "/path/to/my/settings.json".
 
 It is recommended that alternative application settings files are created by copying the original appsettings.json and changing the values it contains to suit.
+
+## Recommended Queued Writer Settings
+
+The following are host-based recommended settings when the queued writer is enabled:
+
+| Host            | WriterInterval | WriterBatchSize |
+| --------------- | -------------- | --------------- |
+| Raspberry Pi 4B | 15000          | 500             |
+| Apple M4        | 30000          | 20000           |
+| Other           | 30000          | 20000           |
