@@ -107,6 +107,6 @@ The following are host-based recommended settings:
 
 | Host            | WriterInterval | WriterBatchSize |
 | --------------- | -------------- | --------------- |
-| Raspberry Pi 4B | 10000          | 5000            |
+| Raspberry Pi 4B | 10000          | 1000            |
 | Apple M4        | 30000          | 20000           |
 | Other           | 30000          | 20000           |
