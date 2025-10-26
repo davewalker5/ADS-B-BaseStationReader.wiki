@@ -9,6 +9,9 @@
 - To use the integration, a SkyLink subscription is needed, as this includes an API key needed to acces the APIs
 - The integration will work with the free subscription, though with restricted monthly usage
 
+> [!NOTE]
+> On low-powered hardware it is not recommended to enable live lookup - in such cases, historical lookup is recommended instead
+
 ## Strategy
 
 - Flight, airline, aircraft, model and manufacturer details are all stored in the tracking database
