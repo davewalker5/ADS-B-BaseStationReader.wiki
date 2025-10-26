@@ -99,10 +99,14 @@ It is recommended that alternative application settings files are created by cop
 
 ## Recommended Queued Writer Settings
 
-The following are host-based recommended settings when the queued writer is enabled:
+The number of entries that the Queued Writer can write to the database in a given time period is dependent on the hardware running the application. Ideally, the values for the writer interval and batch size should be selected so that, when the timer fires, a complete batch can be written before the timer fires again.
+
+This means the queue is cleared down as fast as the host machine is capable and minimises the number of entries to be flushed at the end of a tracking session when &lt;ESC&gt; is used to close the terminal application.
+
+The following are host-based recommended settings:
 
 | Host            | WriterInterval | WriterBatchSize |
 | --------------- | -------------- | --------------- |
-| Raspberry Pi 4B | 15000          | 500             |
+| Raspberry Pi 4B | 10000          | 5000            |
 | Apple M4        | 30000          | 20000           |
 | Other           | 30000          | 20000           |
