@@ -111,8 +111,12 @@ This means the queue is cleared down as fast as the host machine is capable and 
 
 The following are host-based recommended settings:
 
-| Host            | WriterInterval | WriterBatchSize | AutoLookup | TrackPosition |
-| --------------- | -------------- | --------------- | ---------- | ------------- |
-| Raspberry Pi 4B | 10000          | 1500            | false      | true          |
-| Apple M4        | 30000          | 20000           | true       | true          |
-| Other           | 30000          | 20000           | true       | true          |
+| Host            | WriterInterval | WriterBatchSize | AutoLookup | TrackPosition      |
+| --------------- | -------------- | --------------- | ---------- | ------------------ |
+| Raspberry Pi 4B | 10000          | 1500            | false      | false <sup>1</sup> |
+| Apple M4        | 30000          | 20000           | true       | true               |
+| Other           | 30000          | 20000           | true       | true               |
+
+__Notes:__
+
+1. It is possible to enable position tracking on the Pi 4B but this may result in a delay on exiting the application while entries are flushed from the queue. It may also be necessary to adjust the queued writer parameters
