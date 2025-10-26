@@ -113,6 +113,6 @@ The following are host-based recommended settings:
 
 | Host            | WriterInterval | WriterBatchSize | AutoLookup | TrackPosition |
 | --------------- | -------------- | --------------- | ---------- | ------------- |
-| Raspberry Pi 4B | 10000          | 1000            | false      | false         |
+| Raspberry Pi 4B | 10000          | 1500            | false      | true          |
 | Apple M4        | 30000          | 20000           | true       | true          |
 | Other           | 30000          | 20000           | true       | true          |
