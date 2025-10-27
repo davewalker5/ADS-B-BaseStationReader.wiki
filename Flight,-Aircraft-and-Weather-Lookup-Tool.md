@@ -32,30 +32,30 @@ The lookup tool application settings file contains the following keys:
 
 The lookup tool supports the following command line options:
 
-| Option                 | Short Form | Setting | Description                                                                        |
-| ---------------------- | ---------- | ------- | ---------------------------------------------------------------------------------- |
-| --help                 |            | -h      | Show command line help                                                             |
-| --exclude-address      |            | -exa    | Add an aircraft address to the excluded addresses list                             |
-| --exclude-callsign     |            | -exc    | Add a callsign to the excluded callsigns list                                      |
-| --aircraft-lookup      |            | -al     | Lookup all tracked aircraft that have not already been looked up                   |
-| --arrival              |            | -ar     | Specify a comma-separated list of arrival airport ICAO/IATA codes                  |
-| --create-sightings     |            | -cs     | If true, create sightings relating flights and aircraft when a lookup is completed |
-| --departure            |            | -d      | Specify a comma-separated list of departure airport ICAO/IATA codes                |
-| --export-schedule      |            | -es     | Export schedule information for an airport to a JSON file                          |
-| --flight-api           |            | -fapi   | Specify the name of an API to use for flight lookups                               |
-| --import-aircraft      |            | -imac   | Import a set of aircraft definitions from a CSV file                               |
-| --import-airlines      |            | -ia     | Import a set of airline definitions from a CSV file                                |
-| --import-mappings      |            | -im     | Import a set of callsign/flight IATA code mappings from a CSV file                 |
-| --import-manufacturers |            | -ima    | Import a set of manufacturer definitions from a CSV file                           |
-| --import-models        |            | -imo    | Import a set of model definitions from a CSV file                                  |
-| --list-exclusions      |            | -lex    | List the excluded aircraft addresses and callsigns                                 |
-| --log-file             |            | -l      | Log file path and name                                                             |
-| --metar                |            | -m      | Lookup the current weather for a given airport ICAO code                           |
-| --log-level            |            | -ll     | Minimum logging level (Debug, Info, Warning or Error)                              |
-| --latitude             |            | -la     | Receiver latitude                                                                  |
-| --longitude            |            | -lo     | Receiver latitude                                                                  |
-| --taf                  |            | -t      | Lookup the weather forecast for a given airport ICAO code                          |
-| --weather-api          |            | -wapi   | Specify the name of an API to use for weather lookups                              |
+| Option                 | Short Form | Description                                                                        |
+| ---------------------- | ---------- | ---------------------------------------------------------------------------------- |
+| --help                 | -h         | Show command line help                                                             |
+| --exclude-address      | -exa       | Add an aircraft address to the excluded addresses list                             |
+| --exclude-callsign     | -exc       | Add a callsign to the excluded callsigns list                                      |
+| --aircraft-lookup      | -al        | Lookup all tracked aircraft that have not already been looked up                   |
+| --arrival              | -ar        | Specify a comma-separated list of arrival airport ICAO/IATA codes                  |
+| --create-sightings     | -cs        | If true, create sightings relating flights and aircraft when a lookup is completed |
+| --departure            | -d         | Specify a comma-separated list of departure airport ICAO/IATA codes                |
+| --export-schedule      | -es        | Export schedule information for an airport to a JSON file                          |
+| --flight-api           | -fapi      | Specify the name of an API to use for flight lookups                               |
+| --import-aircraft      | -imac      | Import a set of aircraft definitions from a CSV file                               |
+| --import-airlines      | -ia        | Import a set of airline definitions from a CSV file                                |
+| --import-mappings      | -im        | Import a set of callsign/flight IATA code mappings from a CSV file                 |
+| --import-manufacturers | -ima       | Import a set of manufacturer definitions from a CSV file                           |
+| --import-models        | -imo       | Import a set of model definitions from a CSV file                                  |
+| --list-exclusions      | -lex       | List the excluded aircraft addresses and callsigns                                 |
+| --log-file             | -l         | Log file path and name                                                             |
+| --metar                | -m         | Lookup the current weather for a given airport ICAO code                           |
+| --log-level            | -ll        | Minimum logging level (Debug, Info, Warning or Error)                              |
+| --latitude             | -la        | Receiver latitude                                                                  |
+| --longitude            | -lo        | Receiver latitude                                                                  |
+| --taf                  | -t         | Lookup the weather forecast for a given airport ICAO code                          |
+| --weather-api          | -wapi      | Specify the name of an API to use for weather lookups                              |
 
 ## Data Import
 
