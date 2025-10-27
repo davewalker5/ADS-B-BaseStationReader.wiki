@@ -30,3 +30,7 @@ Aircraft are considered legitimate targets for lookup if:
 - There is a valid callsign
 - It has not already been successfully looked up
 - It has not reached the limit of lookup attempts
+
+## Flight Lookup
+
+_Under Construction_
