@@ -1,13 +1,17 @@
 ## Supported Integrations
 
-| Service     | Endpoint       | Usage                                       | Documentation                                         |
-| ----------- | -------------- | ------------------------------------------- | ----------------------------------------------------- |
-| AeroDataBox | Flights        | Offline <sup>1</sup>                        | https://aerodatabox.p.rapidapi.com/flights            |
-| AeroDataBox | Aircraft       | Offline <sup>1</sup>                        | https://aerodatabox.p.rapidapi.com/aircrafts          |
-| AirLabs     | Active flights | Live <sup>2,3</sup>                         | https://airlabs.co/docs/flights                       |
-| AirLabs     | Fleets         | Live <sup>2,3</sup>                         | https://airlabs.co/docs/fleets                        |
-| AirLabs     | Airlines       | Live <sup>1,3</sup>                         | https://airlabs.co/docs/airlines                      |
-| SkyLink     | Airlines       | Live <sup>1,4</sup>, Offline <sup>2,4</sup> | https://skylink-api.p.rapidapi.com/v2/airlines/search |
+| Service     | Endpoint       | Usage                                       | Documentation                                            |
+| ----------- | -------------- | ------------------------------------------- | -------------------------------------------------------- |
+| AeroDataBox | Flights        | Offline <sup>1,5</sup>                      | https://aerodatabox.p.rapidapi.com/flights               |
+| AeroDataBox | Aircraft       | Offline <sup>1,5</sup>                      | https://aerodatabox.p.rapidapi.com/aircrafts             |
+| AeroDataBox | Schedules      | Departures and Arrivals <sup>6</sup>        | https://aerodatabox.p.rapidapi.com/flights/airports/iata |
+| AirLabs     | Active flights | Live <sup>2,3</sup>                         | https://airlabs.co/docs/flights                          |
+| AirLabs     | Fleets         | Live <sup>2,3</sup>                         | https://airlabs.co/docs/fleets                           |
+| AirLabs     | Airlines       | Live <sup>1,3</sup>                         | https://airlabs.co/docs/airlines                         |
+| SkyLink     | Airlines       | Live <sup>1,4</sup>, Offline <sup>2,4</sup> | https://skylink-api.p.rapidapi.com/v2/airlines/search    |
+| SkyLink     | METAR          | Current Airport Weather <sup>7</sup>        | https://skylink-api.p.rapidapi.com/v2/weather/metar      |
+| SkyLink     | TAF            | Airport Weather Forecast <sup>7</sup>       | https://skylink-api.p.rapidapi.com/v2/weather/metar      |
+| CheckWXApi  | METAR          | Current Airport Weather <sup>7</sup>        | https://api.checkwx.com/metar                            |
 
 __Notes:__
 
@@ -15,6 +19,9 @@ __Notes:__
 2. Live lookups are performed while actively tracking aircraft, in the terminal application
 3. The AirLabs APIs shouldn't be used for offline lookups as the APIs return details for active flights at the time they're called, not historical flights
 4. The SkyLink APIs require the flight number/callsign mapping data to be populated to return flight information
+5. The AeroDataBox APIs can be used for live lookups but are better suited to offline lookups as there is a delay in flight information being published via the APIs
+6. Departure and arrival schedules for an airport can be exported using the lookup tool
+7. Airport weather endpoints are used to report weather via the lookup tool
 
 ## Aircraft Lookup
 
