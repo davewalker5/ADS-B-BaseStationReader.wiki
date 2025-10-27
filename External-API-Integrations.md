@@ -48,10 +48,22 @@ The local database is preferentially used to identify/create the flight:
 
 ![Flight Lookup From Database](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/flight-from-database.png)
 
-If the flight isn't identified locally, the API is used to try to identify the flight and gather its properties:
+If the flight is identified locally, this completes the lookup as both the flight and airline can be identified/created from the mapping record.
+
+If not, the API is used to try to identify the flight and gather its properties:
 
 ![Flight Lookup via the API](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/flight-from-api.png)
 
+If the flight still isn't identifed, the lookup is abandoned.
+
 Calls to the flight APIs can be minimised by populating the local flight/callsign mapping database. Note, also, that the SkyLink integration doesn't include the flight API and so relies entirely on the local flight number/callsign mapping tables for flight lookup.
 
-_Under Construction_
+## Airline Lookup
+
+Once the flight properties have been gathered from the API, the local database is preferentially used to identify/create the airline:
+
+![Airline Lookup From Database](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/airline-from-database.png)
+
+If the airline is identified locally, there is now sufficient information to save the flight, associating it with that airline.
+
+If not, the API is used to try to identify the airline and gather its properties. If it's identified, the airline is saved to the database. If not, the lookup is abandoned.
