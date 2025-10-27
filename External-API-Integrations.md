@@ -1,1 +1,32 @@
-Under construction
+## Supported Integrations
+
+| Service     | Endpoint       | Usage                                       | Documentation                                         |
+| ----------- | -------------- | ------------------------------------------- | ----------------------------------------------------- |
+| AeroDataBox | Flights        | Offline <sup>1</sup>                        | https://aerodatabox.p.rapidapi.com/flights            |
+| AeroDataBox | Aircraft       | Offline <sup>1</sup>                        | https://aerodatabox.p.rapidapi.com/aircrafts          |
+| AirLabs     | Active flights | Live <sup>2,3</sup>                         | https://airlabs.co/docs/flights                       |
+| AirLabs     | Fleets         | Live <sup>2,3</sup>                         | https://airlabs.co/docs/fleets                        |
+| AirLabs     | Airlines       | Live <sup>1,3</sup>                         | https://airlabs.co/docs/airlines                      |
+| SkyLink     | Airlines       | Live <sup>1,4</sup>, Offline <sup>2,4</sup> | https://skylink-api.p.rapidapi.com/v2/airlines/search |
+
+__Notes:__
+
+1. Offline lookups are performed using the lookup tool, after a tracking session has been completed
+2. Live lookups are performed while actively tracking aircraft, in the terminal application
+3. The AirLabs APIs shouldn't be used for offline lookups as the APIs return details for active flights at the time they're called, not historical flights
+4. The SkyLink APIs require the flight number/callsign mapping data to be populated to return flight information
+
+## Aircraft Lookup
+
+The aircraft is identified first, using the following logic:
+
+![Aircraft Lookup](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/aircraft-lookup.png)
+
+Valid aircraft addresses consist of a string of 6 digits and letters.
+
+Aircraft are considered legitimate targets for lookup if:
+
+- There is an aircraft tracking record with a status that is not "Locked"
+- There is a valid callsign
+- It has not already been successfully looked up
+- It has not reached the limit of lookup attempts
