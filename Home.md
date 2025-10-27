@@ -1,4 +1,6 @@
-![Application Schematic](Diagrams/application-schematic.png)
+## Overview
+
+![Application Schematic](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/application-schematic.png)
 
 - An RTL2832/R820T2 USB Dongle is plugged into the dump1090 host machine
 - The host is running the [dump1090-mutability](https://github.com/adsb-related-code/dump1090-mutability) service to decode the data from the dongle
