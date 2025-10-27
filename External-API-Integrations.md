@@ -70,6 +70,8 @@ If not, the API is used to try to identify the airline and gather its properties
 
 ## Configuration
 
+### Application Settings
+
 - The integrations are configured via the following keys in the configuration files for the terminal application and lookup tool:
 
 | Section             | Sub-Section  | Purpose                                                                                          |
@@ -79,7 +81,7 @@ If not, the API is used to try to identify the airline and gather its properties
 | ApplicationSettings | ApiEndpoints | A list of endpoint definitions, each containing the endpoint type, service and endpoint URL      |
 | ApplicationSettings | ApiServices  | A list of API service definitions                                                                |
 
-## ApiEndpoint Definitions
+### ApiEndpoint Definitions
 
 - An example API endpoint definition is shown below:
 
@@ -101,7 +103,7 @@ If not, the API is used to try to identify the airline and gather its properties
 | METAR     | Endpoint used to retrieve the current weather report for an airport                         |
 | TAF       | Endpoint used to retrieve the weather forecast for an airport                               |
 
-## ApiService Definitions
+### ApiService Definitions
 
 - An example service definition for a service is shown below:
 
