@@ -38,6 +38,20 @@ Aircraft are considered legitimate targets for lookup if:
 - It has not already been successfully looked up
 - It has not reached the limit of lookup attempts
 
+If the aircraft isn't identified, the lookup is abandoned.
+
+Calls to the aircraft APIs can be minimised by populating the local aircraft database.
+
 ## Flight Lookup
+
+The local database is preferentially used to identify/create the flight:
+
+![Flight Lookup From Database](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/flight-from-database.png)
+
+If the flight isn't identified locally, the API is used to try to identify the flight:
+
+
+
+Calls to the flight APIs can be minimised by populating the local flight/callsign mapping database. Note, also, that the SkyLink integration doesn't include the flight API and so relies entirely on the local flight number/callsign mapping tables for flight lookup.
 
 _Under Construction_
