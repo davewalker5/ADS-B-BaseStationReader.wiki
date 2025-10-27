@@ -18,7 +18,7 @@ __Notes:__
 1. Offline lookups are performed using the lookup tool, after a tracking session has been completed
 2. Live lookups are performed while actively tracking aircraft, in the terminal application
 3. The AirLabs APIs shouldn't be used for offline lookups as the APIs return details for active flights at the time they're called, not historical flights
-4. The SkyLink APIs require the flight number/callsign mapping data to be populated to return flight information
+4. The SkyLink API integrations rely on the flight number/callsign mapping data to be populated to return flight information
 5. The AeroDataBox APIs can be used for live lookups but are better suited to offline lookups as there is a delay in flight information being published via the APIs
 6. Departure and arrival schedules for an airport can be exported using the lookup tool
 7. Airport weather endpoints are used to report weather via the lookup tool
