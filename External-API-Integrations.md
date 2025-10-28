@@ -81,18 +81,33 @@ If not, the API is used to try to identify the airline and gather its properties
 | ApplicationSettings | ApiEndpoints | A list of endpoint definitions, each containing the endpoint type, service and endpoint URL      |
 | ApplicationSettings | ApiServices  | A list of API service definitions                                                                |
 
-### ApiEndpoint Definitions
+### Service and Endpoint Definitions
 
-- An example API endpoint definition is shown below:
+- An example service definition is shown below:
 
 ```json
 {
-  "EndpointType": "Aircraft",
   "Service": "AeroDataBox",
-  "Url": "https://aerodatabox.p.rapidapi.com/aircrafts"
+  "RateLimit": 15,
+  "Key": "put-your-api-key-here",
+  "ApiEndpoints": [
+    {
+      "EndpointType": "Aircraft",
+      "Url": "https://aerodatabox.p.rapidapi.com/aircrafts"
+    },
+    {
+      "EndpointType": "Flights",
+      "Url": "https://aerodatabox.p.rapidapi.com/flights"
+    },
+    {
+      "EndpointType": "Schedules",
+      "Url": "https://aerodatabox.p.rapidapi.com/flights/airports/iata"
+    }
+  ]
 }
 ```
 
+- The rate limit is the maximum number of calls per minute
 - Possible values for the endpoint type are:
 
 | Type      | Description                                                                                 |
@@ -102,17 +117,3 @@ If not, the API is used to try to identify the airline and gather its properties
 | Schedules | Endpoint used to retrieve schedule information for an airport and date range                |
 | METAR     | Endpoint used to retrieve the current weather report for an airport                         |
 | TAF       | Endpoint used to retrieve the weather forecast for an airport                               |
-
-### ApiService Definitions
-
-- An example service definition for a service is shown below:
-
-```json
-{
-  "Service": "AeroDataBox",
-  "RateLimit": 15,
-  "Key": "put-your-api-key-here"
-}
-```
-
-The rate limit is the maximum number of calls per minute.
