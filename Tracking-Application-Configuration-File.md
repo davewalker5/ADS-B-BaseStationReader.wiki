@@ -31,8 +31,6 @@
 | --behaviours        | -b         | TrackedBehaviours      | Specify a list of aircraft behaviours to track                                 |
 | --track-position    | -tpos      | TrackPosition          | Set to true to record aircraft position over time                              |
 | --verbose           | -v         | VerboseLogging         | Enable verbose logging at debug log level                                      |
-| --writer-batch-size | -bs        | WriterBatchSize        | SQL write batch size                                                           |
-| --writer-interval   | -i         | WriterInterval         | SQL write interval (ms)                                                        |
 
 > [!NOTE]
 > On low-powered hardware it is not recommended to enable live lookup - in such cases, offline lookup is recommended instead
@@ -92,22 +90,3 @@
 
 ![Raspberry Pi](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/RaspberryPi.jpg)
 
-## Recommended Queued Writer Settings
-
-The queued writer processes writes to the database and live API lookup requests.
-
-The number of entries that the Queued Writer can write to the database in a given time period is dependent on the hardware running the application. Ideally, the values for the writer interval and batch size should be selected so that, when the timer fires, a complete batch can be written before the timer fires again.
-
-This means the queue is cleared down as fast as the host machine is capable and minimises the number of entries to be flushed at the end of a tracking session when &lt;ESC&gt; is used to close the terminal application.
-
-The following are host-based recommended settings:
-
-| Host            | WriterInterval | WriterBatchSize | AutoLookup | TrackPosition      |
-| --------------- | -------------- | --------------- | ---------- | ------------------ |
-| Raspberry Pi 4B | 10000          | 1500            | false      | false <sup>1</sup> |
-| Apple M4        | 30000          | 20000           | true       | true               |
-| Other           | 30000          | 20000           | true       | true               |
-
-__Notes:__
-
-1. It is possible to enable position tracking on the Pi 4B but this may result in a delay on exiting the application while entries are flushed from the queue. It may also be necessary to adjust the queued writer parameters
