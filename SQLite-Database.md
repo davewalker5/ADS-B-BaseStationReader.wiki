@@ -54,16 +54,16 @@
   - When an aircraft moves out of range and is removed from the tracking collection, a notional "lock timer" starts
   - If it's seen again within the timout, the record remains unlocked to avoid duplication of aircraft records for the same flight
   - Once the timeout is reached, the record is locked and any further updates for that ICAO address result in a new record
-  - When the QueuedWriter starts, it immediately queues updates to mark all records that are not currently locked as locked, before accepting any other updates into the queue
+  - When the ContinuousWrtier starts, it immediately queues updates to mark all records that are not currently locked as locked, before accepting any other updates into the queue
 - Records marked as "Locked" are not considered candidates for further updates
 
-## Queued Writing
+## Serial Writing
 
 - [SQLite](https://sqlite.org/index.html) has been chosen as an appropriate DBMS for storing the data
 - It allows multiple readers but, at any one time, there can only be a single writer
 - As indicated above, the AircraftTracker exposes multiple events that require updates to be written to the database
 - If the console application attempts to write to the database from the event handlers as soon as an event notification is received, at some point a conflict arises between multiple concurrent updates and a "database is locked" error is thrown
-- Asynchronous, queued writing to the tracking database is required to avoid these conflicts and this is what the FIFO queue and the QueuedWriter implement
+- Asynchronous, queued writing to the tracking database is required to avoid these conflicts and this is what the FIFO queue and the ContinusousWriter implement
 - This architecture has the further advantage that database updates are separated from the subscribing application
 
 ## Querying the Database
