@@ -2,35 +2,36 @@
 
 - The appsettings.json file in the console application project contains the following keys and command line options for specifying them on-the-fly:
 
-| Option              | Short Form | Setting                | Description                                                                    |
-| ------------------- | ---------- | ---------------------- | ------------------------------------------------------------------------------ |
-| --help              | -h         | -                      | Show command line help                                                         |
-| --app-timeout       | -a         | ApplicationTimeout     | Timeout (ms) after which the application will quit of no messages are recieved |
-| --auto-lookup       | -al        | AutoLookup             | Automatically lookup aircraft and flights via the external APIs                |
-| --cleardown         | -cd        | ClearDown              | Delete tracking records from the database before starting                      |
-| --enable-sql-writer | -w         | EnableSqlWriter        | Log file path and name                                                         |
-| --flight-api        | -fapi      | FlightApi              | Specify the name of an API to use for lookups                                  |
-| --host              | -ho        | Host                   | Host to connect to for data stream                                             |
-| --log-file          | -l         | LogFile                | Log file path and name                                                         |
-| --max-rows          | -m         | MaximumRows            | Maximum number of rows displayed                                               |
-| --max-altitude      | -maxa      | MaximumTrackedAltitude | Maximum altitude (ft) at which an aircraft will be tracked                     |
-| --max-distance      | -maxd      | MaximumTrackedDistance | Maximum distance (Nm) at which an aircraft will be tracked                     |
-| --log-level         | -ll        | MinimumLogLevel        | Minimum logging level (Debug, Info, Warning or Error)                          |
-| --min-altitude      | -mina      | MinimumTrackedAltitude | Minimum altitude (ft) at which an aircraft will be tracked                     |
-| --port              | -p         | Port                   | Port to connect to for data stream                                             |
-| --tracking-profile  | -tpro      | -                      | Specify a JSON format tracking profile                                         |
-| --latitude          | -la        | ReceiverLatitude       | Receiver latitude                                                              |
-| --longitude         | -lo        | ReceiverLongitude      | Receiver longitude                                                             |
-| --auto-restart      | -ar        | RestartOnTimeout       | Automatically restart the tracker after a timeout                              |
-| --settings          | -s         | -                      | Specify an alternative application settings file                               |
-| --read-timeout      | -t         | SocketReadTimeout      | Timeout (ms) for socket read operations                                        |
-| --lock              | -k         | TimeToLock             | Time (ms) to locking of active database records                                |
-| --recent            | -r         | TimeToRecent           | Time (ms) to 'recent' staleness                                                |
-| --remove            | -x         | TimeToRemoval          | Time (ms) to removal of stale records                                          |
-| --stale             | -st        | TimeToStale            | Time (ms) to 'stale' staleness                                                 |
-| --behaviours        | -b         | TrackedBehaviours      | Specify a list of aircraft behaviours to track                                 |
-| --track-position    | -tpos      | TrackPosition          | Set to true to record aircraft position over time                              |
-| --verbose           | -v         | VerboseLogging         | Enable verbose logging at debug log level                                      |
+| Option              | Short Form | Setting                      | Description                                                                    |
+| ------------------- | ---------- | ---------------------------- | ------------------------------------------------------------------------------ |
+| --help              | -h         | -                            | Show command line help                                                         |
+| --app-timeout       | -a         | ApplicationTimeout           | Timeout (ms) after which the application will quit of no messages are recieved |
+| --auto-lookup       | -al        | AutoLookup                   | Automatically lookup aircraft and flights via the external APIs                |
+| --cleardown         | -cd        | ClearDown                    | Delete tracking records from the database before starting                      |
+| --enable-sql-writer | -w         | EnableSqlWriter              | Log file path and name                                                         |
+| --flight-api        | -fapi      | FlightApi                    | Specify the name of an API to use for lookups                                  |
+| --host              | -ho        | Host                         | Host to connect to for data stream                                             |
+| --log-file          | -l         | LogFile                      | Log file path and name                                                         |
+| --max-rows          | -m         | MaximumRows                  | Maximum number of rows displayed                                               |
+| --max-altitude      | -maxa      | MaximumTrackedAltitude       | Maximum altitude (ft) at which an aircraft will be tracked                     |
+| --max-distance      | -maxd      | MaximumTrackedDistance       | Maximum distance (Nm) at which an aircraft will be tracked                     |
+| --log-level         | -ll        | MinimumLogLevel              | Minimum logging level (Debug, Info, Warning or Error)                          |
+| --min-altitude      | -mina      | MinimumTrackedAltitude       | Minimum altitude (ft) at which an aircraft will be tracked                     |
+| --port              | -p         | Port                         | Port to connect to for data stream                                             |
+| --tracking-profile  | -tpro      | -                            | Specify a JSON format tracking profile                                         |
+| --latitude          | -la        | ReceiverLatitude             | Receiver latitude                                                              |
+| --longitude         | -lo        | ReceiverLongitude            | Receiver longitude                                                             |
+| --auto-restart      | -ar        | RestartOnTimeout             | Automatically restart the tracker after a timeout                              |
+| --settings          | -s         | -                            | Specify an alternative application settings file                               |
+| --read-timeout      | -t         | SocketReadTimeout            | Timeout (ms) for socket read operations                                        |
+| --lock              | -k         | TimeToLock                   | Time (ms) to locking of active database records                                |
+| --recent            | -r         | TimeToRecent                 | Time (ms) to 'recent' staleness                                                |
+| --remove            | -x         | TimeToRemoval                | Time (ms) to removal of stale records                                          |
+| --stale             | -st        | TimeToStale                  | Time (ms) to 'stale' staleness                                                 |
+| --behaviours        | -b         | TrackedBehaviours            | Specify a list of aircraft behaviours to track                                 |
+| --track-position    | -tpos      | TrackPosition                | Set to true to record aircraft position over time                              |
+| --aircraft-interval | -ai        | AircraftNotificationInterval | Interval, in ms, at which aircraft notifications are sent to the UI            |
+| --verbose           | -v         | VerboseLogging               | Enable verbose logging at debug log level                                      |
 
 > [!NOTE]
 > On low-powered hardware it is not recommended to enable live lookup - in such cases, offline lookup is recommended instead
@@ -98,8 +99,8 @@
 - This can delay application exit
 - The following are hardware recommended settings for enabling the SQL writer:
 
-| Host            | EnableSqlWriter | AutoLookup | TrackPosition |
-| --------------- | --------------- | ---------- | ------------- |
-| Raspberry Pi 4B | true            | false      | false         |
-| Apple M4        | true            | true       | true          |
-| Other           | true            | true       | true          |
+| Host            | EnableSqlWriter | AutoLookup | TrackPosition | AircraftNotificationInterval |
+| --------------- | --------------- | ---------- | ------------- | ---------------------------- |
+| Raspberry Pi 4B | true            | false      | false         | 1000                         |
+| Apple M4        | true            | true       | true          | 1000                         |
+| Other           | true            | true       | true          | 1000                         |
