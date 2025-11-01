@@ -90,3 +90,17 @@
 
 ![Raspberry Pi](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/RaspberryPi.jpg)
 
+## Recommended Queued Writer Settings
+
+- The continuous writer processes writes to the database and live API lookup requests.
+- How quickly entries are flushed from the queue in a given time period is dependent on the hardware running the application
+- If entries aren't flushed from the queue quickly enough, a significant backlog can build up that is fludhed when &lt;ESC&gt; is used to close the terminal application
+- This can delay application exit
+
+The following are host-based recommended settings:
+
+| Host            | AutoLookup | TrackPosition |
+| --------------- | ---------- | ------------- |
+| Raspberry Pi 4B | false      | false         |
+| Apple M4        | true       | true          |
+| Other           | true       | true          |
