@@ -99,8 +99,11 @@
 - This can delay application exit
 - The following are hardware recommended settings for enabling the SQL writer:
 
-| Host            | EnableSqlWriter | AutoLookup | TrackPosition | AircraftNotificationInterval |
-| --------------- | --------------- | ---------- | ------------- | ---------------------------- |
-| Raspberry Pi 4B | true            | false      | true          | 1000                         |
-| Apple M4        | true            | true       | true          | 1000                         |
-| Other           | true            | true       | true          | 1000                         |
+| Host            | EnableSqlWriter | AutoLookup         | TrackPosition | AircraftNotificationInterval |
+| --------------- | --------------- | ------------------ | ------------- | ---------------------------- |
+| Raspberry Pi 4B | true            | false              | true          | 1000                         |
+| Apple M4        | true            | false <sup>1</sup> | true          | 1000                         |
+
+__Notes__:
+
+1. Auto-lookup will work on more performant hardware but in practice offline lookup may be a better option
