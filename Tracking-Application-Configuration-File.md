@@ -101,6 +101,6 @@
 
 | Host            | EnableSqlWriter | AutoLookup | TrackPosition | AircraftNotificationInterval |
 | --------------- | --------------- | ---------- | ------------- | ---------------------------- |
-| Raspberry Pi 4B | true            | false      | false         | 1000                         |
+| Raspberry Pi 4B | true            | false      | true          | 1000                         |
 | Apple M4        | true            | true       | true          | 1000                         |
 | Other           | true            | true       | true          | 1000                         |
