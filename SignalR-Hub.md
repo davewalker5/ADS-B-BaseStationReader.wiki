@@ -4,21 +4,19 @@ The Tracker Hub implements a "headless" implementation of the tracking applicati
 
 The hub exposes two messages:
 
-| Name            | Data            | Comments                                                           |
-| --------------- | --------------- | ------------------------------------------------------------------ |
-| aircraftUpdate  | TrackedAircraft | Update to aircraft properties, including the "staleness" indicator |
-| aircraftRemoved | TrackedAircraft | Aircraft has been removed and is no longer tracked                 |
-
-The TrackedAircraft entity is declared in the BaseStationReader.Entities project.
+| Name            | Data               | Comments                                                           |
+| --------------- | ------------------ | ------------------------------------------------------------------ |
+| aircraftUpdate  | TrackedAircraftDto | Update to aircraft properties, including the "staleness" indicator |
+| aircraftRemoved | TrackedAircraftDto | Aircraft has been removed and is no longer tracked                 |
 
 ## Configuration
 
 The appsettings.json file and associated command-line options for the Tracker Hub are identical to that for the console-based tracking application but the following keys are ignored:
 
-| Option              | Short Form | Setting     | Description                                                        |
-| ------------------- | ---------- | ----------- | ------------------------------------------------------------------ |
-| --max-rows          | -m         | MaximumRows | Maximum number of rows displayed                                   |
-| ApplicationSettings | -          | Columns     | Set of column definitions for columns to be included in the output |
+| Option     | Short Form | Setting     | Description                                                        |
+| ---------- | ---------- | ----------- | ------------------------------------------------------------------ |
+| --max-rows | -m         | MaximumRows | Maximum number of rows displayed                                   |
+| -          | -          | Columns     | Set of column definitions for columns to be included in the output |
 
 ## Running the Hub
 
@@ -37,7 +35,7 @@ dotnet run
 
 ```
 ================================================================================
-Aircraft Tracker Hub v2.6.0.0: 127.0.0.1:30003
+Aircraft Tracker Hub v2.6.1.0: 127.0.0.1:30003
 Output will be logged to /Users/dave/Tracker/TrackerHub.log
 Press ESC to stop the hub
 info: Microsoft.Hosting.Lifetime[14]
