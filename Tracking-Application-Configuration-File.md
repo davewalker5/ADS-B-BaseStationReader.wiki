@@ -6,10 +6,8 @@
 | ------------------- | ---------- | ---------------------------- | ------------------------------------------------------------------------------ |
 | --help              | -h         | -                            | Show command line help                                                         |
 | --app-timeout       | -a         | ApplicationTimeout           | Timeout (ms) after which the application will quit of no messages are recieved |
-| --auto-lookup       | -al        | AutoLookup                   | Automatically lookup aircraft and flights via the external APIs                |
 | --cleardown         | -cd        | ClearDown                    | Delete tracking records from the database before starting                      |
 | --enable-sql-writer | -w         | EnableSqlWriter              | Log file path and name                                                         |
-| --flight-api        | -fapi      | FlightApi                    | Specify the name of an API to use for lookups                                  |
 | --host              | -ho        | Host                         | Host to connect to for data stream                                             |
 | --log-file          | -l         | LogFile                      | Log file path and name                                                         |
 | --max-rows          | -m         | MaximumRows                  | Maximum number of rows displayed                                               |
@@ -33,9 +31,6 @@
 | --aircraft-interval | -ai        | AircraftNotificationInterval | Interval, in ms, at which aircraft notifications are sent to the UI            |
 | --verbose           | -v         | VerboseLogging               | Enable verbose logging at debug log level                                      |
 
-> [!NOTE]
-> On low-powered hardware it is not recommended to enable live lookup - in such cases, offline lookup is recommended instead
-
 ## Additional Settings and Database Connection String
 
 - The appsettings.json file in the console application project contains the following keys that are not mapped to command line options:
@@ -43,8 +38,6 @@
 | Section             | Key                 | Command Line | Short Name | Purpose                                                                                      |
 | ------------------- | ------------------- | ------------ | ---------- | -------------------------------------------------------------------------------------------- |
 | ApplicationSettings | Columns             | -            | -          | Set of column definitions for columns to be included in the output                           |
-| ApplicationSettings | ApiEndpoints        | -            | -          | Set of endpoint definitions for external APIs - see the external API integration sections    |
-| ApplicationSettings | ApiServices         | -            | -          | Set of API service definitions for external APIs - see the external API integration sections |
 | ConnectionStrings   | BaseStationReaderDB | -            | -          | SQLite connection string for the database                                                    |
 
 - Values may also be passed using the indicated command line arguments, in which case the values are first read from the configuration file and then any values specified on the command line are then applied
@@ -93,17 +86,13 @@
 
 ## Recommended Continuous Writer Settings
 
-- The continuous writer processes writes to the database and live API lookup requests
+- The continuous writer processes writes to the database
 - How quickly entries are flushed from the queue in a given time period is dependent on the hardware running the application
 - If entries aren't flushed from the queue quickly enough, a significant backlog can build up that is fludhed when &lt;ESC&gt; is used to close the terminal application
 - This can delay application exit
 - The following are hardware recommended settings for enabling the SQL writer:
 
-| Host            | EnableSqlWriter | AutoLookup         | TrackPosition | AircraftNotificationInterval |
-| --------------- | --------------- | ------------------ | ------------- | ---------------------------- |
-| Raspberry Pi 4B | true            | false              | true          | 1000                         |
-| Apple M4        | true            | false <sup>1</sup> | true          | 1000                         |
-
-__Notes__:
-
-1. Auto-lookup will work on more performant hardware but in practice offline lookup may be a better option
+| Host            | EnableSqlWriter | TrackPosition | AircraftNotificationInterval |
+| --------------- | --------------- | ------------- | ---------------------------- |
+| Raspberry Pi 4B | true            | true          | 1000                         |
+| Apple M4        | true            | true          | 1000                         |
