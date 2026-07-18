@@ -1,6 +1,6 @@
 ## Overview
 
-Not all flight APIs support lookup of active flights by aircraft address. To support use of these APIs while tracking with auto-lookup enabled, a mechanism is needed to map from the data that is available from the ADS-B messages to a criterion that the APIs do support for flight lookup, typically the flight number. Flight number mappings provide that mechanism.
+Not all flight APIs support lookup by aircraft address. Flight number mappings provide a way to map the callsign recorded during tracking to the flight number accepted by those APIs.
 
 Each flight number mapping has the following properties:
 
@@ -17,7 +17,7 @@ Each flight number mapping has the following properties:
 | Callsign    | Callsign returned in the ADS-B messages        | Used to lookup a flight number for an active flight            |
 | FileName    | Schedule file from which the record was loaded | Useful metadata, not used during lookup                        |
 
-If an external API doesn't support use of aircraft address for live flight lookup but does support use of flight number, the API integration first uses the callsign from the ADS-B messages to lookup a flight number in the mapping table and then uses that flight number to perform a lookup of the flight details.
+If an external API doesn't support use of aircraft address but does support use of flight number, the API integration first uses the callsign from the ADS-B messages to look up a flight number in the mapping table and then uses that flight number to retrieve the flight details.
 
 ## Populating the Flight Number Mapping Table
 
