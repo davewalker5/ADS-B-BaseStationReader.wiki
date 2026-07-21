@@ -4,72 +4,130 @@
 
 ## Live Tracking Data
 
-- Live tracking data, extracted from BaseStation messages, is written to the following tables:
+Live tracking data is derived from BaseStation messages received by ADS-B Tracker and is written to the following tables:
 
 | Table Name       | Contents                                                                          |
 | ---------------- | --------------------------------------------------------------------------------- |
-| TRACKED_AIRCRAFT | Aircraft 24-bit ICAO address and latest tracking details for an aircraft          |
-| POSITION         | Timestamped position records, recorded as latitude, longitude and altitude change |
+| TRACKED_AIRCRAFT | Aircraft 24-bit ICAO address and latest tracking details for an observed aircraft |
+| POSITION         | Timestamped position records, including latitude, longitude and altitude changes  |
 
-- Each aircraft tracked in a given session has a record in the TRACKED_AIRCRAFT table that is created when the aircraft is first seen and updated as further messages are received from that aircraft
-- New records are created in the POSITION table as changes are reported, providing a live track of the aircraft
-- Recording of position data can be enabled/disabled via the tracking application configuration file and/or command line arguments to the application
+Each aircraft tracked during a session has a record in the `TRACKED_AIRCRAFT` table. The record is created when the aircraft is first seen and updated as further messages are received.
 
-## Sighting Lookup Data
+When position tracking is enabled, new records are written to the `POSITION` table as position or altitude changes are reported, providing a history of the aircraft's movement.
+
+Recording of position data can be enabled or disabled through the tracking application configuration and command-line options.
+
+## Reference and Sighting Data
+
+The database also contains locally managed reference and sighting data:
 
 | Table Name   | Contents                                                                      |
 | ------------ | ----------------------------------------------------------------------------- |
 | AIRCRAFT     | Aircraft registration and manufacturing details                               |
-| MODEL        | Aircraft model codes and name                                                 |
-| MANUFACTURER | Aircraft model manufacturer details                                           |
-| FLIGHT       | Flight codes, number and route                                                |
-| AIRLINE      | Airline codes and name                                                        |
-| SIGHTING     | Records a sighting of an aircraft operating a given flight at a date and time |
+| MODEL        | Aircraft model codes and names                                                |
+| MANUFACTURER | Aircraft manufacturer details                                                 |
+| FLIGHT       | Flight identifiers, number and route                                          |
+| AIRLINE      | Airline codes and names                                                       |
+| SIGHTING     | Records an observation of an aircraft operating a given flight at a date/time |
+
+Reference data in these tables is managed locally and may be populated through the application's supported import mechanisms.
+
+ADS-B Tracker preferentially uses this locally stored reference data when resolving tracked aircraft and flight details.
+
+External API responses may be used transiently during a lookup where local data is unavailable, but API-returned business data is not written to the reference tables or used to populate a persistent cache.
+
+> [!IMPORTANT]
+> Do not use data obtained from an external API to populate ADS-B Tracker's local reference data or caches without checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
+>
+> The presence of an import, lookup, or storage feature in ADS-B Tracker does not imply that data from any particular source may legally be retained, transformed, redistributed, or reused. Users are responsible for ensuring that their use of source data complies with the applicable terms.
 
 ## Database Management
 
-- The application uses Entity Framework Core and initial creation and management of the database is achieved using EF Core database migrations
-- Both the tracking application and lookup application run the latest migrations on startup
-- This will:
-  - Create the database if it doesn't exist
-  - Apply the latest database structure changes, if not already done
+The application uses Entity Framework Core for database creation and schema management.
+
+Both the tracking application and Lookup Tool apply the latest database migrations on startup.
+
+This will:
+
+* Create the database if it does not already exist
+* Apply any outstanding schema changes
 
 ## Data Import
 
-- The lookup tool provides options to import airline, manufacturer and model information ahead of time
-- This potentially reduces the number of API calls needed to fully populate the lookup data for an aircraft and flight
-- This has both performance and cost advantages, especially if a paid external API is used
+The Lookup Tool provides options to import locally managed reference data, including:
+
+* Airlines
+* Manufacturers
+* Aircraft models
+* Aircraft
+* Flight number/callsign mappings
+
+Imported data is stored in the local database and is used preferentially when resolving tracked aircraft and flights.
+
+The import mechanisms are deliberately independent of the external API integrations. Data should only be imported from sources whose licence and terms permit local retention and reuse.
+
+External API responses are not used automatically to populate or update the local reference tables.
+
+## Transient API Data
+
+Where a lookup cannot be satisfied from locally stored reference data, a configured external API may be queried where supported.
+
+Business data returned by an API is treated as transient:
+
+* It may be parsed and represented as in-memory domain objects
+* It may be used during the current lookup operation
+* It is not written to the local reference database
+* It is not used to populate or update persistent caches
+* It is discarded when the operation completes
+
+This separation keeps persisted reference data distinct from transient third-party API responses and allows the application to respect provider-specific licence and terms-of-service restrictions.
 
 ## Record Locking
 
-- The [ICAO 24-bit address](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes) is used as the unique identifier for an aircraft when writing updates to the database
-- Consequently, if an aircraft goes out of range then comes back into range, the original record would be picked up again on the second pass, though that pass may represent a different flight on a different date
-- Further, from [this article](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes):
+The [ICAO 24-bit address](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes) is used as the identifier for an aircraft when writing tracking updates to the database.
 
-> Mode S equipped aircraft are assigned a unique ICAO 24-bit address or (informally) Mode-S "hex code" upon national registration and this address becomes a part of the aircraft's Certificate of Registration. Normally, the address is never changed, however, the transponders are reprogrammable and, occasionally, are moved from one aircraft to another (presumably for operational or cost purposes), either by maintenance or by changing the appropriate entry in the aircraft's Flight management system
+Consequently, if an aircraft goes out of range and later comes back into range, the same ICAO address may be observed again even though the later observation may represent a different flight or session.
 
-- The record for a given address should only be updated while the aircraft in question remains in range
-- Once it passes out of range, or when a new tracking session is started, if the address is seen again it should result in a new tracking record
-- This is achieved using the "Locked" status on tracking records (see the screenshot, above):
-  - When an aircraft moves out of range and is removed from the tracking collection, a notional "lock timer" starts
-  - If it's seen again within the timout, the record remains unlocked to avoid duplication of aircraft records for the same flight
-  - Once the timeout is reached, the record is locked and any further updates for that ICAO address result in a new record
-  - When the ContinuousWrtier starts, it immediately queues updates to mark all records that are not currently locked as locked, before accepting any other updates into the queue
-- Records marked as "Locked" are not considered candidates for further updates
+Further, from [this article](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes):
+
+> Mode S equipped aircraft are assigned a unique ICAO 24-bit address or (informally) Mode-S "hex code" upon national registration and this address becomes a part of the aircraft's Certificate of Registration. Normally, the address is never changed, however, the transponders are reprogrammable and, occasionally, are moved from one aircraft to another (presumably for operational or cost purposes), either by maintenance or by changing the appropriate entry in the aircraft's Flight management system.
+
+The record for a given ICAO address should only be updated while it represents the current observation.
+
+Once an aircraft passes out of range, or when a new tracking session is started, a later observation of the same address should result in a new tracking record rather than updating an old one.
+
+This is managed using the `Locked` status:
+
+* When an aircraft moves out of range and is removed from the tracking collection, a lock timer begins
+* If the aircraft is seen again within the timeout period, the existing record remains available for update
+* Once the timeout is reached, the record is locked
+* Any later observation of the same ICAO address results in a new tracking record
+* When the `ContinuousWriter` starts, it queues updates to mark any previously unlocked records as locked before accepting new tracking updates
+
+Records marked as `Locked` are not considered candidates for further tracking updates.
 
 ## Serial Writing
 
-- [SQLite](https://sqlite.org/index.html) has been chosen as an appropriate DBMS for storing the data
-- It allows multiple readers but, at any one time, there can only be a single writer
-- As indicated above, the AircraftTracker exposes multiple events that require updates to be written to the database
-- If the console application attempts to write to the database from the event handlers as soon as an event notification is received, at some point a conflict arises between multiple concurrent updates and a "database is locked" error is thrown
-- Asynchronous, queued writing to the tracking database is required to avoid these conflicts and this is what the FIFO queue and the ContinusousWriter implement
-- This architecture has the further advantage that database updates are separated from the subscribing application
+[SQLite](https://sqlite.org/index.html) is used as the database management system.
+
+SQLite supports multiple concurrent readers but only a single writer at a time.
+
+The `AircraftTracker` can generate multiple persistence requests in rapid succession through its event notifications. Writing directly from those event handlers could result in concurrent write attempts and `database is locked` errors.
+
+ADS-B Tracker therefore uses asynchronous serial writing:
+
+1. Database actions are placed into a FIFO queue
+2. The `ContinuousWriter` processes queued actions
+3. Actions are executed one at a time
+4. Write ordering is preserved
+
+This architecture avoids concurrent-writer conflicts and separates database persistence from the components that generate tracking events.
 
 ## Querying the Database
 
-- To avoid conflicts between readers and writers that may cause a "database is locked" error and halt the application, [WAL journal mode](https://www.sqlite.org/wal.html) should be used when querying the database if the application is running
-- The following is an example query that uses a PRAGMA to enable WAL mode then lists all aircraft in the database matching the specified [ICAO 24-bit address](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes):
+When querying the database while the tracking application is running, WAL journal mode should be used to reduce conflicts between readers and the application's writer.
+
+The following example enables WAL mode and lists locally stored aircraft reference records matching a specified ICAO 24-bit address:
 
 ```sql
 PRAGMA journal_mode=WAL;
