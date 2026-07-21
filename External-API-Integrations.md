@@ -19,23 +19,23 @@
 
 ## Local-First Strategy
 
-ADS-B Tracker preferentially uses locally stored reference data before making calls to external APIs.
+ADS-B BaseStation Reader preferentially uses locally stored reference data before making calls to external APIs.
 
 This can:
 
-* Reduce API usage
-* Improve lookup performance
-* Allow aircraft and flights to be identified without dependence on an external service
-* Provide a persistent body of reference data whose provenance and permitted use are known
+- Reduce API usage
+- Improve lookup performance
+- Allow aircraft and flights to be identified without dependence on an external service
+- Provide a persistent body of reference data whose provenance and permitted use are known
 
 Local reference data may be populated through the application's supported import mechanisms using data obtained from appropriate sources.
 
 External APIs act only as fallback lookup sources where the required information is not available locally. Business data returned by an external API is used only for the current lookup and is held transiently in memory. It is not written to the local reference database or used to populate a persistent cache.
 
 > [!IMPORTANT]
-> Do not use data obtained from an external API to populate ADS-B Tracker's local reference data or caches without first checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
+> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data or caches without first checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
 >
-> An API integration being supported by ADS-B Tracker does not imply that data returned by that service may be retained locally. Unless the applicable licence and terms explicitly permit persistent use, API-returned business data should be treated as transient and must not be used to populate the local database or other permanent data stores.
+> An API integration being supported by ADS-B BaseStation Reader does not imply that data returned by that service may be retained locally. Unless the applicable licence and terms explicitly permit persistent use, API-returned business data should be treated as transient and must not be used to populate the local database or other permanent data stores.
 
 ## Aircraft Lookup
 
@@ -49,9 +49,9 @@ If the aircraft is not found locally and a configured external API supports airc
 
 Any aircraft object constructed from an API response is transient:
 
-* It exists only for the current lookup operation
-* Its API-returned properties are not written to the aircraft reference tables
-* It is discarded when the lookup operation completes
+- It exists only for the current lookup operation
+- Its API-returned properties are not written to the aircraft reference tables
+- It is discarded when the lookup operation completes
 
 This allows external APIs to supplement a lookup without using their responses to build or extend the local reference database.
 
@@ -71,9 +71,9 @@ Any flight information returned by the API is used only to construct a transient
 
 API-returned flight data is not:
 
-* Added to the local flight reference tables
-* Used to populate or update flight number/callsign mappings
-* Cached persistently for future lookups
+- Added to the local flight reference tables
+- Used to populate or update flight number/callsign mappings
+- Cached persistently for future lookups
 
 Calls to external flight APIs can be minimised by populating the local flight number/callsign mapping database from appropriately licensed sources.
 
@@ -93,18 +93,18 @@ Persistent airline reference data should instead be populated through the suppor
 
 ## API Data Persistence
 
-ADS-B Tracker distinguishes between:
+ADS-B BaseStation Reader distinguishes between:
 
-* **Locally managed reference data**, which may be stored persistently
-* **API-returned business data**, which is treated as transient unless the provider's terms explicitly permit persistence
+- **Locally managed reference data**, which may be stored persistently
+- **API-returned business data**, which is treated as transient unless the provider's terms explicitly permit persistence
 
 Locally managed reference data includes information imported through the application's supported import mechanisms, subject to the licence and terms governing the original source.
 
-API-returned aircraft, flight, airline, schedule, and similar business data is not persisted by ADS-B Tracker.
+API-returned aircraft, flight, airline, schedule, and similar business data is not persisted by ADS-B BaseStation Reader.
 
 The application may parse an API response and construct domain objects in memory so that the information can be used during the current operation. These objects do not become part of the persistent reference database solely because they were returned successfully by an API.
 
-This separation allows ADS-B Tracker to benefit from external lookup services without treating those services as sources for building a permanent local cache.
+This separation allows ADS-B BaseStation Reader to benefit from external lookup services without treating those services as sources for building a permanent local cache.
 
 ## Configuration
 
