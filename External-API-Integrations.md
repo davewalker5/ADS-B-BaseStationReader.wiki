@@ -17,6 +17,11 @@ __Notes:__
 3. Departure and arrival schedules for an airport can be exported using the lookup tool
 4. Airport weather endpoints are used to report weather via the lookup tool
 
+> [!IMPORTANT]
+> Before using data obtained from an external API to populate ADS-B Tracker's local reference data or caches, check the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
+>
+> An API integration being supported by ADS-B Tracker does not imply that data returned by that service may be retained locally. Where the provider's terms do not permit persistent storage, API responses should be treated as transient and must not be used to populate the local database or other permanent data stores.
+
 ## Aircraft Lookup
 
 The aircraft is identified first, using the following logic:
