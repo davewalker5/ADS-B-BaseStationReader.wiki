@@ -62,9 +62,9 @@ The lookup tool supports the following command line options:
 Pre-populating the tracking database with airline, manufacturer, model and aircraft details and generating and importing flight number/callsign mappings will reduce the number of API calls made during lookups, as the local database takes precedence.
 
 > [!IMPORTANT]
-> Data imported into or stored by ADS-B Tracker must be obtained and used in accordance with the licence, terms of service, copyright, and any other conditions that apply to the source from which the data was obtained.
+> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data or caches, without checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
 >
-> The presence of an import, lookup, or storage feature in ADS-B Tracker does not imply that data from any particular source may legally be retained, transformed, redistributed, or reused. Users are responsible for ensuring that their use of source data complies with the applicable terms.
+> The presence of an import, lookup, or storage feature in ADS-B BaseStation Reader does not imply that data from any particular source may legally be retained, transformed, redistributed, or reused. Users are responsible for ensuring that their use of source data complies with the applicable terms.
 
 ### Airline File Format
 
