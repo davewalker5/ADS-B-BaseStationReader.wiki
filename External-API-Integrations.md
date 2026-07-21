@@ -96,7 +96,7 @@ Persistent airline reference data should instead be populated through the suppor
 ADS-B BaseStation Reader distinguishes between:
 
 - **Locally managed reference data**, which may be stored persistently
-- **API-returned business data**, which is treated as transient unless the provider's terms explicitly permit persistence
+- **API-returned business data**, which is treated as transient and is not persisted by ADS-B BaseStation Reader
 
 Locally managed reference data includes information imported through the application's supported import mechanisms, subject to the licence and terms governing the original source.
 
