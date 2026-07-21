@@ -4,7 +4,7 @@
 
 ## Live Tracking Data
 
-Live tracking data is derived from BaseStation messages received by ADS-B Tracker and is written to the following tables:
+Live tracking data is derived from BaseStation messages received by ADS-B BaseStation Reader and is written to the following tables:
 
 | Table Name       | Contents                                                                          |
 | ---------------- | --------------------------------------------------------------------------------- |
@@ -32,14 +32,14 @@ The database also contains locally managed reference and sighting data:
 
 Reference data in these tables is managed locally and may be populated through the application's supported import mechanisms.
 
-ADS-B Tracker preferentially uses this locally stored reference data when resolving tracked aircraft and flight details.
+ADS-B BaseStation Reader preferentially uses this locally stored reference data when resolving tracked aircraft and flight details.
 
 External API responses may be used transiently during a lookup where local data is unavailable, but API-returned business data is not written to the reference tables or used to populate a persistent cache.
 
 > [!IMPORTANT]
-> Do not use data obtained from an external API to populate ADS-B Tracker's local reference data or caches without checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
+> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data or caches without checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
 >
-> The presence of an import, lookup, or storage feature in ADS-B Tracker does not imply that data from any particular source may legally be retained, transformed, redistributed, or reused. Users are responsible for ensuring that their use of source data complies with the applicable terms.
+> The presence of an import, lookup, or storage feature in ADS-B BaseStation Reader does not imply that data from any particular source may legally be retained, transformed, redistributed, or reused. Users are responsible for ensuring that their use of source data complies with the applicable terms.
 
 ## Database Management
 
@@ -114,7 +114,7 @@ SQLite supports multiple concurrent readers but only a single writer at a time.
 
 The `AircraftTracker` can generate multiple persistence requests in rapid succession through its event notifications. Writing directly from those event handlers could result in concurrent write attempts and `database is locked` errors.
 
-ADS-B Tracker therefore uses asynchronous serial writing:
+ADS-B BaseStation Reader therefore uses asynchronous serial writing:
 
 1. Database actions are placed into a FIFO queue
 2. The `ContinuousWriter` processes queued actions
