@@ -1,27 +1,37 @@
-# Integrated UI and SignalR Hub
-
 ## Overview
 
-The **Tracker Hub** provides the browser-based **Integrated UI** for the ADS-B tracking application and also exposes a **SignalR hub** that compatible clients can use to receive live tracked-aircraft updates.
+The **Tracker Hub** provides the browser-based **Integrated UI** for ADS-B BaseStation Reader and exposes a **SignalR hub** through which compatible clients can receive live tracked-aircraft updates.
 
-The application therefore serves two related purposes:
+The Integrated UI brings together the main workflows involved in observing, inspecting, enriching, and analysing aircraft received by the tracker.
 
-- It provides a browser-based interface for live tracking, historical tracking data, flight analysis, and live radar.
-- It provides a SignalR endpoint through which other applications can consume live aircraft updates.
+It currently provides:
 
-The Integrated UI complements rather than replaces the other applications in the project. The Simulator, Console Tracker, Lookup Tool, Flight Recorder, and reporting notebooks remain independently usable.
+- Live aircraft tracking
+- Receiver-centred live radar
+- Tracking-profile selection and control
+- Historical tracking-record search
+- Historical aircraft-session details
+- Flight-profile and flight-path analysis
+- Airport weather lookup
+- Airport schedule lookup
+- Transient aircraft and flight lookup
+- Reference-data import
+
+The UI is hosted directly by the Tracker Hub, so starting the Tracker Hub also starts the browser application.
 
 The SignalR hub is available at:
 
 ```text
 /hubs/aircraft
-```
+````
 
-The Integrated UI is hosted by the Tracker Hub itself, so starting the Tracker Hub also starts the browser UI.
+The Integrated UI complements rather than replaces the other applications and tools in the project.
+
+The Console Tracker, Simulator, Lookup Tool, Flight Recorder, and reporting notebooks remain independently useful.
 
 ## Starting the UI and Tracker Hub
 
-Before starting the Tracker Hub, make sure an ADS-B message source is running and broadcasting BaseStation-format messages on the host and port configured for the application.
+Before starting the Tracker Hub, make sure that an ADS-B message source is available and broadcasting BaseStation-format messages on the configured host and port.
 
 From a terminal, change to the Tracker Hub project directory:
 
@@ -40,35 +50,38 @@ The terminal output shows the address and port on which the application is liste
 For example:
 
 ```text
-Now listening on: http://0.0.0.0:8089
+Now listening on: https://0.0.0.0:5001
 ```
 
 Open a browser and browse to the local machine using the configured port, for example:
 
 ```text
-http://localhost:8089
+https://localhost:5001
 ```
 
-The Integrated UI should open with the live tracking page.
+The Integrated UI opens on the **Live Tracker** page.
 
-Press **Esc** in the Tracker Hub terminal, or use **Ctrl+C**, to stop the application.
+Use **Ctrl+C** in the Tracker Hub terminal to stop the application.
 
 ## Configuration
 
-Tracker Hub uses the same tracking configuration and command-line options as the console-based Tracker application.
+Tracker Hub uses the same underlying tracking configuration as the console-based Tracker application.
 
-The environment-appropriate _appsettings_ file controls settings including:
+The environment-appropriate `appsettings` file controls settings including:
 
-- The BaseStation message-source host and port
-- The HTTP/HTTPS endpoints exposed by Kestrel
-- CORS configuration where required
+- BaseStation message-source host and port
 - Receiver latitude and longitude
-- Aircraft status and removal timeouts
-- Tracking profiles, behaviours, and limits
+- HTTP/HTTPS endpoints exposed by Kestrel
+- Aircraft lifecycle and removal timeouts
+- Tracking profiles
+- Tracking behaviour and limits
 - Tracking database configuration
 - Continuous database-writing options
-- Integrated UI options such as radar settings
-- Optional Mapbox configuration for flight-path maps
+- Integrated UI settings
+- Radar defaults
+- Optional Mapbox configuration
+- External aviation and weather API services
+- API rate limits and endpoint configuration
 
 For local development this will normally be:
 
@@ -76,159 +89,145 @@ For local development this will normally be:
 BaseStationReader.TrackerHub/appsettings.Development.json
 ```
 
-Before starting the application, make sure:
+Deployment environments may also override appropriate settings using environment variables.
 
-1. The configured BaseStation host and port match the ADS-B message source
-2. The Kestrel configuration exposes the port on which the UI and SignalR hub should be available
-3. Any required CORS settings include clients that need to connect remotely
+Before starting the application, make sure that:
 
-The Integrated UI does not provide controls for modifying these settings while the application is running.
+1. The configured BaseStation host and port match the ADS-B message source.
+2. The configured receiver position is correct for distance and bearing calculations.
+3. Kestrel exposes the required application port.
+4. Any configured external services have appropriate credentials and endpoint settings.
+5. External data is only used in accordance with the provider's current licence and terms.
 
-# Integrated UI
-
-The Integrated UI provides three main areas:
-
-- **Live Tracker** — current aircraft being tracked
-- **Radar** — receiver-centred live radar display
-- **Database** — historical tracking records and flight analysis
-
-Use the navigation at the top of the application to move between them.
+## Integrated UI Navigation
 
 ## Live Tracker
 
-![Live Tracker](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/live-tracker.png)
+![Live Tracker](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/001-live-tracker.png)
 
-The Live Tracker displays aircraft currently held by the Tracker Hub's live tracking state.
+The **Live Tracker** is the primary real-time view of aircraft currently maintained by the Tracker Hub.
 
-It does not use historical database records to determine which aircraft are currently being tracked.
+It reflects the tracker's current in-memory aircraft state rather than historical database records.
 
 The page shows:
 
-- Tracker Hub connection status.
-- Number of aircraft currently being tracked.
-- Active tracking profile.
-- Time of the most recent update.
-- A filterable and sortable aircraft table.
-- Aircraft tracking status.
-- Details for the selected aircraft.
+- Tracker connection state
+- Configured receiver position
+- Active tracking profile
+- Number of currently tracked aircraft
+- Time of the most recent tracker update
+- A filterable live-aircraft table
+- Current telemetry for each aircraft
+- Direct access to transient aircraft and flight lookup
 
-### Aircraft Table
+### Tracking Profiles
 
-Aircraft are identified by their ICAO 24-bit address.
+A tracking profile can be selected from the page before or during an observing workflow.
 
-The live table includes:
+Profiles can define observation criteria such as:
 
-| Column    | Description                                             |
-| --------- | ------------------------------------------------------- |
-| Callsign  | Current flight callsign, when available                 |
-| ICAO      | Aircraft ICAO 24-bit address                            |
-| Status    | Current tracking status                                 |
-| Altitude  | Reported altitude in feet                               |
-| V/S       | Vertical rate in feet per minute                        |
-| Speed     | Ground speed in knots                                   |
-| Heading   | Reported track or heading in degrees                    |
-| Distance  | Distance from the configured receiver in nautical miles |
-| Messages  | Number of messages processed for the aircraft           |
-| Last seen | Time of the most recent aircraft message                |
+- Receiver position
+- Minimum and maximum altitude
+- Maximum tracking distance
+- Included aircraft behaviour
 
-Aircraft normally retain the position they were assigned when they entered the live collection. Updating their telemetry does not continuously reorder the table.
+Typical uses include focusing on:
 
-Select a sortable column heading to sort by that column. Select it again to reverse the sort direction.
+- Airport arrivals
+- Departures
+- Low-level local traffic
+- Aircraft within a defined observation radius
 
-The filter accepts either a callsign or ICAO address.
+The available controls allow the selected profile to be applied and tracking to be started or stopped.
 
-### Aircraft Details
+### Live Aircraft Table
 
-Select an aircraft row to display its current details, including:
+Aircraft are identified internally by their ICAO 24-bit address.
 
-- Tracking status
-- Callsign
-- ICAO address
-- Squawk code
-- Classified behaviour
-- Altitude
-- Vertical rate
-- Latitude and longitude
-- Ground speed
-- Track
-- Distance from the receiver
+The table includes information such as:
 
-The Live Tracker is read-only.
+| Column    | Description                                 |
+| --------- | ------------------------------------------- |
+| Callsign  | Current operational callsign when available |
+| ICAO      | ICAO 24-bit aircraft address                |
+| Status    | Current aircraft lifecycle state            |
+| Altitude  | Reported altitude                           |
+| V/S       | Vertical rate                               |
+| Speed     | Ground speed                                |
+| Heading   | Reported track or heading                   |
+| Distance  | Distance from the configured receiver       |
+| Messages  | Number of messages processed                |
+| Last seen | Time of the most recent message             |
+| Lookup    | Opens transient aircraft and flight lookup  |
+
+The table can be filtered by callsign or ICAO address.
+
+Aircraft normally retain stable row positions while being updated so that changing telemetry does not cause the live display to jump continuously.
+
+### Transient Lookup from Live Tracking
+
+Selecting **Lookup** for a live aircraft opens the Aircraft and Flight Lookup page with the relevant identifiers pre-populated.
+
+This allows an observer to investigate questions such as:
+
+- Which aircraft is using this ICAO address?
+- What is its registration and type?
+- Which recognisable flight corresponds to this callsign?
+- Which airline operates it?
+- What are the origin and destination?
+
+This lookup is interactive and transient.
+
+It is separate from the persistent historical-enrichment workflow.
 
 ## Tracking Status
 
-Aircraft are assigned a tracking status based on their current state:
+Aircraft move through a defined lifecycle.
 
-| Status       | Meaning                                                                         |
-| ------------ | ------------------------------------------------------------------------------- |
-| **Active**   | Messages are currently being received                                           |
-| **Inactive** | Messages were received recently but are not currently arriving                  |
-| **Stale**    | No messages have been received for a while and the aircraft is awaiting removal |
-| **Locked**   | The persisted tracking record has been locked against further updates           |
+| Status       | Meaning                                                               |
+| ------------ | --------------------------------------------------------------------- |
+| **Active**   | Messages are currently being received                                 |
+| **Inactive** | Messages were received recently but are not currently arriving        |
+| **Stale**    | No messages have been received for longer and removal is pending      |
+| **Locked**   | The persisted tracking record has been closed against further updates |
 
-When an aircraft is removed from the Tracker Hub's live tracking collection, it is also removed from the browser display.
+When an aircraft is removed from the live tracking collection, it is also removed from the Live Tracker and Radar displays.
 
-# SignalR Messaging
+## Live Radar
 
-The Tracker Hub exposes its live aircraft feed through SignalR at:
+![Live Radar](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/002-live-radar.png)
 
-```text
-/hubs/aircraft
-```
+The **Radar** page provides a receiver-relative view of aircraft currently being tracked.
 
-Compatible applications can connect to this endpoint independently of the Integrated UI.
+It is intended as an observational display for a personally controlled ADS-B receiver.
 
-The Hub publishes two aircraft messages:
-
-| Message         | Data               | Description                                                                                                                                |
-| --------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| aircraftUpdate  | TrackedAircraftDto | An aircraft has been added or updated. The message contains the latest tracked properties, including tracking state/staleness information. |
-| aircraftRemoved | TrackedAircraftDto | The aircraft has been removed from the live tracking collection and is no longer being tracked.                                            |
-
-Clients should maintain their own view of current aircraft by:
-
-1. Applying each _aircraftUpdate_ to the aircraft identified by its ICAO address
-2. Removing the corresponding aircraft when _aircraftRemoved_ is received
-
-SignalR is used for current live state. Historical tracking records are stored separately in the Tracker Hub database.
-
-## Connection Recovery
-
-The Integrated UI automatically attempts to recover from temporary interruptions to its live connection.
-
-While reconnecting:
-
-- The last known aircraft state can remain visible
-- The connection indicator shows that updates are not currently live
-- Current Hub state is refreshed when the connection is restored
-
-This prevents the browser from continuing indefinitely with aircraft that may have disappeared while the connection was unavailable.
-
-# Live Radar
-
-![Live Radar](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/live-radar.png)
-
-The **Radar** page provides a receiver-centred view of aircraft currently being tracked.
-
-It is intended as an observational display for a personally controlled ADS-B receiver and is **not an air-traffic-control system**.
+It is **not** an air-traffic-control system.
 
 The radar displays:
 
 - The configured receiver at the centre
-- Concentric range rings
 - Compass directions
-- Aircraft positioned relative to the receiver
-- Callsign, or ICAO address when no callsign is available
+- Concentric range rings
+- Aircraft positioned by range and bearing
+- Callsign or ICAO address
 - Altitude
-- Aircraft track where available
+- Aircraft orientation where available
 - Tracking status
 - Recent aircraft trails
-- Details for a selected aircraft
-- Current connection state
-- Tracked-aircraft and position-capable-aircraft counts
+- Tracked-aircraft count
+- Position-capable-aircraft count
 - Active tracking profile
+- Current connection state
 
-Available display ranges are:
+Only aircraft with sufficient position data can be plotted.
+
+Aircraft without a usable position remain part of the live tracking state but are not placed at an artificial radar location.
+
+### Radar Range
+
+The displayed range can be changed without altering the underlying tracking profile.
+
+Available display ranges may include:
 
 - 10 nautical miles
 - 25 nautical miles
@@ -236,212 +235,228 @@ Available display ranges are:
 - 100 nautical miles
 - 200 nautical miles
 
-Only aircraft with sufficient position information can be plotted.
+The radar range controls only the visual display.
 
-Aircraft without complete position data remain part of the tracked-aircraft count but are not drawn at an artificial position.
+Tracking itself remains governed by the active tracking profile and tracker configuration.
+
+### Aircraft Selection
+
+Selecting an aircraft target displays its current telemetry in the radar detail panel.
+
+This allows the radar to be used as both:
+
+- A spatial overview of local activity
+- A way of inspecting an individual live aircraft
 
 ### Radar Trails
 
-The radar can retain a recent trail for each displayed aircraft.
+The radar can retain a recent trail for displayed aircraft.
 
-Trail behaviour is controlled by:
+Trail behaviour is controlled by settings such as:
 
-- TrailSeconds
-- MaximumTrailPoints
-- MaximumTrailAircraft
+```text
+TrailSeconds
+MaximumTrailPoints
+MaximumTrailAircraft
+```
 
-Old trail points are automatically removed.
+Old trail points are discarded automatically.
 
 When an aircraft leaves the live tracking collection, its radar target and trail are removed.
 
-### Radar Configuration
+## Historical Tracking Database
 
-Radar defaults are configured under:
+![Tracking Database](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/003-tracking-database.png)
 
-```text
-WebUi:Radar
-```
+The **Database** area provides read-only access to persisted tracking sessions.
 
-in the environment-appropriate Tracker Hub settings file.
+These records represent aircraft observations previously written to the Tracker Hub SQLite database.
 
-The default configuration uses:
+Historical records are separate from the current in-memory live aircraft collection.
 
-- Maximum range: **50 nautical miles**
-- Trail age: **120 seconds**
-- Maximum trail length: **100 points**
-- Maximum aircraft with trails: **250**
+### Search Filters
 
-The displayed radar range can also be changed temporarily from the Radar page without modifying the saved configuration.
+Historical observations can be filtered using criteria including:
 
-# Historical Tracking Database
-
-![Database Browser](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/database-browser.png)
-
-The **Database** area provides read-only access to historical tracking sessions stored by Tracker Hub.
-
-Historical records are separate from the live aircraft collection.
-
-The browser supports filtering by:
-
-- Observation start and end dates
+- Observation date range
 - ICAO aircraft address
 - Callsign
 - Aircraft registration
 - Airline name
 - Airline IATA or ICAO code
-- IATA or ICAO flight number
+- Flight number
 - Tracking status
-- Minimum and maximum final altitude
-- Maximum final distance from the receiver
+- Minimum altitude
+- Maximum altitude
+- Maximum receiver distance
 - Presence or absence of position history
 - Locked/completed records only
 
 Filters can be combined.
 
-ICAO matching supports the beginning of an address, while callsign and related lookup fields support partial matching.
+The database remains available for read-only browsing while live tracking and continuous persistence continue.
 
-The **Locked/completed records only** option is disabled by default because useful tracking sessions may exist with another final persisted status if the Tracker Hub stopped before the record's final status transition was written.
+### Search Results
 
-### Pagination
-
-The **Rows per page** selector supports:
-
-- 10
-- 25
-- 50
-- 100
-
-records per page.
-
-## Historical Results
-
-Search results are ordered by most recently seen record.
-
-The results include:
+Search results include summary information such as:
 
 | Column         | Description                                         |
 | -------------- | --------------------------------------------------- |
 | Record         | Tracking-record identifier                          |
 | Aircraft       | Callsign, ICAO address, and registration when known |
-| First seen     | Start of the tracking session                       |
-| Last seen      | End of the tracking session                         |
-| Duration       | Elapsed time between first and last observation     |
-| Altitude range | Minimum and maximum recorded altitude               |
+| First seen     | Beginning of the observation                        |
+| Last seen      | End or latest point of the observation              |
+| Duration       | Elapsed observation time                            |
+| Altitude range | Minimum and maximum observed altitude               |
 | Distance range | Minimum and maximum receiver distance               |
-| Positions      | Number of recorded positions                        |
-| Status         | Final persisted tracking status                     |
+| Positions      | Number of recorded position points                  |
+| Status         | Persisted tracking state                            |
 
-Select **View** to open the complete historical record.
+Select **View** to open the complete record.
 
-## Historical Record Details
+## Historical Aircraft Record
 
-![Aircraft Record](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/aircraft-record.png)
+![Aircraft Record](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/004-aircraft-record.png)
 
-The record-detail page includes:
+The historical record page brings together the information captured during one tracked-aircraft observation.
 
-- Session identifier
+It is the main starting point for reviewing an individual completed or historical tracking session.
+
+Summary information includes:
+
+- Tracking-record identifier
+- Callsign
+- ICAO aircraft address
 - Tracking status
-- First and last observation times
-- Tracking duration
+- Session duration
 - Message count
-- Final telemetry
-- Position count
-- Altitude and distance ranges
-- First and final recorded positions
+- Number of recorded positions
+- Altitude range
+- Distance range
 
-Where lookup information is available, it can also show:
+### Session Information
 
-- Aircraft registration
+The session panel includes information such as:
+
+- First seen
+- Last seen
+- Squawk
+- Final speed
+- Final heading or track
+- Final altitude
+- Vertical rate
+- Final distance from the receiver
+
+### Aircraft Information
+
+Where locally available aircraft reference data exists, the record may also show:
+
+- Registration
+- ICAO address
 - Manufacturer
 - Aircraft model
 - Model ICAO code
 - Year manufactured
-- Flight number
+
+### Flight Information
+
+Where locally available flight reference data exists, the page may include:
+
+- IATA flight number
+- ICAO flight number
 - Airline
-- Embarkation
-- Destination
+- Embarkation airport
+- Destination airport
 
-Historical data is read-only through the Integrated UI.
+Aircraft identification and flight identification are independent.
 
-# Flight Analysis
+A historical observation remains useful even when some or all enrichment data is unavailable.
 
-Historical records with suitable position data can be analysed directly from the Integrated UI.
+### Position Boundaries
 
-Two views are available:
+Where position history was recorded, the page shows the first and final stored positions for the observation.
 
-- **Flight Profile**
-- **Flight Path**
+These provide the boundaries of the persisted flight-path data rather than implying that the aircraft was first or last physically present at those exact locations.
 
-## Flight Profile
+### Flight Analysis
 
-![Flight Profile](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/flight-profile.png)
+Where sufficient position history exists, the historical record provides direct links to:
 
-The Flight Profile page displays the aircraft's altitude during the recorded tracking session.
+- **Flight profile**
+- **Flight path**
 
-Summary information includes:
+The analysis views therefore form part of the historical-record workflow rather than a separate unrelated reporting area.
+
+### Flight Profile
+
+The **Flight Profile** view presents the aircraft's altitude behaviour through the recorded tracking session.
+
+Typical summary information includes:
 
 - Initial altitude
 - Final altitude
 - Minimum altitude
 - Maximum altitude
-- Closest distance from the receiver
-- Furthest distance from the receiver
+- Closest receiver distance
+- Furthest receiver distance
 - Tracking duration
 - Number of recorded positions
 
-Two interactive charts are provided:
+Interactive charts include:
 
-- **Altitude versus distance from the receiver**
-- **Altitude versus elapsed tracking time**
+- Altitude versus receiver distance
+- Altitude versus elapsed observation time
 
-Positions remain in chronological order.
+Positions are retained in chronological order.
 
-This means the distance chart may move backwards as well as forwards along its horizontal axis as an aircraft approaches and then moves away from the receiver.
+This means a distance-based chart may move in both directions as an aircraft approaches and then recedes from the receiver.
 
-Hover over or focus a chart point to inspect information including:
+### Flight Path
 
-- Position sequence
-- Timestamp or receiver distance
-- Altitude
-- Bearing from the receiver when available
-- Latitude and longitude when recorded
+![Three-Dimensional Flight Path](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/005-3D-flight-ribbon.png)
 
-Records without enough usable position data display an insufficient-data message rather than an empty chart.
+The **Flight Path** view is opened from the historical aircraft record and provides geographic and three-dimensional representations of the stored position history.
 
-Missing values are not treated as zero.
+The full analysis may include:
 
-## Flight Path
-
-![Flight Profile](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/3d-flightpath.png)
-
-The Flight Path page provides both geographic and three-dimensional representations of a historical tracking session.
-
-It includes:
-
-- A two-dimensional latitude/longitude flight path
-- An interactive three-dimensional flight path incorporating altitude
+- Two-dimensional geographic flight path
+- Interactive three-dimensional flight path
 - Start and end markers
-- The configured receiver position
-- Details for recorded positions
-- Separate path segments where significant reception gaps occurred
-- A ground trace beneath the three-dimensional path
-- Aircraft, flight, route, and session information
-- Colouring by altitude, elapsed time, or receiver distance
-- Optional Mapbox ground imagery
+- Receiver-relative positioning
+- Ground trace
+- Altitude representation
+- Separate track segments where reception gaps occur
+- Position details
+- Aircraft and flight context
+- Optional geographic ground imagery
 
-Mouse or touch controls can be used to:
+The three-dimensional view presents the recorded path as a flight ribbon, allowing altitude change and horizontal movement to be interpreted together.
 
-- Pan and zoom the geographic view
-- Rotate the three-dimensional scene
-- Pan and zoom the three-dimensional view
+Interactive controls allow the user to:
 
-The Integrated UI implements the commonly used analysis previously available through the flight-path reporting notebook.
+- Rotate the scene
+- Pan
+- Zoom
+- Inspect the path from different viewpoints
 
-The notebooks remain available separately for experimental analysis, custom reporting, and standalone exports.
+Depending on the selected analysis options, colouring may represent values such as:
 
-## Optional Mapbox Ground Imagery
+- Altitude
+- Elapsed time
+- Receiver distance
 
-Mapbox imagery is optional.
+The Integrated UI incorporates the commonly used analysis previously developed through the project's Jupyter reporting notebooks.
+
+The notebooks remain useful for:
+
+- Experimental analysis
+- Custom reporting
+- Development of new visualisations
+- Standalone exports
+
+#### Optional Mapbox Ground Imagery
+
+Mapbox imagery can optionally provide geographic context beneath flight-path visualisations.
 
 Configure it in the environment-appropriate Tracker Hub settings file:
 
@@ -452,59 +467,269 @@ Configure it in the environment-appropriate Tracker Hub settings file:
 }
 ```
 
-When configured, Mapbox imagery is used as geographic context beneath the flight-path visualisations.
+When configured, map imagery is used as supporting geographic context.
 
-If _AccessToken_ is empty, the flight paths still work but no Mapbox ground imagery is displayed.
+If no access token is configured, or if remote imagery cannot be retrieved, the flight-path analysis remains usable without it.
 
-Invalid tokens, remote-service failures, or image-loading failures also fall back to a blank ground view without preventing the flight path itself from being displayed.
+Map imagery is therefore an optional enhancement rather than a requirement for flight-path analysis.
 
-# Database and Live Tracking
+## Airport Weather
 
-The Tracker Hub database is used for persisted tracking history while current aircraft are maintained as live tracking state.
+The **Weather** page retrieves and decodes aviation weather reports for airports held in the local airport reference database.
 
-The same configured database is used for:
+The available report types depend on the configured API services.
 
-- Continuous tracking writes
-- Historical searches
-- Historical record details
-- Flight-profile analysis
-- Flight-path analysis
+Supported workflows may include:
 
-Historical browsing is read-only and can be used while live tracking continues.
+- Current weather observations — METAR
+- Terminal aerodrome forecasts — TAF
 
-The Integrated UI does not provide:
+Weather information provides useful observational context but is separate from aircraft tracking itself.
 
-- Database editing
-- Record deletion
-- Generic SQL execution
-- Database synchronisation
-- Automatic transfer of tracking records into Flight Recorder
+### METAR
 
-The [**Flight Recorder**](https://github.com/davewalker5/FlightRecorder) remains a separate application. It can consume the Tracker Hub's live SignalR feed, but its own recorded sighting data is not integrated with the Tracker Hub tracking database.
+![METAR Weather](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/006-METAR.png)
 
-# Relationship to Other Applications
+A configured METAR-capable service can be selected along with an airport.
 
-The Integrated UI and Tracker Hub form one application, but the wider ADS-B tracking system remains modular.
+The page displays both:
+
+- The raw METAR report
+- A decoded human-readable interpretation
+
+Decoded information may include:
+
+- Report type
+- Airport
+- Observation time
+- Wind
+- Visibility
+- Cloud
+- Temperature
+- Dew point
+- Pressure
+- Observation characteristics
+
+The original aviation report remains visible alongside the decoded representation so that the interpretation does not replace the source data.
+
+### TAF
+
+![TAF Weather Forecast](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/007-TAF.png)
+
+Where a configured service supports TAF retrieval, the same Weather page can retrieve terminal forecasts.
+
+The page displays:
+
+- Raw TAF
+- Decoded report type
+- Airport
+- Issue time
+- Validity period
+- Forecast conditions
+- Wind
+- Cloud
+- Temporary conditions
+- Becoming conditions
+
+TAF and METAR support is provider-dependent.
+
+Only services with the appropriate configured endpoint are available for the selected report type.
+
+## Airport Schedule
+
+![Airport Schedule](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/008-airport-schedule.png)
+
+The **Schedule** page retrieves airport schedule information from a configured schedule service.
+
+Its primary purpose within ADS-B BaseStation Reader is to support local aircraft and flight identification.
+
+A schedule lookup specifies:
+
+- Airport
+- API service
+- Start date and time
+- End date and time
+
+The configured provider may impose its own restrictions on the maximum query interval.
+
+### Schedule Results
+
+Where available, schedule records may include:
+
+- Operational callsign
+- IATA flight number
+- Airline IATA code
+- Airline ICAO code
+- Airline name
+- Airport IATA code
+- Airport ICAO code
+- Airport name
+- Embarkation airport
+- Destination airport
+- Arrival or departure direction
+- Mapping completeness
+
+The page may distinguish complete and incomplete schedule information, the latter having key schedule properties missing.
+
+## Aircraft and Flight Lookup
+
+![Aircraft and Flight Lookup](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/009-aircraft-lookup.png)
+
+The **Lookup** page provides transient aircraft and flight identification.
+
+It can be opened directly or entered from the Live Tracker with the observed aircraft identifiers already populated.
+
+### Aircraft Results
+
+Aircraft lookup may return:
+
+- ICAO aircraft address
+- Registration
+- Manufacturer
+- Aircraft model
+- Model IATA code
+- Model ICAO code
+- Aircraft age or manufacturing information where available
+
+### Flight Results
+
+Flight lookup may return:
+
+- Callsign
+- IATA flight number
+- ICAO flight number
+- Airline IATA code
+- Airline ICAO code
+- Airline name
+- Embarkation
+- Destination
+- Aircraft identifier
+- Model information where available
+
+### Transient External Lookup
+
+The Lookup page is deliberately suitable for one-off investigation.
+
+API-returned business data is treated as transient and is not persisted to the local database.
+
+This keeps a clear distinction between:
+
+- Direct ADS-B observation
+- Locally curated reference data
+- Transient external enrichment
+
+## Import Reference Data
+
+![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/010-import-reference-data.png)
+
+The **Import** page loads locally managed aviation reference data into the tracker database from CSV files.
+
+Supported datasets include:
+
+- Aircraft
+- Airlines
+- Airports
+- Flight mappings
+- Manufacturers
+- Aircraft models
+
+The page presents each reference-data type as a separate import workflow.
+
+### Local Reference Data
+
+Reference data supports human-readable identification of observations.
+
+Examples include mapping ICAO aircraft addresses to manufacturer, model and registration details and mapping flight callsigns to IATA flight numbers, origin, destination and airline.
+
+ADS-B BaseStation Reader prefers this local knowledge and uses it exclusively, with no external API fallback, when resolving historical tracking data to associated aircraft and flight details.
+
+> [!IMPORTANT]
+> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data or caches without first checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
+
+## SignalR Messaging
+
+The Tracker Hub exposes its live aircraft feed through SignalR at:
+
+```text
+/hubs/aircraft
+```
+
+Compatible applications can connect independently of the Integrated UI.
+
+The Hub publishes aircraft-state messages including:
+
+| Message           | Data                 | Description                                                    |
+| ----------------- | -------------------- | -------------------------------------------------------------- |
+| `aircraftUpdate`  | `TrackedAircraftDto` | An aircraft has been added or updated                          |
+| `aircraftRemoved` | `TrackedAircraftDto` | An aircraft has been removed from the live tracking collection |
+
+Clients should maintain their own current-aircraft view by:
+
+1. Applying each `aircraftUpdate` to the aircraft identified by its ICAO address.
+2. Removing the corresponding aircraft when `aircraftRemoved` is received.
+
+SignalR represents current live state.
+
+Historical tracking records are stored separately in SQLite.
+
+## Connection Recovery
+
+The Integrated UI automatically attempts to recover from temporary interruptions to its live SignalR connection.
+
+While reconnecting:
+
+- The last known aircraft state may remain visible.
+- The connection indicator shows that the feed is not currently live.
+- Current Hub state is refreshed when the connection is restored.
+
+This avoids leaving the browser indefinitely displaying stale aircraft that may have disappeared while the connection was unavailable.
+
+## Relationship to Other Applications
+
+The Integrated UI and Tracker Hub provide a unified operational interface, but ADS-B BaseStation Reader remains modular.
 
 ### Console Tracker
 
-The Console Tracker remains independently usable for terminal-based tracking.
+The Console Tracker remains independently usable for:
 
-It shares the same general tracking configuration and command-line options as the Tracker Hub.
+- Terminal-based monitoring
+- Raspberry Pi deployments
+- Lightweight tracking
+- Minimal-resource environments
+
+It uses the same underlying tracking architecture and configuration concepts.
 
 ### Simulator
 
-The Simulator remains a separate source of BaseStation-format messages and can be used as the message source for either the Console Tracker or Tracker Hub.
+The Simulator remains a separate BaseStation-format message source.
+
+It can be used in place of live ADS-B traffic for:
+
+- Development
+- Testing
+- UI validation
+- Aircraft lifecycle testing
+- Persistence testing
 
 ### Flight Recorder
 
-[Flight Recorder](https://github.com/davewalker5/FlightRecorder) remains a separate application for manually recording aircraft sightings.
+[Flight Recorder](https://github.com/davewalker5/FlightRecorder) remains a separate application for manually curated aircraft sightings.
 
-It can consume and display live information from the Tracker Hub through SignalR, but its stored sighting data is separate from Tracker Hub tracking records.
+It can consume live information from the Tracker Hub through SignalR.
+
+Its stored sightings remain separate from Tracker Hub tracking records.
+
+The relationship is therefore:
+
+- Live presentation integration: supported
+- Shared tracking database: no
+- Automatic sighting synchronisation: no
 
 ### Lookup Tool
 
-Aircraft and flight lookup functionality remains separate from the Integrated UI except where existing lookup information is displayed alongside historical tracking records.
+The standalone Lookup Tool remains useful for command-line or independent lookup workflows.
+
+Equivalent or related lookup capabilities are now increasingly available through the Integrated UI.
 
 ### Reporting Notebooks
 
@@ -513,34 +738,7 @@ The reporting notebooks remain available for:
 - Experimental analysis
 - Custom reporting
 - Development of new visualisations
-- Standalone output and export
+- Standalone exports
+- Investigations beyond the scope of the main UI
 
-The Integrated UI incorporates selected mature analysis features without turning the application into a general-purpose reporting or BI system.
-
-# Current Scope
-
-The Integrated UI currently provides:
-
-- Live aircraft monitoring
-- SignalR access to current aircraft updates
-- Receiver-centred live radar
-- Historical tracking-record search
-- Historical record details
-- Flight-profile charts
-- Two-dimensional geographic flight paths
-- Interactive three-dimensional flight paths
-- Optional Mapbox geographic imagery
-
-It does **not** provide:
-
-- Tracker configuration editing
-- Starting or stopping external ADS-B message sources
-- Database modification
-- A general-purpose report designer
-- Arbitrary Python or notebook execution
-- Global flight tracking
-- Multi-receiver triangulation
-- Collision prediction or separation alerts
-- Certified air-traffic-control functionality
-
-The overall design keeps live tracking, historical exploration, and commonly used analysis together in one browser interface while retaining the flexibility of the separate applications and reporting tools.
+Mature analysis features can be moved into the Integrated UI without turning it into a general-purpose BI or notebook environment.
