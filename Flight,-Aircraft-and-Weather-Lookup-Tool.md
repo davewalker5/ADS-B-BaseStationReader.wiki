@@ -41,7 +41,7 @@ The lookup tool supports the following command line options:
 | --arrival              | -ar        | Specify a comma-separated list of arrival airport ICAO/IATA codes                  |
 | --create-sightings     | -cs        | If true, create sightings relating flights and aircraft when a lookup is completed |
 | --departure            | -d         | Specify a comma-separated list of departure airport ICAO/IATA codes                |
-| --export-schedule      | -es        | Export schedule information for an airport to a JSON file                          |
+| --airport-schedule     | -as        | Look up and tabulate schedule information for an airport                           |
 | --flight-api           | -fapi      | Specify the name of an API to use for flight lookups                               |
 | --import-aircraft      | -imac      | Import a set of aircraft definitions from a CSV file                               |
 | --import-airlines      | -ia        | Import a set of airline definitions from a CSV file                                |
@@ -60,6 +60,11 @@ The lookup tool supports the following command line options:
 ## Data Import
 
 Pre-populating the tracking database with airline, manufacturer, model and aircraft details and generating and importing flight number/callsign mappings will reduce the number of API calls made during lookups, as the local database takes precedence.
+
+> [!IMPORTANT]
+> Data imported into or stored by ADS-B Tracker must be obtained and used in accordance with the licence, terms of service, copyright, and any other conditions that apply to the source from which the data was obtained.
+>
+> The presence of an import, lookup, or storage feature in ADS-B Tracker does not imply that data from any particular source may legally be retained, transformed, redistributed, or reused. Users are responsible for ensuring that their use of source data complies with the applicable terms.
 
 ### Airline File Format
 
