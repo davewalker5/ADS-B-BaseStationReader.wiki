@@ -40,9 +40,7 @@
 ## Non-Random Aircraft Addresses
 
 - It is possible to supply a set of aircraft addresses in a text file, in which case the simulator will use those preferentiallly before resorting to random addresses
-- The use case for this functionality is supply of real aircraft adresses for live flights, to support API integration testing in:
-  - The live tracking application, for live flights
-  - The lookup tool, for historic flights
+- The use case for this functionality is to supply realistic aircraft addresses for testing tracking, local reference-data resolution, and transient external API lookup behaviour.
 - The following command-line option allows specification of an address file:
 
 
