@@ -10,7 +10,7 @@
 - The AircraftTracker enqueues each new tracking object for asynchronous writing to the SQLite database
 - It also exposes events to notify subscribers when aircraft are added, updated and removed
 - The ContinuousWriter processes pending requests from the queue, in strictly serial order
-- The separate lookup tool supports external API lookup of:
+- The separate Lookup Tool supports transient external API lookup of:
   - Historical flight details
   - Airline details
   - Aircraft details
