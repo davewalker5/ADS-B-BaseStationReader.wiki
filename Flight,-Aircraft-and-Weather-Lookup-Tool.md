@@ -21,7 +21,7 @@ The lookup tool application settings file contains the following keys:
 | ------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
 | ApplicationSettings | LogFile             | Path and name of the log file. If this is blank, no log file is created                                       |
 | ApplicationSettings | MinimumLogLevel     | Minimum message severity to log (Debug, Info, Warning or Error)                                               |
-| ApplicationSettings | CreateSightings     | Set to true to create sightings relating flights and aircraft when a lookup is completed                      |
+| ApplicationSettings | CreateSightings | Set to true to create sightings when tracked aircraft and flights are successfully resolved from local reference data |
 | ApplicationSettings | FlightApi           | Specify the external service used for transient flight and aircraft lookups |
 | ApplicationSettings | WeatherApi          | Specify the name of the API to use for weather lookups - see the external API integration sections            |
 | ApplicationSettings | ReceiverLatitude    | Receiver latitude, used in "flights in range" export                                                          |
