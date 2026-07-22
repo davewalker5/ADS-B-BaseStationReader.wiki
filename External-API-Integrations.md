@@ -5,9 +5,9 @@
 | AeroDataBox | Flights   | Offline lookup <sup>1</sup>           | https://aerodatabox.p.rapidapi.com/flights               |
 | AeroDataBox | Aircraft  | Offline lookup <sup>1</sup>           | https://aerodatabox.p.rapidapi.com/aircrafts             |
 | AeroDataBox | Schedules | Departures and arrivals <sup>3</sup>  | https://aerodatabox.p.rapidapi.com/flights/airports/iata |
-| SkyLink     | Airlines  | Offline lookup <sup>2</sup>           | https://skylink-api.p.rapidapi.com/v2/airlines/search    |
-| SkyLink     | METAR     | Current airport weather <sup>4</sup>  | https://skylink-api.p.rapidapi.com/v2/weather/metar      |
-| SkyLink     | TAF       | Airport weather forecast <sup>4</sup> | https://skylink-api.p.rapidapi.com/v2/weather/metar      |
+| SkyLink     | Airlines  | Offline lookup <sup>2</sup>           | https://skylink-api.p.rapidapi.com/airlines/search    |
+| SkyLink     | METAR     | Current airport weather <sup>4</sup>  | https://skylink-api.p.rapidapi.com/weather/metar      |
+| SkyLink     | TAF       | Airport weather forecast <sup>4</sup> | https://skylink-api.p.rapidapi.com/weather/metar      |
 | CheckWXApi  | METAR     | Current airport weather <sup>4</sup>  | https://api.checkwx.com/metar                            |
 
 **Notes:**
