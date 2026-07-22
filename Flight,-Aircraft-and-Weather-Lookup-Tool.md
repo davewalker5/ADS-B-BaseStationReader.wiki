@@ -17,51 +17,50 @@ Business data returned by external APIs is treated as transient and is not persi
 
 The lookup tool application settings file contains the following keys:
 
-| Section             | Key                 | Purpose                                                                                                       |
-| ------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
-| ApplicationSettings | LogFile             | Path and name of the log file. If this is blank, no log file is created                                       |
-| ApplicationSettings | MinimumLogLevel     | Minimum message severity to log (Debug, Info, Warning or Error)                                               |
-| ApplicationSettings | CreateSightings | Set to true to create sightings when tracked aircraft and flights are successfully resolved from local reference data |
-| ApplicationSettings | AircraftApi         | Specify the external service used for transient aircraft lookups |
-| ApplicationSettings | FlightApi           | Specify the external service used for transient flight lookups |
-| ApplicationSettings | WeatherApi          | Specify the name of the API to use for weather lookups - see the external API integration sections            |
-| ApplicationSettings | ReceiverLatitude    | Receiver latitude, used in "flights in range" export                                                          |
-| ApplicationSettings | ReceiverLongitude   | Receiver longitude, used in "flights in range" export                                                         |
-| ApplicationSettings | ScheduleStartTime   | Start time for the airport schedule query window, in HH:MM format using the 24-hour clock         |
-| ApplicationSettings | ScheduleEndTime     | Finish time for the airport schedule query window, in HH:MM format using the 24-hour clock        |
-| ApplicationSettings | ApiEndpoints        | A list of API endpoint definitions - see the section on External API Integration                              |
-| ApplicationSettings | ApiServices         | A list of API service definitions - see the section on External API Integration                               |
-| ConnectionStrings   | BaseStationReaderDB | SQLite connection string for the database                                                                     |
+| Section             | Key                 | Purpose                                                                                                               |
+| ------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| ApplicationSettings | LogFile             | Path and name of the log file. If this is blank, no log file is created                                               |
+| ApplicationSettings | MinimumLogLevel     | Minimum message severity to log (Debug, Info, Warning or Error)                                                       |
+| ApplicationSettings | CreateSightings     | Set to true to create sightings when tracked aircraft and flights are successfully resolved from local reference data |
+| ApplicationSettings | AircraftApi         | Specify the external service used for transient aircraft lookups                                                      |
+| ApplicationSettings | FlightApi           | Specify the external service used for transient flight lookups                                                        |
+| ApplicationSettings | WeatherApi          | Specify the name of the API to use for weather lookups - see the external API integration sections                    |
+| ApplicationSettings | ReceiverLatitude    | Receiver latitude, used in "flights in range" export                                                                  |
+| ApplicationSettings | ReceiverLongitude   | Receiver longitude, used in "flights in range" export                                                                 |
+| ApplicationSettings | ScheduleStartTime   | Start time for the airport schedule query window, in HH:MM format using the 24-hour clock                             |
+| ApplicationSettings | ScheduleEndTime     | Finish time for the airport schedule query window, in HH:MM format using the 24-hour clock                            |
+| ApplicationSettings | ApiEndpoints        | A list of API endpoint definitions - see the section on External API Integration                                      |
+| ApplicationSettings | ApiServices         | A list of API service definitions - see the section on External API Integration                                       |
+| ConnectionStrings   | BaseStationReaderDB | SQLite connection string for the database                                                                             |
 
 ## Command Line Options
 
 The lookup tool supports the following command line options:
 
-| Option                 | Short Form | Description                                                                       |
-| ---------------------- | ---------- | --------------------------------------------------------------------------------- |
-| --aircraft             | -a         | Look up and tabulate an aircraft using its ICAO address                           |
-| --aircraft-api         | -aapi      | Specify the external service used for transient aircraft lookups                  |
-| --airport-schedule     | -as        | Look up and tabulate schedule information for an airport                          |
-| --create-sightings     | -cs        | If true, create sightings relating flights and aircraft when resolution completes |
-| --exclude-address      | -exa       | Add an aircraft address to the excluded addresses list                            |
-| --exclude-callsign     | -exc       | Add a callsign to the excluded callsigns list                                     |
-| --flight               | -f         | Look up and tabulate a flight using its callsign                                  |
-| --flight-api           | -fapi      | Specify the external service used for transient flight lookups                    |
-| --help                 | -h         | Show command line help                                                            |
-| --import-aircraft      | -imac      | Import a set of aircraft definitions from a CSV file                              |
-| --import-airlines      | -ia        | Import a set of airline definitions from a CSV file                               |
-| --import-manufacturers | -ima       | Import a set of manufacturer definitions from a CSV file                          |
-| --import-mappings      | -im        | Import a set of callsign/flight IATA code mappings from a CSV file                |
-| --import-models        | -imo       | Import a set of model definitions from a CSV file                                 |
-| --latitude             | -la        | Receiver latitude                                                                 |
-| --list-exclusions      | -lex       | List the excluded aircraft addresses and callsigns                                |
-| --log-file             | -l         | Log file path and name                                                            |
-| --log-level            | -ll        | Minimum logging level (Debug, Info, Warning or Error)                             |
-| --longitude            | -lo        | Receiver longitude                                                                |
-| --metar                | -m         | Look up the current weather for a given airport ICAO code                         |
-| --resolve-tracked      | -rt        | Resolve tracked aircraft and flight details using local reference data            |
-| --taf                  | -t         | Look up the weather forecast for a given airport ICAO code                        |
-| --weather-api          | -wapi      | Specify the external service used for weather lookups                             |
+| Option                 | Short Form | Description                                                                  |
+| ---------------------- | ---------- | ---------------------------------------------------------------------------- |
+| --aircraft             | -a         | Look up and tabulate an aircraft using its ICAO address                      |
+| --aircraft-api         | -aapi      | Specify the external service used for transient aircraft lookups             |
+| --airport-schedule     | -as        | Look up and tabulate schedule information for an airport                     |
+| --create-sightings     | -cs        | Create sightings for tracked aircraft and flights using local reference data |
+| --exclude-address      | -exa       | Add an aircraft address to the excluded addresses list                       |
+| --exclude-callsign     | -exc       | Add a callsign to the excluded callsigns list                                |
+| --flight               | -f         | Look up and tabulate a flight using its callsign                             |
+| --flight-api           | -fapi      | Specify the external service used for transient flight lookups               |
+| --help                 | -h         | Show command line help                                                       |
+| --import-aircraft      | -imac      | Import a set of aircraft definitions from a CSV file                         |
+| --import-airlines      | -ia        | Import a set of airline definitions from a CSV file                          |
+| --import-manufacturers | -ima       | Import a set of manufacturer definitions from a CSV file                     |
+| --import-mappings      | -im        | Import a set of callsign/flight IATA code mappings from a CSV file           |
+| --import-models        | -imo       | Import a set of model definitions from a CSV file                            |
+| --latitude             | -la        | Receiver latitude                                                            |
+| --list-exclusions      | -lex       | List the excluded aircraft addresses and callsigns                           |
+| --log-file             | -l         | Log file path and name                                                       |
+| --log-level            | -ll        | Minimum logging level (Debug, Info, Warning or Error)                        |
+| --longitude            | -lo        | Receiver longitude                                                           |
+| --metar                | -m         | Look up the current weather for a given airport ICAO code                    |
+| --taf                  | -t         | Look up the weather forecast for a given airport ICAO code                   |
+| --weather-api          | -wapi      | Specify the external service used for weather lookups                        |
 
 ## Data Import
 
