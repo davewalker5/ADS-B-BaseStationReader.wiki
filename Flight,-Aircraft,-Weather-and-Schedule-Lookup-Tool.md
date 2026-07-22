@@ -2,14 +2,11 @@
 
 The project includes a command-line Lookup Tool that can be used to:
 
-- Resolve tracked aircraft and associated flight details using locally stored reference data
-- Perform transient lookups against configured external APIs where supported
+- Resolve aircraft addresses into aircraft registration and type details
+- Resolve flight callsigns into flight IATA, origin and destination airports and airlines
 - Look up and display airport schedules and weather information
-- Import airline details into the local reference database
-- Import manufacturer details into the local reference database
-- Import aircraft model details into the local reference database
-- Import aircraft details into the local reference database
-- Import callsign/flight IATA code mappings into the local reference database
+
+Aircraft and flight lookups preferentially use local reference data for resolution before falling back to API service calls.
 
 Business data returned by external APIs is treated as transient and is not persisted to the local reference database.
 
@@ -72,6 +69,16 @@ Locally stored reference data is used preferentially when resolving tracked airc
 > Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data or caches without checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
 >
 > The presence of an import, lookup, or storage feature in ADS-B BaseStation Reader does not imply that data from any particular source may legally be retained, transformed, redistributed, or reused. Users are responsible for ensuring that their use of source data complies with the applicable terms.
+
+### Prefer Data That Can Be Retained Indefinitely
+
+For persistent enrichment data, avoid sources whose terms make continued storage dependent on an active subscription or impose a limited retention period, such as requiring cached data to be deleted after a fixed number of days.
+
+ADS-B BaseStation Reader may use enrichment data to identify aircraft and flights and to support permanent historical `SIGHTING` records. If the underlying enrichment data later has to be deleted, those historical records may lose part of the reference data on which their identification depends and may require related data to be removed or reconsidered.
+
+For this reason, persistent imports should preferably use sources whose licence or terms explicitly permit indefinite local retention and reuse.
+
+Sources with temporary caching or subscription-dependent retention may still be suitable for transient lookup, provided their terms permit that use, but should generally not be used to populate the persistent reference-data model.
 
 ### Airline File Format
 
