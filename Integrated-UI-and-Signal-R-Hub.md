@@ -622,7 +622,7 @@ This keeps a clear distinction between:
 
 ![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/010-import-reference-data.png)
 
-The **Import** page loads locally managed aviation reference data into the tracker database from CSV files.
+The **Import** area loads locally managed aviation reference data into the tracker database from CSV files.
 
 Supported datasets include:
 
@@ -639,12 +639,96 @@ The page presents each reference-data type as a separate import workflow.
 
 Reference data supports human-readable identification of observations.
 
-Examples include mapping ICAO aircraft addresses to manufacturer, model and registration details and mapping flight callsigns to IATA flight numbers, origin, destination and airline.
+Examples include:
+
+- Mapping ICAO 24-bit aircraft addresses to registration, manufacturer and model information
+- Mapping operational callsigns to recognisable flight numbers
+- Associating flights with airlines, origin airports and destinations
+- Resolving aircraft models and manufacturers from local reference tables
 
 ADS-B BaseStation Reader prefers this local knowledge and uses it exclusively, with no external API fallback, when resolving historical tracking data to associated aircraft and flight details.
 
+Reference data is deliberately treated as distinct from directly observed ADS-B data.
+
+### Importing Licensed Data
+
+Only data that may legitimately be stored and reused should be imported.
+
+Before importing a dataset, check any applicable:
+
+- Licence
+- Terms of service
+- Copyright conditions
+- Attribution requirements
+- Restrictions on storage, caching, transformation or reuse
+
+The fact that data is publicly accessible, downloadable, or available through an API does not necessarily mean that it may be persisted in the local reference database.
+
+The Import page therefore requires imported data to be associated with an explicit provenance record.
+
+## Reference Data Provenance
+
+![Reference Data Provenance](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/011-import-provenance.png)
+
+The **Provenance** tab records where imported reference data came from and the licence under which it is being used.
+
+Provenance is a first-class part of the reference-data model rather than informal documentation maintained separately from the imported records.
+
+A provenance record contains:
+
+| Field                | Purpose                                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Source Reference** | A short local identifier used by import files to refer to the provenance record                                      |
+| **Source**           | Human-readable name of the organisation, publication, repository, or other source                                    |
+| **Source URL**       | URL identifying the source where appropriate                                                                         |
+| **Dataset**          | The specific dataset, file, feed, query, or publication from which the data was obtained                             |
+| **Version**          | Version, revision, snapshot date, extraction date, commit hash, or other identifier describing the exact source used |
+| **Licence**          | The licence or legal basis under which the data is being stored and reused                                           |
+
+Examples might include:
+
+- An FAA publication and its document revision
+- A Wikidata SPARQL extraction and extraction date
+- A GitHub-hosted dataset and commit hash
+- A locally curated dataset
+- A public-domain or openly licensed aviation reference source
+
+### Import Workflow
+
+Before importing reference data:
+
+1. Open the **Provenance** tab.
+2. Create a provenance record describing the source dataset.
+3. Give the record a unique **Source Reference**.
+4. Add that Source Reference to each applicable row in the CSV import file.
+5. Return to the **Import** tab and import the dataset.
+
+Each imported row must reference an appropriate provenance record using its `Source Reference`.
+
+This creates an explicit relationship between the stored reference data and the source from which it was derived.
+
+A single provenance record may be shared by many imported rows when they originate from the same dataset and version.
+
+Different datasets, versions, extracts, or licences should normally use separate provenance records where doing so is necessary to preserve an accurate audit trail.
+
+### Why Provenance Is Stored
+
+Recording provenance alongside imported data makes it possible to determine later:
+
+- Where a reference value came from
+- Which dataset or publication supplied it
+- Which version or extraction was used
+- Which licence applies to it
+- Whether records from a particular source can be identified and reviewed
+
+This is especially important because reference data may come from several different sources with different legal and licensing conditions.
+
+Provenance therefore supports both data quality and responsible reuse.
+
 > [!IMPORTANT]
-> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data or caches without first checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
+> Do not import data obtained from an external API, website, publication, repository, or other source unless its licence and terms permit the intended storage and reuse.
+>
+> Where a source permits transient lookup but not permanent retention, use the **Aircraft and Flight Lookup** workflow rather than importing the returned data into the local reference database.
 
 ## SignalR Messaging
 
