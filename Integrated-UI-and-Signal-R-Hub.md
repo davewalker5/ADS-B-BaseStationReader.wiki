@@ -730,6 +730,16 @@ Provenance therefore supports both data quality and responsible reuse.
 >
 > Where a source permits transient lookup but not permanent retention, use the **Aircraft and Flight Lookup** workflow rather than importing the returned data into the local reference database.
 
+### Prefer Data That Can Be Retained Indefinitely
+
+For persistent enrichment data, avoid sources whose terms make continued storage dependent on an active subscription or impose a limited retention period, such as requiring cached data to be deleted after a fixed number of days.
+
+ADS-B BaseStation Reader may use enrichment data to identify aircraft and flights and to support permanent historical `SIGHTING` records. If the underlying enrichment data later has to be deleted, those historical records may lose part of the reference data on which their identification depends and may require related data to be removed or reconsidered.
+
+For this reason, persistent imports should preferably use sources whose licence or terms explicitly permit indefinite local retention and reuse.
+
+Sources with temporary caching or subscription-dependent retention may still be suitable for transient lookup, provided their terms permit that use, but should generally not be used to populate the persistent reference-data model.
+
 ## SignalR Messaging
 
 The Tracker Hub exposes its live aircraft feed through SignalR at:
