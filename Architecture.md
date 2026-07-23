@@ -1,6 +1,6 @@
 ![Application Schematic](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/application-schematic.png)
 
-- The following illustrates the message flow through the system:
+The following illustrates the message flow through the system:
 
 ```text
 RTL-SDR
