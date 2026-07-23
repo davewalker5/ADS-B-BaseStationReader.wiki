@@ -72,7 +72,7 @@ Additional information used to make an observation more recognisable, such as:
 - Origin and destination
 - Airport information
 
-Locally managed reference data is preferred wherever possible. External API responses are treated as transient unless the provider's licence and terms explicitly permit storage and reuse.
+Locally managed reference data is preferred wherever possible. External API responses are treated as transient and are not used to populate or update the local reference database.
 
 ## Data Provenance
 
@@ -134,3 +134,15 @@ The console tracker provides a lightweight live display suitable for:
 - Small displays
 - Terminal-based monitoring
 - Headless or low-resource environments
+
+## Documentation
+
+Detailed documentation is available throughout this Wiki, including:
+
+- Architecture and message flow
+- Configuration
+- Integrated UI
+- Tracking profiles
+- Data import and provenance
+- External API integrations
+- Docker and Raspberry Pi deployment
