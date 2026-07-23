@@ -112,7 +112,7 @@ The same underlying tracking core can also be used through the console tracker o
 
 ## Deployment
 
-ADS-B Tracker supports several deployment styles:
+ADS-B BaseStation Reader supports several deployment styles:
 
 ### Integrated UI
 
