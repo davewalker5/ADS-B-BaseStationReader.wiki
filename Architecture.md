@@ -26,6 +26,5 @@ The main processing stages are:
 - The Aircraft Tracker parses the messages and maintains the current state of observed aircraft
 - Aircraft-added, aircraft-updated and aircraft-removed events drive live presentation and persistence
 - Database writes are queued and processed serially to avoid SQLite write contention
-- Optional local reference data and external services can enrich raw aircraft addresses and callsigns with recognisable aircraft and flight information
 
 A supplied simulator can replace the live BaseStation source for development and testing.
