@@ -94,31 +94,31 @@ Deployment environments may also override appropriate settings using environment
 
 Before starting the application, make sure that:
 
-1. The configured BaseStation host and port match the ADS-B message source.
-2. The configured receiver position is correct for distance and bearing calculations.
-3. Kestrel exposes the required application port.
-4. Any configured external services have appropriate credentials and endpoint settings.
-5. External data is only used in accordance with the provider's current licence and terms.
+1. The configured BaseStation host and port match the ADS-B message source
+2. The configured receiver position is correct for distance and bearing calculations
+3. Kestrel exposes the required application port
+4. Any configured external services have appropriate credentials and endpoint settings
+5. External data is only used in accordance with the provider's current licence and terms
 
 ## Integrated UI Navigation
 
 The primary navigation is arranged around three broad workflows:
 
-1. **Live tracking, Radar, Lookup, and Database** support the observation and investigation of live or previously recorded tracking data.
-2. **Schedule, Route, and Weather** provide related aviation information that can be used independently of the live tracker.
-3. **Import** manages locally retained reference data and its provenance.
+1. **Live tracking, Radar, Lookup, and Database** support the observation and investigation of live or previously recorded tracking data
+2. **Schedule, Route, and Weather** provide related aviation information that can be used independently of the live tracker
+3. **Import** manages locally retained reference data and its provenance
 
 Several pages also provide contextual links that carry the current aircraft, flight, or airport into the next view:
 
-| Starting point | Link | Destination and result |
-| -------------- | ---- | ---------------------- |
-| Live Tracker row | Callsign | Opens **Database** with the callsign filter applied |
-| Live Tracker row | ICAO address | Opens **Database** with the aircraft-address filter applied |
-| Live Tracker row | Distance | Opens **Radar** with that aircraft selected |
-| Live Tracker row | Lookup | Opens **Lookup** with the ICAO address and callsign populated and runs the lookup |
-| Radar aircraft details | Lookup | Opens **Lookup** for the selected radar target |
-| Schedule row | Embarkation or destination IATA code | Opens **Weather**, resolves the airport to its ICAO code, selects current weather (METAR), and runs the lookup |
-| Schedule row | Route | Opens **Route** with both endpoints populated and plots the route |
+| Starting point         | Link                                 | Destination and result                                                                                         |
+| ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Live Tracker row       | Callsign                             | Opens **Database** with the callsign filter applied                                                            |
+| Live Tracker row       | ICAO address                         | Opens **Database** with the aircraft-address filter applied                                                    |
+| Live Tracker row       | Distance                             | Opens **Radar** with that aircraft selected                                                                    |
+| Live Tracker row       | Lookup                               | Opens **Lookup** with the ICAO address and callsign populated and runs the lookup                              |
+| Radar aircraft details | Lookup                               | Opens **Lookup** for the selected radar target                                                                 |
+| Schedule row           | Embarkation or destination IATA code | Opens **Weather**, resolves the airport to its ICAO code, selects current weather (METAR), and runs the lookup |
+| Schedule row           | Route                                | Opens **Route** with both endpoints populated and plots the route                                              |
 
 Lookup, Schedule, and Weather retain their most recently submitted criteria while the current browser UI session remains active. Returning to one of these pages restores the criteria and repeats the lookup. This state is held only in the Tracker Hub process for the current UI session; it is not written to browser storage, files, or the database, and is lost when the session ends.
 
@@ -187,9 +187,9 @@ Aircraft normally retain stable row positions while being updated so that changi
 
 The callsign, ICAO address, and distance values are also navigation links:
 
-- Select a **callsign** to search the historical Database for that callsign.
-- Select an **ICAO address** to search the historical Database for that aircraft.
-- Select a **distance** to open the Radar and select that aircraft.
+- Select a **callsign** to search the historical Database for that callsign
+- Select an **ICAO address** to search the historical Database for that aircraft
+- Select a **distance** to open the Radar and select that aircraft
 
 These links make it possible to move directly from the current observation to its spatial or historical context without manually re-entering an identifier.
 
@@ -229,8 +229,6 @@ When an aircraft is removed from the live tracking collection, it is also remove
 The **Radar** page provides a receiver-relative view of aircraft currently being tracked.
 
 It is intended as an observational display for a personally controlled ADS-B receiver.
-
-It is **not** an air-traffic-control system.
 
 The radar displays:
 
