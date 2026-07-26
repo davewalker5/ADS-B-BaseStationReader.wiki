@@ -129,9 +129,7 @@ The **Live Tracker** is organised around an observation session: a single tracki
 
 The workflow has three stages:
 
-```text
-Session &rarr; Tracking &rarr; Summary
-```
+> Session &rarr; Tracking &rarr; Summary
 
 Before tracking starts, only **Session** is available. Starting a session enables **Tracking** and **Summary** and opens the Tracking tab automatically. Stopping the session closes it in memory, waits for outstanding tracking data to be persisted, and opens its completed Summary.
 
