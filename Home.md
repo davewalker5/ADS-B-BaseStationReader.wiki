@@ -1,6 +1,6 @@
 ## Overview
 
-![Observation Session](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/001-live-tracker-tracking.png)
+![Observation Session](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/002-live-tracker-tracking.png)
 
 **ADS-B BaseStation Reader** is a local-first aircraft observation workspace that turns ADS-B signals received directly by the user into useful, inspectable records of what was observed.
 
