@@ -553,9 +553,11 @@ Map imagery is therefore an optional enhancement rather than a requirement for f
 
 ![Airport Schedule](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/007-airport-schedule.png)
 
-The **Schedule** page retrieves airport schedule information from a configured schedule service.
+The **Schedule** page retrieves transient airport schedule information from a configured schedule service.
 
 Its primary purpose within ADS-B BaseStation Reader is to support local aircraft and flight identification.
+
+API-returned business data is treated as transient and is not persisted to the local database.
 
 A schedule lookup specifies:
 
