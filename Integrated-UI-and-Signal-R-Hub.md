@@ -7,9 +7,10 @@ The Integrated UI brings together the main workflows involved in observing, insp
 It currently provides:
 
 - Session-based live aircraft observation
+- Receiver-centred radar within an active observation session
 - Read-only observation-session summaries
-- Receiver-centred live radar
 - Tracking-profile selection and control
+- Observation-session browsing, notes and analysis
 - Historical tracking-record search
 - Historical aircraft-session details
 - Flight-profile and flight-path analysis
@@ -17,7 +18,7 @@ It currently provides:
 - Airport schedule lookup
 - Great-circle airport-route plotting
 - Transient aircraft and flight lookup
-- Reference-data import
+- Reference-data import and provenance management
 
 The UI is hosted directly by the Tracker Hub, so starting the Tracker Hub also starts the browser application.
 
@@ -103,35 +104,37 @@ Before starting the application, make sure that:
 
 ## Integrated UI Navigation
 
-The primary navigation is arranged around three broad workflows:
+The primary navigation is arranged around four areas:
 
-1. **Live tracking, Radar, Lookup, and Database** support the observation and investigation of live or previously recorded tracking data
-2. **Schedule, Route, and Weather** provide related aviation information that can be used independently of the live tracker
-3. **Import** manages locally retained reference data and its provenance
+1. **Live Tracker** supports session preparation, live aircraft tracking, receiver-centred radar and the current session summary
+2. **Lookup** groups Aircraft and Flights, Schedule, Route and Weather into a contextual aviation workspace
+3. **Database** opens on Sessions and also provides Tracking Records and historical aircraft analysis
+4. **Reference Data** manages locally retained reference data and its provenance
 
 Several pages also provide contextual links that carry the current aircraft, flight, or airport into the next view:
 
 | Starting point         | Link                                 | Destination and result                                                                                         |
 | ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| Live Tracker row       | Callsign                             | Opens **Database** with the callsign filter applied                                                            |
-| Live Tracker row       | ICAO address                         | Opens **Database** with the aircraft-address filter applied                                                    |
-| Live Tracker row       | Distance                             | Opens **Radar** with that aircraft selected                                                                    |
-| Live Tracker row       | Lookup                               | Opens **Lookup** with the ICAO address and callsign populated and runs the lookup                              |
-| Radar aircraft details | Lookup                               | Opens **Lookup** for the selected radar target                                                                 |
-| Schedule row           | Embarkation or destination IATA code | Opens **Weather**, resolves the airport to its ICAO code, selects current weather (METAR), and runs the lookup |
-| Schedule row           | Route                                | Opens **Route** with both endpoints populated and plots the route                                              |
+| Live Tracker row       | Callsign                             | Opens **Database > Tracking Records** with the callsign filter applied                                         |
+| Live Tracker row       | ICAO address                         | Opens **Database > Tracking Records** with the aircraft-address filter applied                                 |
+| Live Tracker row       | Distance                             | Opens the **Radar** tab with that aircraft selected                                                             |
+| Live Tracker row       | Lookup                               | Opens **Lookup > Aircraft and Flights** with the ICAO address and callsign populated and runs the lookup       |
+| Radar aircraft details | Lookup                               | Opens **Lookup > Aircraft and Flights** for the selected radar target                                          |
+| Database session       | Records                              | Opens **Database > Tracking Records** filtered to that session, including sessions outside the recent selector |
+| Schedule row           | Embarkation or destination IATA code | Opens **Lookup > Weather**, resolves the airport to ICAO, selects METAR, and runs the lookup                    |
+| Schedule row           | Route                                | Opens **Lookup > Route** with both endpoints populated and plots the route                                     |
 
-Lookup, Schedule, and Weather retain their most recently submitted criteria while the current browser UI session remains active. Returning to one of these pages restores the criteria and repeats the lookup. This state is held only in the Tracker Hub process for the current UI session; it is not written to browser storage, files, or the database, and is lost when the session ends.
+Aircraft and Flights, Schedule, and Weather retain their most recently submitted criteria while the current browser UI session remains active. Returning to one of these tabs restores the criteria and repeats the lookup. This state is held only in the Tracker Hub process for the current UI session; it is not written to browser storage, files, or the database, and is lost when the session ends.
 
 ## Live Tracker and Observation Sessions
 
 The **Live Tracker** is organised around an observation session: a single tracking run that groups the aircraft records collected under one set of observing conditions.
 
-The workflow has three stages:
+The workflow is presented as four tabs:
 
-> Session &rarr; Tracking &rarr; Summary
+> Session &rarr; Tracking &harr; Radar &rarr; Summary
 
-Before tracking starts, only **Session** is available. Starting a session enables **Tracking** and **Summary** and opens the Tracking tab automatically. Stopping the session closes it in memory, waits for outstanding tracking data to be persisted, and opens its completed Summary.
+Before tracking starts, only **Session** is available. Starting a session enables **Tracking**, **Radar**, and **Summary** and opens Tracking automatically. Radar is unavailable whenever there is no active session. Stopping the session disables Tracking and Radar, closes the session in memory, waits for outstanding tracking data to be persisted, and opens its completed Summary.
 
 Each session stores a historical snapshot of the effective tracking configuration rather than a reference to a profile that could later change. Newly created aircraft tracking records are associated with the active session. Existing records created before observation sessions were introduced remain valid without a session association.
 
@@ -150,7 +153,7 @@ The tab provides:
 - Optional session notes
 - The **Start Session** action
 
-The effective-profile preview shows:
+The effective-profile preview presents the following values in a compact grid:
 
 - Profile name
 - Receiver latitude and longitude
@@ -189,7 +192,7 @@ The tab shows:
 - Time of the most recent tracker update
 - A filterable live-aircraft table
 - Current telemetry for each aircraft
-- Direct access to Radar, Database, and transient aircraft and flight lookup
+- Direct access to the Radar tab, Tracking Records, and transient aircraft and flight lookup
 - The **Stop Session** action
 
 Configuration controls are deliberately absent while tracking. Select **Stop Session** to stop aircraft tracking, clear the active session from memory, flush outstanding persistence operations, and open the **Summary** tab.
@@ -228,7 +231,7 @@ These links make it possible to move directly from the current observation to it
 
 ### Transient Lookup from Live Tracking
 
-Selecting **Lookup** for a live aircraft opens the Aircraft and Flight Lookup page with the relevant identifiers pre-populated.
+Selecting **Lookup** for a live aircraft opens **Lookup > Aircraft and Flights** with the relevant identifiers pre-populated.
 
 This allows an observer to investigate questions such as:
 
@@ -244,7 +247,7 @@ It is separate from the persistent historical-enrichment workflow.
 
 ### Session Summary
 
-![Live Tracker — Session Summary](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/003-live-tracker-session-summary.png)
+![Live Tracker — Session Summary](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/004-live-tracker-session-summary.png)
 
 The **Summary** tab provides a read-only snapshot of the observation data persisted for the current session.
 
@@ -274,9 +277,9 @@ When an aircraft is removed from the live tracking collection, it is also remove
 
 ## Live Radar
 
-![Live Radar](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/004-live-radar.png)
+![Live Radar](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/003-live-radar.png)
 
-The **Radar** page provides a receiver-relative view of aircraft currently being tracked. It is intended as an observational display for a personally controlled ADS-B receiver. It is **not** an air-traffic-control system!
+The **Radar** tab within Live Tracker provides a receiver-relative view of aircraft currently being tracked. It is enabled only during an active observation session and shares the Live Tracker connection and live-aircraft state. It is intended as an observational display for a personally controlled ADS-B receiver. It is **not** an air-traffic-control system!
 
 The radar displays:
 
@@ -323,7 +326,7 @@ This allows the radar to be used as both:
 - A spatial overview of local activity
 - A way of inspecting an individual live aircraft
 
-Selecting a distance in the Live Tracker opens the Radar with the corresponding aircraft already selected. The aircraft detail panel also provides a **Lookup** action that carries the selected target's ICAO address and callsign into the transient Lookup page.
+Selecting a distance in the Tracking table opens the Radar tab with the corresponding aircraft already selected. The aircraft detail panel also provides a **Lookup** action that carries the selected target's ICAO address and callsign into **Lookup > Aircraft and Flights**.
 
 ### Radar Trails
 
@@ -341,13 +344,22 @@ Old trail points are discarded automatically.
 
 When an aircraft leaves the live tracking collection, its radar target and trail are removed.
 
-## Aircraft and Flight Lookup
+## Contextual Lookup
 
 ![Aircraft and Flight Lookup](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/005-aircraft-lookup.png)
 
-The **Lookup** page provides transient aircraft and flight identification.
+The **Lookup** area groups four related tools into tabs:
 
-It can be opened directly or entered from the Live Tracker with the observed aircraft identifiers already populated.
+- **Aircraft and Flights**
+- **Schedule**
+- **Route**
+- **Weather**
+
+Existing direct addresses for Schedule, Route, and Weather remain supported, while links within the UI use the tabbed Lookup addresses.
+
+### Aircraft and Flights
+
+The **Aircraft and Flights** tab provides transient aircraft and flight identification. It can be opened directly or entered from Live Tracker or Radar with the observed aircraft identifiers already populated.
 
 ### Aircraft Results
 
@@ -378,7 +390,7 @@ Flight lookup may return:
 
 ### Transient External Lookup
 
-The Lookup page is deliberately suitable for one-off investigation.
+The Aircraft and Flights tab is deliberately suitable for one-off investigation.
 
 API-returned business data is treated as transient and is not persisted to the local database.
 
@@ -392,15 +404,50 @@ This keeps a clear distinction between:
 
 ## Historical Tracking Database
 
-![Tracking Database](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/006-tracking-database.png)
+![Database Sessions](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/010-database-session.png)
 
-The **Database** area provides read-only access to persisted tracking sessions.
+The **Database** area provides read-only access to persisted observation sessions and their aircraft tracking records. It opens on the **Sessions** tab and also includes **Tracking Records**.
 
-These records represent aircraft observations previously written to the Tracker Hub SQLite database.
+These views represent observations previously written to the Tracker Hub SQLite database and remain separate from the current in-memory live aircraft collection.
 
-Historical records are separate from the current in-memory live aircraft collection.
+### Sessions
 
-### Search Filters
+The Sessions tab presents the context recorded for each observation run. Its filters include:
+
+- A selector containing sessions started within the configured recent-history period, seven days by default
+- An unrestricted **From start date**
+- An unrestricted **To start date**
+
+The date filters apply to the session start date and are not limited by the recent-session selector. This allows older sessions to be found without first appearing in the dropdown.
+
+The results include every persisted session field except its internal identifier:
+
+- Start date and time
+- Tracking profile
+- Receiver latitude, longitude and elevation
+- Minimum and maximum altitude limits
+- Maximum distance
+- Included behaviours
+- Session notes
+
+Notes are opened from the notebook action in a modal popup rather than being placed inline in the table.
+
+The chart action opens a modal containing the same persisted analysis used by the Live Tracker Summary tab:
+
+- Session context
+- Observation totals
+- Identification coverage
+- Session highlights
+
+Select **Records** to open Tracking Records filtered to that session. The link passes the session directly, so it also works for a session older than the recent-history dropdown. In that case, Tracking Records shows a temporary **Selected session (outside recent list)** option.
+
+### Tracking Records
+
+![Database Tracking Records](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/011-database-tracking.png)
+
+Tracking Records searches the aircraft observations associated with sessions. Links from Live Tracker callsigns and ICAO addresses continue to open this tab with the appropriate filter applied.
+
+#### Search Filters
 
 Historical observations can be filtered using criteria including:
 
@@ -421,11 +468,11 @@ Historical observations can be filtered using criteria including:
 
 Filters can be combined.
 
-The **Session** selector identifies recent observation sessions by profile name and local start time. Its history window is controlled by the Tracker Hub database-browser configuration and defaults to seven days. Selecting a session restricts the results to aircraft tracking records associated with that observing run.
+The **Session** selector identifies recent observation sessions by profile name and local start time. Its history window is controlled by the Tracker Hub database-browser configuration and defaults to seven days. Selecting a session restricts the results to aircraft tracking records associated with that observing run. A direct Records link from the Sessions tab can also select an older session.
 
 The database remains available for read-only browsing while live tracking and continuous persistence continue.
 
-### Search Results
+#### Search Results
 
 Search results include summary information such as:
 
@@ -445,7 +492,7 @@ Select **View** to open the complete record.
 
 ## Historical Aircraft Record
 
-![Aircraft Record](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/007-aircraft-record.png)
+![Aircraft Record](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/012-aircraft-record.png)
 
 The historical record page brings together the information captured during one tracked-aircraft observation.
 
@@ -542,7 +589,7 @@ This means a distance-based chart may move in both directions as an aircraft app
 
 ### Flight Path
 
-![Three-Dimensional Flight Path](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/008-3D-flight-ribbon.png)
+![Three-Dimensional Flight Path](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/013-3D-flight-ribbon.png)
 
 The **Flight Path** view is opened from the historical aircraft record and provides geographic and three-dimensional representations of the stored position history.
 
@@ -604,9 +651,9 @@ Map imagery is therefore an optional enhancement rather than a requirement for f
 
 ## Airport Schedule
 
-![Airport Schedule](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/009-airport-schedule.png)
+![Airport Schedule](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/006-airport-schedule.png)
 
-The **Schedule** page retrieves transient airport schedule information from a configured schedule service.
+The **Schedule** tab in Lookup retrieves transient airport schedule information from a configured schedule service.
 
 Its primary purpose within ADS-B BaseStation Reader is to support local aircraft and flight identification.
 
@@ -644,8 +691,8 @@ The page may distinguish complete and incomplete schedule information, the latte
 
 Where a schedule row contains usable airport codes:
 
-- Select the embarkation or destination **IATA code** to open the Weather page. The airport is resolved through the local airport database, current weather (METAR) is selected, and the lookup runs automatically.
-- Select **Route** to open the Route page with the embarkation and destination populated and the route plotted automatically.
+- Select the embarkation or destination **IATA code** to open the Weather tab. The airport is resolved through the local airport database, current weather (METAR) is selected, and the lookup runs automatically.
+- Select **Route** to open the Route tab with the embarkation and destination populated and the route plotted automatically.
 
 The Route link is unavailable when either endpoint is not a valid three-letter IATA code or when both endpoints are the same.
 
@@ -653,9 +700,9 @@ Successful schedule responses are cached in Tracker Hub process memory for 15 mi
 
 ## Route Map
 
-![Route Map](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/010-route-map.png)
+![Route Map](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/007-route-map.png)
 
-The **Route** page plots the direct great-circle route between two airports on a Mercator world map.
+The **Route** tab in Lookup plots the direct great-circle route between two airports on a Mercator world map.
 
 Enter the three-letter IATA codes for the origin and destination airports and select **Plot**. Airport codes are validated against the local airport reference database, so both airports must have usable coordinates in the imported reference data.
 
@@ -670,11 +717,11 @@ The result includes:
 
 The route follows the shortest path over the Earth's surface. Its curved appearance is a consequence of displaying a great-circle route on a Mercator projection; it is not intended to reproduce an airline's filed or operational flight path.
 
-The Route page can be opened directly for an ad hoc comparison or from a Schedule result. When opened from Schedule, the embarkation and destination codes are populated and plotted automatically.
+The Route tab can be opened directly for an ad hoc comparison or from a Schedule result. When opened from Schedule, the embarkation and destination codes are populated and plotted automatically.
 
 ## Airport Weather
 
-The **Weather** page retrieves and decodes aviation weather reports for airports held in the local airport reference database.
+The **Weather** tab in Lookup retrieves and decodes aviation weather reports for airports held in the local airport reference database.
 
 The available report types depend on the configured API services.
 
@@ -687,7 +734,7 @@ Weather information provides useful observational context but is separate from a
 
 ### METAR
 
-![METAR Weather](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/011-METAR.png)
+![METAR Weather](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/008-METAR.png)
 
 A configured METAR-capable service can be selected along with an airport.
 
@@ -715,9 +762,9 @@ The original aviation report remains visible alongside the decoded representatio
 
 ### TAF
 
-![TAF Weather Forecast](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/012-TAF.png)
+![TAF Weather Forecast](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/009-TAF.png)
 
-Where a configured service supports TAF retrieval, the same Weather page can retrieve terminal forecasts.
+Where a configured service supports TAF retrieval, the same Weather tab can retrieve terminal forecasts.
 
 The page displays:
 
@@ -736,15 +783,15 @@ TAF and METAR support is provider-dependent.
 
 Only services with the appropriate configured endpoint are available for the selected report type.
 
-When Weather is opened from an airport link in a Schedule row, the linked IATA code is resolved through the local airport database. The page then selects METAR mode, chooses an available METAR-capable service, and retrieves the current report automatically. If the airport is missing, has no valid ICAO code, or no METAR service is configured, the page displays an explanatory error.
+When Weather is opened from an airport link in a Schedule row, the linked IATA code is resolved through the local airport database. The tab then selects METAR mode, chooses an available METAR-capable service, and retrieves the current report automatically. If the airport is missing, has no valid ICAO code, or no METAR service is configured, it displays an explanatory error.
 
 Successful weather responses are cached in Tracker Hub process memory for five minutes. Cached reports expire automatically and are never written to files or the database.
 
-## Import Reference Data
+## Reference Data
 
-![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/013-import-reference-data.png)
+![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/014-reference-data-import.png)
 
-The **Import** area loads locally managed aviation reference data into the tracker database from CSV files.
+The **Reference Data** area contains **Import** and **Provenance** tabs. Import loads locally managed aviation reference data into the tracker database from CSV files.
 
 Supported datasets include:
 
@@ -786,11 +833,11 @@ Before importing a dataset, check any applicable:
 
 The fact that data is publicly accessible, downloadable, or available through an API does not necessarily mean that it may be persisted in the local reference database.
 
-The Import page therefore requires imported data to be associated with an explicit provenance record.
+The Import tab therefore requires imported data to be associated with an explicit provenance record.
 
 ## Reference Data Provenance
 
-![Reference Data Provenance](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/014-import-provenance.png)
+![Reference Data Provenance](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/015-reference-data-provenance.png)
 
 The **Provenance** tab records where imported reference data came from and the licence under which it is being used.
 
