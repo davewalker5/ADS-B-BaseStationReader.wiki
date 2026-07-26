@@ -226,9 +226,7 @@ When an aircraft is removed from the live tracking collection, it is also remove
 
 ![Live Radar](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/002-live-radar.png)
 
-The **Radar** page provides a receiver-relative view of aircraft currently being tracked.
-
-It is intended as an observational display for a personally controlled ADS-B receiver.
+The **Radar** page provides a receiver-relative view of aircraft currently being tracked. It is intended as an observational display for a personally controlled ADS-B receiver. It is **not** an air-traffic-control system!
 
 The radar displays:
 
