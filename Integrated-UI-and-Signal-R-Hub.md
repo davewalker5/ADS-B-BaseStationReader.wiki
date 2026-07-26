@@ -14,6 +14,7 @@ It currently provides:
 - Flight-profile and flight-path analysis
 - Airport weather lookup
 - Airport schedule lookup
+- Great-circle airport-route plotting
 - Transient aircraft and flight lookup
 - Reference-data import
 
@@ -23,7 +24,7 @@ The SignalR hub is available at:
 
 ```text
 /hubs/aircraft
-````
+```
 
 The Integrated UI complements rather than replaces the other applications and tools in the project.
 
@@ -101,6 +102,26 @@ Before starting the application, make sure that:
 
 ## Integrated UI Navigation
 
+The primary navigation is arranged around three broad workflows:
+
+1. **Live tracking, Radar, Lookup, and Database** support the observation and investigation of live or previously recorded tracking data.
+2. **Schedule, Route, and Weather** provide related aviation information that can be used independently of the live tracker.
+3. **Import** manages locally retained reference data and its provenance.
+
+Several pages also provide contextual links that carry the current aircraft, flight, or airport into the next view:
+
+| Starting point | Link | Destination and result |
+| -------------- | ---- | ---------------------- |
+| Live Tracker row | Callsign | Opens **Database** with the callsign filter applied |
+| Live Tracker row | ICAO address | Opens **Database** with the aircraft-address filter applied |
+| Live Tracker row | Distance | Opens **Radar** with that aircraft selected |
+| Live Tracker row | Lookup | Opens **Lookup** with the ICAO address and callsign populated and runs the lookup |
+| Radar aircraft details | Lookup | Opens **Lookup** for the selected radar target |
+| Schedule row | Embarkation or destination IATA code | Opens **Weather**, resolves the airport to its ICAO code, selects current weather (METAR), and runs the lookup |
+| Schedule row | Route | Opens **Route** with both endpoints populated and plots the route |
+
+Lookup, Schedule, and Weather retain their most recently submitted criteria while the current browser UI session remains active. Returning to one of these pages restores the criteria and repeats the lookup. This state is held only in the Tracker Hub process for the current UI session; it is not written to browser storage, files, or the database, and is lost when the session ends.
+
 ## Live Tracker
 
 ![Live Tracker](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/001-live-tracker.png)
@@ -163,6 +184,14 @@ The table includes information such as:
 The table can be filtered by callsign or ICAO address.
 
 Aircraft normally retain stable row positions while being updated so that changing telemetry does not cause the live display to jump continuously.
+
+The callsign, ICAO address, and distance values are also navigation links:
+
+- Select a **callsign** to search the historical Database for that callsign.
+- Select an **ICAO address** to search the historical Database for that aircraft.
+- Select a **distance** to open the Radar and select that aircraft.
+
+These links make it possible to move directly from the current observation to its spatial or historical context without manually re-entering an identifier.
 
 ### Transient Lookup from Live Tracking
 
@@ -248,6 +277,8 @@ This allows the radar to be used as both:
 - A spatial overview of local activity
 - A way of inspecting an individual live aircraft
 
+Selecting a distance in the Live Tracker opens the Radar with the corresponding aircraft already selected. The aircraft detail panel also provides a **Lookup** action that carries the selected target's ICAO address and callsign into the transient Lookup page.
+
 ### Radar Trails
 
 The radar can retain a recent trail for displayed aircraft.
@@ -264,9 +295,58 @@ Old trail points are discarded automatically.
 
 When an aircraft leaves the live tracking collection, its radar target and trail are removed.
 
+## Aircraft and Flight Lookup
+
+![Aircraft and Flight Lookup](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/003-aircraft-lookup.png)
+
+The **Lookup** page provides transient aircraft and flight identification.
+
+It can be opened directly or entered from the Live Tracker with the observed aircraft identifiers already populated.
+
+### Aircraft Results
+
+Aircraft lookup may return:
+
+- ICAO aircraft address
+- Registration
+- Manufacturer
+- Aircraft model
+- Model IATA code
+- Model ICAO code
+- Aircraft age or manufacturing information where available
+
+### Flight Results
+
+Flight lookup may return:
+
+- Callsign
+- IATA flight number
+- ICAO flight number
+- Airline IATA code
+- Airline ICAO code
+- Airline name
+- Embarkation
+- Destination
+- Aircraft identifier
+- Model information where available
+
+### Transient External Lookup
+
+The Lookup page is deliberately suitable for one-off investigation.
+
+API-returned business data is treated as transient and is not persisted to the local database.
+
+Successful responses are cached temporarily in Tracker Hub process memory to reduce repeated external API calls for identical requests. The aircraft and flight lookup cache lasts for one hour. Cache entries are bounded, expire automatically, are not written to files or the database, and are discarded when Tracker Hub exits.
+
+This keeps a clear distinction between:
+
+- Direct ADS-B observation
+- Locally curated reference data
+- Transient external enrichment
+
 ## Historical Tracking Database
 
-![Tracking Database](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/003-tracking-database.png)
+![Tracking Database](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/004-tracking-database.png)
 
 The **Database** area provides read-only access to persisted tracking sessions.
 
@@ -316,7 +396,7 @@ Select **View** to open the complete record.
 
 ## Historical Aircraft Record
 
-![Aircraft Record](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/004-aircraft-record.png)
+![Aircraft Record](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/005-aircraft-record.png)
 
 The historical record page brings together the information captured during one tracked-aircraft observation.
 
@@ -413,7 +493,7 @@ This means a distance-based chart may move in both directions as an aircraft app
 
 ### Flight Path
 
-![Three-Dimensional Flight Path](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/005-3D-flight-ribbon.png)
+![Three-Dimensional Flight Path](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/006-3D-flight-ribbon.png)
 
 The **Flight Path** view is opened from the historical aircraft record and provides geographic and three-dimensional representations of the stored position history.
 
@@ -473,71 +553,9 @@ If no access token is configured, or if remote imagery cannot be retrieved, the 
 
 Map imagery is therefore an optional enhancement rather than a requirement for flight-path analysis.
 
-## Airport Weather
-
-The **Weather** page retrieves and decodes aviation weather reports for airports held in the local airport reference database.
-
-The available report types depend on the configured API services.
-
-Supported workflows may include:
-
-- Current weather observations — METAR
-- Terminal aerodrome forecasts — TAF
-
-Weather information provides useful observational context but is separate from aircraft tracking itself.
-
-### METAR
-
-![METAR Weather](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/006-METAR.png)
-
-A configured METAR-capable service can be selected along with an airport.
-
-The page displays both:
-
-- The raw METAR report
-- A decoded human-readable interpretation
-
-Decoded information may include:
-
-- Report type
-- Airport
-- Observation time
-- Wind
-- Visibility
-- Cloud
-- Temperature
-- Dew point
-- Pressure
-- Observation characteristics
-
-The original aviation report remains visible alongside the decoded representation so that the interpretation does not replace the source data.
-
-### TAF
-
-![TAF Weather Forecast](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/007-TAF.png)
-
-Where a configured service supports TAF retrieval, the same Weather page can retrieve terminal forecasts.
-
-The page displays:
-
-- Raw TAF
-- Decoded report type
-- Airport
-- Issue time
-- Validity period
-- Forecast conditions
-- Wind
-- Cloud
-- Temporary conditions
-- Becoming conditions
-
-TAF and METAR support is provider-dependent.
-
-Only services with the appropriate configured endpoint are available for the selected report type.
-
 ## Airport Schedule
 
-![Airport Schedule](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/008-airport-schedule.png)
+![Airport Schedule](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/007-airport-schedule.png)
 
 The **Schedule** page retrieves airport schedule information from a configured schedule service.
 
@@ -571,56 +589,107 @@ Where available, schedule records may include:
 
 The page may distinguish complete and incomplete schedule information, the latter having key schedule properties missing.
 
-## Aircraft and Flight Lookup
+### Schedule Links
 
-![Aircraft and Flight Lookup](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/009-aircraft-lookup.png)
+Where a schedule row contains usable airport codes:
 
-The **Lookup** page provides transient aircraft and flight identification.
+- Select the embarkation or destination **IATA code** to open the Weather page. The airport is resolved through the local airport database, current weather (METAR) is selected, and the lookup runs automatically.
+- Select **Route** to open the Route page with the embarkation and destination populated and the route plotted automatically.
 
-It can be opened directly or entered from the Live Tracker with the observed aircraft identifiers already populated.
+The Route link is unavailable when either endpoint is not a valid three-letter IATA code or when both endpoints are the same.
 
-### Aircraft Results
+Successful schedule responses are cached in Tracker Hub process memory for 15 minutes. The cache is transient and does not change the rules governing whether provider data may be stored or reused.
 
-Aircraft lookup may return:
+## Route Map
 
-- ICAO aircraft address
-- Registration
-- Manufacturer
-- Aircraft model
-- Model IATA code
-- Model ICAO code
-- Aircraft age or manufacturing information where available
+![Route Map](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/008-route-map.png)
 
-### Flight Results
+The **Route** page plots the direct great-circle route between two airports on a Mercator world map.
 
-Flight lookup may return:
+Enter the three-letter IATA codes for the origin and destination airports and select **Plot**. Airport codes are validated against the local airport reference database, so both airports must have usable coordinates in the imported reference data.
 
-- Callsign
-- IATA flight number
-- ICAO flight number
-- Airline IATA code
-- Airline ICAO code
-- Airline name
-- Embarkation
-- Destination
-- Aircraft identifier
-- Model information where available
+The result includes:
 
-### Transient External Lookup
+- Origin and destination IATA codes and airport names
+- Origin and destination coordinates
+- Great-circle distance in nautical miles
+- A curved route line sampled along the great-circle path
+- Endpoint markers and labels
+- A world map fitted to show the complete route
 
-The Lookup page is deliberately suitable for one-off investigation.
+The route follows the shortest path over the Earth's surface. Its curved appearance is a consequence of displaying a great-circle route on a Mercator projection; it is not intended to reproduce an airline's filed or operational flight path.
 
-API-returned business data is treated as transient and is not persisted to the local database.
+The Route page can be opened directly for an ad hoc comparison or from a Schedule result. When opened from Schedule, the embarkation and destination codes are populated and plotted automatically.
 
-This keeps a clear distinction between:
+## Airport Weather
 
-- Direct ADS-B observation
-- Locally curated reference data
-- Transient external enrichment
+The **Weather** page retrieves and decodes aviation weather reports for airports held in the local airport reference database.
+
+The available report types depend on the configured API services.
+
+Supported workflows may include:
+
+- Current weather observations — METAR
+- Terminal aerodrome forecasts — TAF
+
+Weather information provides useful observational context but is separate from aircraft tracking itself.
+
+### METAR
+
+![METAR Weather](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/009-METAR.png)
+
+A configured METAR-capable service can be selected along with an airport.
+
+The page displays both:
+
+- The raw METAR report
+- A decoded human-readable interpretation
+
+Decoded information may include:
+
+- Report type
+- Airport
+- Observation time
+- Wind
+- Visibility
+- Cloud
+- Temperature
+- Dew point
+- Pressure
+- Observation characteristics
+
+The original aviation report remains visible alongside the decoded representation so that the interpretation does not replace the source data.
+
+### TAF
+
+![TAF Weather Forecast](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/010-TAF.png)
+
+Where a configured service supports TAF retrieval, the same Weather page can retrieve terminal forecasts.
+
+The page displays:
+
+- Raw TAF
+- Decoded report type
+- Airport
+- Issue time
+- Validity period
+- Forecast conditions
+- Wind
+- Cloud
+- Temporary conditions
+- Becoming conditions
+
+TAF and METAR support is provider-dependent.
+
+Only services with the appropriate configured endpoint are available for the selected report type.
+
+When Weather is opened from an airport link in a Schedule row, the linked IATA code is resolved through the local airport database. The page then selects METAR mode, chooses an available METAR-capable service, and retrieves the current report automatically. If the airport is missing, has no valid ICAO code, or no METAR service is configured, the page displays an explanatory error.
+
+Successful weather responses are cached in Tracker Hub process memory for five minutes. Cached reports expire automatically and are never written to files or the database.
 
 ## Import Reference Data
 
-![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/010-import-reference-data.png)
+![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/011-import-reference-data.png)
 
 The **Import** area loads locally managed aviation reference data into the tracker database from CSV files.
 
@@ -668,7 +737,7 @@ The Import page therefore requires imported data to be associated with an explic
 
 ## Reference Data Provenance
 
-![Reference Data Provenance](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/011-import-provenance.png)
+![Reference Data Provenance](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/012-import-provenance.png)
 
 The **Provenance** tab records where imported reference data came from and the licence under which it is being used.
 
