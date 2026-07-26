@@ -643,6 +643,8 @@ The page displays both:
 - The raw METAR report
 - A decoded human-readable interpretation
 
+API-returned business data is treated as transient and is not persisted to the local database.
+
 Decoded information may include:
 
 - Report type
