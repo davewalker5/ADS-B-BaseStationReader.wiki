@@ -108,13 +108,7 @@ The interface is organised around the natural workflow of an aircraft observer:
 
 The Live Tracker guides an observation through three stages:
 
-```text
-Session
-   ↓
-Tracking
-   ↓
-Summary
-```
+> Session &rarr; Tracking &rarr; Summary
 
 - **Session** — select a tracking profile, review the effective receiver and tracking limits, add optional notes, and start the session
 - **Tracking** — monitor the live aircraft collection, inspect current telemetry, and move directly to Radar, Lookup, or historical records
