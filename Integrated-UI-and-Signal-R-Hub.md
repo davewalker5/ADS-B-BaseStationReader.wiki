@@ -90,11 +90,11 @@ Before starting the application, make sure that:
 
 Each primary navigation area contains tabs for its major functions:
 
-| Area               | Tabs                                             |
-| ------------------ | ------------------------------------------------ |
-| **Live Tracker**   | Session, Tracking, Radar, Summary                |
-| **Lookup**         | Aircraft and Flights, Schedule, Route, Weather   |
-| **Database**       | Sessions, Tracking Records, Session Editor       |
+| Area               | Tabs                                                                     |
+| ------------------ | ------------------------------------------------------------------------ |
+| **Live Tracker**   | Session, Tracking, Radar, Summary                                        |
+| **Lookup**         | Aircraft and Flights, Schedule, Route, Weather                           |
+| **Database**       | Sessions, Tracking Records, Session Editor                               |
 | **Reference Data** | Import, Provenance, Aircraft, Airlines, Airports, Flights, Manufacturers |
 
 Several views provide contextual links that carry the current aircraft, flight, airport, or session into the next part of the workflow:
