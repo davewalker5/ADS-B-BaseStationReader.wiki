@@ -1,6 +1,6 @@
 ![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1400-reference-data-import.png)
 
-The **Reference Data** area contains **Import**, **Provenance**, and **Aircraft** tabs.
+The **Reference Data** area contains **Import**, **Provenance**, **Aircraft**, and **Airlines** tabs.
 
 Reference data supports human-readable identification of observations, including:
 
@@ -105,3 +105,40 @@ To update an aircraft, find it using the filters, select its result row, change 
 To delete an aircraft, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete aircraft** to continue, or cancel to leave the record unchanged.
 
 Aircraft can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends, preventing reference records from being changed while they may be in use by tracking.
+
+### Airlines
+
+![Reference Data Airlines](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1700-reference-airlines.png)
+
+The **Airlines** tab searches and maintains airline reference records used to associate flight callsigns and codes with recognisable airline names.
+
+Airlines can be found by:
+
+- **IATA code**
+- **ICAO code**
+- **Name**
+- A combination of these values
+
+At least one filter is required, preventing an unfiltered request from loading the complete airline table. Results are shown beneath the filters and include the IATA code, ICAO code, airline name, provenance reference, and a Delete action.
+
+Select a result row to load it into the airline editor. The editor contains:
+
+| Field          | Purpose                                                                   |
+| -------------- | ------------------------------------------------------------------------- |
+| **IATA code**  | The airline's two-character IATA designator, where available              |
+| **ICAO code**  | The airline's three-character ICAO designator, where available            |
+| **Name**       | The airline's recognisable name                                           |
+| **Provenance** | Records the source of the airline data as `<Source Reference> - <Source>` |
+
+The editor remains available when no result is selected, allowing a new airline to be entered manually:
+
+1. Open **Reference Data > Airlines**.
+2. Enter the airline's IATA code, ICAO code, and name as applicable.
+3. Select the provenance record describing the source of the information.
+4. Select **Save airline**.
+
+To update an airline, find it using the filters, select its result row, change the required fields, and select **Save airline**. The **Clear** action resets the editor and returns it to add mode without changing the database.
+
+To delete an airline, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete airline** to continue, or cancel to leave the record unchanged.
+
+Airlines can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends.
