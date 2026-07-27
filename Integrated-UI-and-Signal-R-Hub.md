@@ -7,7 +7,7 @@ The Integrated UI brings together the main workflows involved in observing, insp
 1. **Live Tracker** — prepare and run an observation session, monitor aircraft, use receiver-centred radar, and review the current session
 2. **Lookup** — investigate aircraft and flights, airport schedules, routes, and aviation weather
 3. **Database** — browse previous observation sessions and search their tracking records
-4. **Reference Data** — import locally retained reference data, record its provenance, and maintain aircraft, airline, and airport records
+4. **Reference Data** — import locally retained reference data, record its provenance, and maintain aircraft, airline, airport, and flight records
 
 The UI is hosted directly by the Tracker Hub, so starting the Tracker Hub also starts the browser application.
 
@@ -95,7 +95,7 @@ Each primary navigation area contains tabs for its major functions:
 | **Live Tracker**   | Session, Tracking, Radar, Summary                |
 | **Lookup**         | Aircraft and Flights, Schedule, Route, Weather   |
 | **Database**       | Sessions, Tracking Records, Session Editor       |
-| **Reference Data** | Import, Provenance, Aircraft, Airlines, Airports |
+| **Reference Data** | Import, Provenance, Aircraft, Airlines, Airports, Flights |
 
 Several views provide contextual links that carry the current aircraft, flight, airport, or session into the next part of the workflow:
 
