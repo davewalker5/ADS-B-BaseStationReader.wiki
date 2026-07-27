@@ -1,6 +1,6 @@
 ![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1400-reference-data-import.png)
 
-The **Reference Data** area contains **Import**, **Provenance**, **Aircraft**, **Airlines**, **Airports**, **Flights**, and **Manufacturers** tabs.
+The **Reference Data** area contains **Import**, **Provenance**, **Aircraft**, **Airlines**, **Airports**, **Flights**, **Manufacturers**, and **Models** tabs.
 
 Reference data supports human-readable identification of observations, including:
 
@@ -252,3 +252,46 @@ To update a manufacturer, find it by name, select its result row, change the req
 To delete a manufacturer, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete manufacturer** to continue, or cancel to leave the record unchanged. Deletion is refused while an aircraft model still depends on the manufacturer.
 
 Manufacturers can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends.
+
+### Models
+
+![Reference Data Models](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/2100-reference-models.png)
+
+The **Models** tab searches and maintains aircraft model reference records and associates each model with its manufacturer.
+
+Models can be found by:
+
+- **Manufacturer name**
+- **Model name**
+- **Model ICAO**
+- A combination of these values
+
+At least one filter is required, preventing an unfiltered request from loading the complete model table. Manufacturer and model names use case-insensitive substring matching, so a fragment such as `irbu` matches `Airbus`. Model ICAO matching is also case-insensitive and accepts partial codes.
+
+Results are shown beneath the filters and include the manufacturer, model name, IATA and ICAO codes, provenance reference, and a Delete action.
+
+Select a result row to load it into the model editor. The editor contains:
+
+| Field            | Purpose                                                                |
+| ---------------- | ---------------------------------------------------------------------- |
+| **Manufacturer** | Selects an existing manufacturer reference record                      |
+| **Model name**   | The recognisable aircraft model or variant name                        |
+| **IATA code**    | The model's IATA aircraft-type code, where available                   |
+| **ICAO code**    | The model's ICAO aircraft-type designator, where available             |
+| **Provenance**   | Records the source of the model data as `<Source Reference> - <Source>` |
+
+Manufacturer options are populated from the manufacturer reference table. Create the required manufacturer before adding a model that refers to it.
+
+The editor remains available when no result is selected, allowing a new model to be entered manually:
+
+1. Open **Reference Data > Models**.
+2. Select the manufacturer.
+3. Enter the model name and any available IATA or ICAO codes.
+4. Select the provenance record describing the source of the information.
+5. Select **Save model**.
+
+To update a model, find it using the filters, select its result row, change the required fields, and select **Save model**. The **Clear** action resets the editor and returns it to add mode without changing the database.
+
+To delete a model, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete model** to continue, or cancel to leave the record unchanged. Deletion is refused while an aircraft record still depends on the model.
+
+Models can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends.
