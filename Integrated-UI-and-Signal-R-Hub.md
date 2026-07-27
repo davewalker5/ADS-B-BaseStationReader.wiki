@@ -492,7 +492,7 @@ The **Session Editor** tab and the per-session Edit and Delete actions are unava
 
 ### Tracking Records
 
-![Database Tracking Records](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1000-database-tracking.png)
+![Database Tracking Records](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1100-database-tracking.png)
 
 The **Tracking Records** tab searches aircraft observations associated with sessions. Links from Live Tracker callsigns and ICAO addresses open this tab with the corresponding filter applied.
 
