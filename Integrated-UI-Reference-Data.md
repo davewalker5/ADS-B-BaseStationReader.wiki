@@ -1,6 +1,6 @@
 ![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1400-reference-data-import.png)
 
-The **Reference Data** area contains **Import**, **Provenance**, **Aircraft**, **Airlines**, **Airports**, and **Flights** tabs.
+The **Reference Data** area contains **Import**, **Provenance**, **Aircraft**, **Airlines**, **Airports**, **Flights**, and **Manufacturers** tabs.
 
 Reference data supports human-readable identification of observations, including:
 
@@ -224,3 +224,31 @@ To update a flight, find it using the filters, select its result row, change the
 To delete a flight, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete flight** to continue, or cancel to leave the record unchanged. Deletion may be refused when another stored record still depends on the flight.
 
 Flights can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends.
+
+### Manufacturers
+
+![Reference Data Manufacturers](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/2000-reference-manufacturers.png)
+
+The **Manufacturers** tab searches and maintains the manufacturer reference records used to group aircraft models by their maker.
+
+Manufacturers are found by **Name**. A name filter is required, preventing an unfiltered request from loading the complete manufacturer table. Results are shown beneath the filter and include the manufacturer name, provenance reference, and a Delete action.
+
+Select a result row to load it into the manufacturer editor. The editor contains:
+
+| Field          | Purpose                                                                         |
+| -------------- | ------------------------------------------------------------------------------- |
+| **Name**       | The recognisable name of the aircraft manufacturer                             |
+| **Provenance** | Records the source of the manufacturer data as `<Source Reference> - <Source>` |
+
+The editor remains available when no result is selected, allowing a new manufacturer to be entered manually:
+
+1. Open **Reference Data > Manufacturers**.
+2. Enter the manufacturer name.
+3. Select the provenance record describing the source of the information.
+4. Select **Save manufacturer**.
+
+To update a manufacturer, find it by name, select its result row, change the required fields, and select **Save manufacturer**. The **Clear** action resets the editor and returns it to add mode without changing the database.
+
+To delete a manufacturer, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete manufacturer** to continue, or cancel to leave the record unchanged. Deletion is refused while an aircraft model still depends on the manufacturer.
+
+Manufacturers can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends.
