@@ -1,6 +1,6 @@
 ![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1400-reference-data-import.png)
 
-The **Reference Data** area contains **Import**, **Provenance**, **Aircraft**, **Airlines**, and **Airports** tabs.
+The **Reference Data** area contains **Import**, **Provenance**, **Aircraft**, **Airlines**, **Airports**, and **Flights** tabs.
 
 Reference data supports human-readable identification of observations, including:
 
@@ -181,3 +181,46 @@ To update an airport, find it using the filters, select its result row, change t
 To delete an airport, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete airport** to continue, or cancel to leave the record unchanged. Deletion may be refused when another reference record still depends on the airport.
 
 Airports can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends.
+
+### Flights
+
+![Reference Data Flights](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1900-reference-flights.png)
+
+The **Flights** tab searches and maintains flight reference records used to associate operational callsigns with flight codes, airlines, origins, and destinations.
+
+Flights can be found by:
+
+- **Callsign**
+- **Flight IATA code**
+- **Flight ICAO code**
+- A combination of these values
+
+At least one filter is required, preventing an unfiltered request from loading the complete flight table. Results are shown beneath the filters and include the callsign, IATA and ICAO flight codes, airline, origin, destination, provenance reference, and a Delete action.
+
+Select a result row to load it into the flight editor. The editor contains:
+
+| Field                   | Purpose                                                                  |
+| ----------------------- | ------------------------------------------------------------------------ |
+| **Callsign**            | The operational callsign used to identify and resolve the flight        |
+| **Flight IATA**         | The flight's IATA-format code                                            |
+| **Flight ICAO**         | The flight's ICAO-format code, where available                           |
+| **Airline**             | Selects an existing airline reference record                             |
+| **Origin airport**      | Selects the airport from which the flight originates                     |
+| **Destination airport** | Selects the airport at which the flight terminates                       |
+| **Provenance**          | Records the source of the flight data as `<Source Reference> - <Source>` |
+
+Airline and airport options are populated from their corresponding reference-data tables. Create any required airline, origin, or destination records before adding a flight that refers to them.
+
+The editor remains available when no result is selected, allowing a new flight to be entered manually:
+
+1. Open **Reference Data > Flights**.
+2. Enter the callsign and flight codes.
+3. Select the airline, origin airport, and destination airport.
+4. Select the provenance record describing the source of the information.
+5. Select **Save flight**.
+
+To update a flight, find it using the filters, select its result row, change the required fields, and select **Save flight**. The **Clear** action resets the editor and returns it to add mode without changing the database.
+
+To delete a flight, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete flight** to continue, or cancel to leave the record unchanged. Deletion may be refused when another stored record still depends on the flight.
+
+Flights can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends.
