@@ -151,12 +151,14 @@ The **Reference Data** area provides tools for maintaining the locally curated i
 
 - Import
 - Provenance
-- Aircraft
-- Airlines
-- Airports
-- Flights
+- Data Management:
+  - Aircraft
+  - Airlines
+  - Airports
+  - Flights
+  - Manufacturers
 
-The **Aircraft**, **Airlines**, **Airports** and **Flights** tabs allow search, editing, deletion and addition of reference data records. Each record remains linked to a provenance record describing its source. Reference data records remain searchable during live tracking, but cannot be added, changed or deleted until the session ends.
+The data management tabs allow search, editing, deletion and addition of reference data records. Each record remains linked to a provenance record describing its source. Reference data records remain searchable during live tracking, but cannot be added, changed or deleted until the session ends.
 
 This organisation reinforces the distinction between observed ADS-B data, transient contextual information and locally managed enrichment data.
 
