@@ -1,0 +1,177 @@
+![Database Sessions](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1000-database-session.png)
+
+The **Database** area provides access to persisted observation sessions and aircraft tracking records. It opens on **Sessions** and also contains **Tracking Records** and **Session Editor**.
+
+These views represent observations written to the Tracker Hub SQLite database and remain separate from the current in-memory aircraft collection. Historical sessions can be edited or deleted only while no observation session is active.
+
+### Sessions
+
+The **Sessions** tab presents the context recorded for each observation run.
+
+Its filters include:
+
+- A selector containing sessions started within the configured recent-history period, seven days by default
+- An unrestricted **From start date**
+- An unrestricted **To start date**
+
+Date filters apply to the session start date and are not limited by the recent-session selector. Older sessions can therefore be found without first appearing in the dropdown.
+
+Results show the persisted session data other than internal identifiers:
+
+- Start date and time
+- Tracking profile
+- Receiver host and port
+- Receiver latitude, longitude, and elevation
+- Minimum and maximum altitude limits
+- Maximum distance
+- Included behaviours
+- Session notes
+
+The notebook action opens notes in a modal. The chart action opens the same persisted analysis used by Live Tracker Summary: session context, observation totals, identification coverage, and session highlights.
+
+When no session is active, the **Edit** action appears immediately after the analysis action. Select it to open **Database > Session Editor** with that session loaded.
+
+The **Delete** action appears immediately after Edit. Select it to open a confirmation dialog describing the permanent deletion. Confirming removes the session, all of its tracked-aircraft records, and their stored positions. Cancelling leaves the session unchanged.
+
+The Edit and Delete actions are unavailable while an observation session is active.
+
+Select **Records** to open Tracking Records filtered to that session. This also works for a session outside the recent-history dropdown; Tracking Records then shows a temporary **Selected session (outside recent list)** option.
+
+### Session Editor
+
+![Database Session Editor](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1150-database-session-editor.png)
+
+The **Session Editor** tab updates the notes stored with a completed observation session. It is laid out like **Live Tracker > Session**, showing the recorded receiver and tracking-profile context alongside the editable notes.
+
+The editor displays:
+
+- Tracking profile
+- Receiver host and port
+- The recorded tracking-profile snapshot, including receiver position, tracking limits, and included behaviours
+- Session start time
+- Editable session notes
+- The **Save session** action
+- The **Delete session** action
+
+Only the notes can be changed. The receiver host and port, tracking profile, profile snapshot, and other recorded parameters are fixed because they relate to the tracking profile and receiver connection used in the session.
+
+To edit a session:
+
+1. Make sure that no observation session is active.
+2. Open **Database > Sessions** and find the required session.
+3. Select its **Edit** action.
+4. Update the notes in **Session Editor**.
+5. Select **Save session** to persist the changes.
+
+To delete the loaded session, select **Delete session** and review the confirmation dialog. Confirming deletes the session, its tracked-aircraft records, and all positions stored for those records. Cancelling closes the dialog without changing the database.
+
+The **Session Editor** tab and the per-session Edit and Delete actions are unavailable while any observation session is active. This prevents historical sessions from being changed or removed during live tracking.
+
+### Tracking Records
+
+![Database Tracking Records](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1100-database-tracking.png)
+
+The **Tracking Records** tab searches aircraft observations associated with sessions. Links from Live Tracker callsigns and ICAO addresses open this tab with the corresponding filter applied.
+
+Filters include:
+
+- Observation session and date range
+- ICAO aircraft address and callsign
+- Aircraft registration
+- Airline name, IATA code, or ICAO code
+- Flight number
+- Tracking status
+- Minimum and maximum altitude
+- Maximum receiver distance
+- Presence or absence of position history
+- Locked or completed records only
+
+Filters can be combined.
+
+The Session selector identifies recent observations by profile name and local start time. Its history window is controlled by the database-browser configuration and defaults to seven days. A Records link from Sessions can also select an older session directly.
+
+Search results summarise:
+
+| Column         | Description                                         |
+| -------------- | --------------------------------------------------- |
+| Record         | Tracking-record identifier                          |
+| Aircraft       | Callsign, ICAO address, and registration when known |
+| First seen     | Beginning of the observation                        |
+| Last seen      | End or latest point of the observation              |
+| Duration       | Elapsed observation time                            |
+| Altitude range | Minimum and maximum observed altitude               |
+| Distance range | Minimum and maximum receiver distance               |
+| Positions      | Number of recorded position points                  |
+| Status         | Persisted tracking state                            |
+
+Select **View** to open the complete historical record.
+
+The database remains available for read-only browsing while live tracking and continuous persistence continue.
+
+### Historical Aircraft Record
+
+![Aircraft Record](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1200-aircraft-record.png)
+
+The historical record combines the information captured during one tracked-aircraft observation.
+
+It may include:
+
+- Callsign, ICAO address, status, duration, and message count
+- Position count, altitude range, and distance range
+- First and last seen times
+- Squawk and final telemetry
+- Locally resolved aircraft, manufacturer, and model information
+- Locally resolved flight, airline, embarkation, and destination information
+- First and final stored positions
+
+Aircraft and flight identification are independent. A historical observation remains useful even when some enrichment data is unavailable.
+
+First and final stored positions are the boundaries of the persisted position history; they do not imply that the aircraft was physically first or last present at those exact locations.
+
+Where sufficient position history exists, the record links to **Flight Profile** and **Flight Path**.
+
+#### Flight Profile
+
+Flight Profile presents altitude behaviour through the recorded observation.
+
+Summary information includes initial, final, minimum, and maximum altitude; closest and furthest receiver distance; duration; and recorded-position count.
+
+Interactive charts show:
+
+- Altitude versus receiver distance
+- Altitude versus elapsed observation time
+
+Positions remain in chronological order, so a distance-based chart may move in both directions as an aircraft approaches and then recedes.
+
+#### Flight Path
+
+![Three-Dimensional Flight Path](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1300-3D-flight-ribbon.png)
+
+Flight Path provides geographic and three-dimensional representations of stored position history.
+
+It may include:
+
+- Two-dimensional geographic and interactive three-dimensional paths
+- Start and end markers
+- Receiver-relative positioning and a ground trace
+- Altitude representation
+- Separate segments where reception gaps occur
+- Position, aircraft, and flight context
+- Optional geographic ground imagery
+
+The three-dimensional flight ribbon allows altitude change and horizontal movement to be interpreted together. The scene can be rotated, panned, zoomed, and inspected from different viewpoints. Colouring can represent values such as altitude, elapsed time, or receiver distance.
+
+The Integrated UI incorporates commonly used analysis previously developed in the project's reporting notebooks. The notebooks remain useful for experimental analysis, custom reporting, new visualisations, and standalone exports.
+
+##### Optional Mapbox Ground Imagery
+
+Mapbox imagery can provide geographic context beneath flight-path visualisations:
+
+```json
+"Mapbox": {
+  "AccessToken": "your-mapbox-access-token",
+  "Style": "streets-v12"
+}
+```
+
+If no access token is configured, or remote imagery cannot be retrieved, flight-path analysis remains usable without it.
