@@ -7,7 +7,7 @@ The Integrated UI brings together the main workflows involved in observing, insp
 1. **Live Tracker** — prepare and run an observation session, monitor aircraft, use receiver-centred radar, and review the current session
 2. **Lookup** — investigate aircraft and flights, airport schedules, routes, and aviation weather
 3. **Database** — browse previous observation sessions and search their tracking records
-4. **Reference Data** — import locally retained reference data, record its provenance, and maintain aircraft records
+4. **Reference Data** — import locally retained reference data, record its provenance, and maintain aircraft and airline records
 
 The UI is hosted directly by the Tracker Hub, so starting the Tracker Hub also starts the browser application.
 
@@ -90,12 +90,12 @@ Before starting the application, make sure that:
 
 Each primary navigation area contains tabs for its major functions:
 
-| Area               | Tabs                                           |
-| ------------------ | ---------------------------------------------- |
-| **Live Tracker**   | Session, Tracking, Radar, Summary              |
-| **Lookup**         | Aircraft and Flights, Schedule, Route, Weather |
-| **Database**       | Sessions, Tracking Records, Session Editor     |
-| **Reference Data** | Import, Provenance, Aircraft                   |
+| Area               | Tabs                                             |
+| ------------------ | ------------------------------------------------ |
+| **Live Tracker**   | Session, Tracking, Radar, Summary                |
+| **Lookup**         | Aircraft and Flights, Schedule, Route, Weather   |
+| **Database**       | Sessions, Tracking Records, Session Editor       |
+| **Reference Data** | Import, Provenance, Aircraft, Airlines           |
 
 Several views provide contextual links that carry the current aircraft, flight, airport, or session into the next part of the workflow:
 
@@ -114,7 +114,12 @@ Aircraft and Flights, Schedule, and Weather retain their most recently submitted
 
 This state is held only in the Tracker Hub process for the current UI session. It is not written to browser storage, files, or the database, and is lost when the session ends.
 
-Separate Wiki pages describe each of the major functional areas.
+Separate Wiki pages describe each of the major functional areas:
+
+- [Integrated UI Live Tracker](Integrated%20UI%20Live%20Tracker.md)
+- [Integrated UI Lookup](Integrated%20UI%20Lookup.md)
+- [Integrated UI Database](Integrated%20UI%20Database.md)
+- [Integrated UI Reference Data](Integrated%20UI%20Reference%20Data.md)
 
 ## SignalR Hub
 
