@@ -19,20 +19,22 @@ Recording of position data can be enabled or disabled through the tracking appli
 
 ## Reference and Sighting Data
 
-The database also contains locally managed reference and sighting data:
+The database also contains locally managed reference data and a derived sighting view:
 
-| Table Name   | Contents                                                                      |
-| ------------ | ----------------------------------------------------------------------------- |
-| AIRCRAFT     | Aircraft registration and manufacturing details                               |
-| MODEL        | Aircraft model codes and names                                                |
-| MANUFACTURER | Aircraft manufacturer details                                                 |
-| FLIGHT       | Flight identifiers, number and route                                          |
-| AIRLINE      | Airline codes and names                                                       |
-| SIGHTING     | Records an observation of an aircraft operating a given flight at a date/time |
+| Object Name  | Contents                                                                               |
+| ------------ | -------------------------------------------------------------------------------------- |
+| AIRCRAFT     | Aircraft registration and manufacturing details                                        |
+| MODEL        | Aircraft model codes and names                                                         |
+| MANUFACTURER | Aircraft manufacturer details                                                          |
+| FLIGHT       | Flight identifiers, number and route                                                   |
+| AIRLINE      | Airline codes and names                                                                |
+| SIGHTING     | View of tracked observations that match the current aircraft and flight reference data |
 
 Reference data in these tables is managed locally and may be populated through the application's supported import mechanisms.
 
 ADS-B BaseStation Reader preferentially uses this locally stored reference data when resolving tracked aircraft and flight details.
+
+`SIGHTING` is read-only. It joins each `TRACKED_AIRCRAFT` record to the current `AIRCRAFT` and `FLIGHT` definitions using address and callsign. A sighting therefore changes or disappears when its tracking or reference data changes; it is not a frozen historical copy.
 
 External API responses may be used transiently during a lookup where local data is unavailable, but API-returned business data is not written to the reference tables or used to populate a persistent cache.
 
