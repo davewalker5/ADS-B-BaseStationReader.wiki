@@ -94,7 +94,7 @@ Each primary navigation area contains tabs for its major functions:
 | ------------------ | ---------------------------------------------- |
 | **Live Tracker**   | Session, Tracking, Radar, Summary              |
 | **Lookup**         | Aircraft and Flights, Schedule, Route, Weather |
-| **Database**       | Sessions, Tracking Records                     |
+| **Database**       | Sessions, Tracking Records, Session Editor     |
 | **Reference Data** | Import, Provenance                             |
 
 Several views provide contextual links that carry the current aircraft, flight, airport, or session into the next part of the workflow:
@@ -134,13 +134,14 @@ The Tracker connection indicator remains visible throughout the workflow.
 
 ### Session
 
-![Live Tracker — Session](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/001-live-tracker-session.png)
+![Live Tracker — Session](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0100-live-tracker-session.png)
 
 Use the **Session** tab to configure an observation before aircraft tracking begins.
 
 The tab provides:
 
 - Tracking-profile selection
+- Receiver host and port
 - A preview of the effective profile that will be recorded
 - Optional session notes
 - The **Start Session** action
@@ -158,21 +159,24 @@ Profiles can focus an observation on conditions such as airport arrivals, depart
 
 If no named profile is selected, the configured default profile name is displayed and recorded. Selecting a profile applies it before the session begins, so the preview represents the configuration that will be stored.
 
+The receiver host and port initially default to the BaseStation message-source values read from the applicable `appsettings` file. After a session is started, those values become the defaults for the next session and remain the last-used values until Tracker Hub is restarted. The host and port selected when the session starts are stored with the session.
+
 Session notes can record free-form context such as the purpose of the observation, weather conditions, or other relevant details.
 
 Select **Start Session** to:
 
 1. Resolve the effective tracking profile.
-2. Create and persist a new observation session.
-3. Store the effective profile snapshot and optional notes.
-4. Begin aircraft tracking.
-5. Open the **Tracking** tab.
+2. Connect to the configured receiver host and port.
+3. Create and persist a new observation session.
+4. Store the receiver details, effective profile snapshot, and optional notes.
+5. Begin aircraft tracking.
+6. Open the **Tracking** tab.
 
 Once started, the profile and notes remain read-only for the lifetime of the session. This preserves an immutable account of the conditions under which its aircraft were observed.
 
 ### Tracking
 
-![Live Tracker — Tracking](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/002-live-tracker-tracking.png)
+![Live Tracker — Tracking](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0200-live-tracker-tracking.png)
 
 The **Tracking** tab is the real-time operational view of aircraft currently maintained by the Tracker Hub. It reflects the tracker's current in-memory state rather than historical database records.
 
@@ -234,7 +238,7 @@ When an aircraft is removed from the live tracking collection, it is also remove
 
 ### Radar
 
-![Live Radar](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/003-live-radar.png)
+![Live Radar](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0300-live-radar.png)
 
 The **Radar** tab provides a receiver-relative view of aircraft currently being tracked. It is enabled only during an active observation session and shares the Live Tracker connection and live-aircraft state.
 
@@ -280,7 +284,7 @@ Old trail points are discarded automatically. When an aircraft leaves the live t
 
 ### Summary
 
-![Live Tracker — Session Summary](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/004-live-tracker-session-summary.png)
+![Live Tracker — Session Summary](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0400-live-tracker-session-summary.png)
 
 The **Summary** tab provides a read-only snapshot of observation data persisted for the current session.
 
@@ -299,7 +303,7 @@ All summary information is derived from SQLite rather than the in-memory live-ai
 
 ## Lookup
 
-![Aircraft and Flight Lookup](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/005-aircraft-lookup.png)
+![Aircraft and Flight Lookup](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0500-aircraft-lookup.png)
 
 The **Lookup** area groups four related contextual aviation tools:
 
@@ -343,7 +347,7 @@ This maintains a distinction between:
 
 ### Schedule
 
-![Airport Schedule](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/006-airport-schedule.png)
+![Airport Schedule](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0600-airport-schedule.png)
 
 The **Schedule** tab retrieves transient airport schedule information from a configured service. Its main purpose is to support local aircraft and flight identification.
 
@@ -369,7 +373,7 @@ Schedule data is transient and is not persisted. Successful responses are cached
 
 ### Route
 
-![Route Map](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/007-route-map.png)
+![Route Map](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0700-route-map.png)
 
 The **Route** tab plots the direct great-circle route between two airports on a Mercator world map.
 
@@ -395,7 +399,7 @@ Weather provides observational context but remains separate from aircraft tracki
 
 #### METAR
 
-![METAR Weather](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/008-METAR.png)
+![METAR Weather](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0800-METAR.png)
 
 The page displays the raw METAR together with a decoded interpretation. Decoded information may include the airport, observation time, wind, visibility, cloud, temperature, dew point, pressure, and observation characteristics.
 
@@ -403,7 +407,7 @@ The original report remains visible so that the interpretation does not replace 
 
 #### TAF
 
-![TAF Weather Forecast](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/009-TAF.png)
+![TAF Weather Forecast](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0900-TAF.png)
 
 Where a configured service supports TAF, the page displays the raw forecast together with decoded issue time, validity period, forecast conditions, wind, cloud, and temporary or becoming conditions.
 
@@ -417,11 +421,11 @@ Weather data is transient and is not persisted. Successful responses are cached 
 
 ## Database
 
-![Database Sessions](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/010-database-session.png)
+![Database Sessions](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1000-database-session.png)
 
-The **Database** area provides read-only access to persisted observation sessions and aircraft tracking records. It opens on **Sessions** and also contains **Tracking Records**.
+The **Database** area provides access to persisted observation sessions and aircraft tracking records. It opens on **Sessions** and also contains **Tracking Records** and **Session Editor**.
 
-These views represent observations written to the Tracker Hub SQLite database and remain separate from the current in-memory aircraft collection.
+These views represent observations written to the Tracker Hub SQLite database and remain separate from the current in-memory aircraft collection. Historical sessions can be edited or deleted only while no observation session is active.
 
 ### Sessions
 
@@ -439,6 +443,7 @@ Results show the persisted session data other than internal identifiers:
 
 - Start date and time
 - Tracking profile
+- Receiver host and port
 - Receiver latitude, longitude, and elevation
 - Minimum and maximum altitude limits
 - Maximum distance
@@ -447,11 +452,47 @@ Results show the persisted session data other than internal identifiers:
 
 The notebook action opens notes in a modal. The chart action opens the same persisted analysis used by Live Tracker Summary: session context, observation totals, identification coverage, and session highlights.
 
+When no session is active, the **Edit** action appears immediately after the analysis action. Select it to open **Database > Session Editor** with that session loaded.
+
+The **Delete** action appears immediately after Edit. Select it to open a confirmation dialog describing the permanent deletion. Confirming removes the session, all of its tracked-aircraft records, and their stored positions. Cancelling leaves the session unchanged.
+
+The Edit and Delete actions are unavailable while an observation session is active.
+
 Select **Records** to open Tracking Records filtered to that session. This also works for a session outside the recent-history dropdown; Tracking Records then shows a temporary **Selected session (outside recent list)** option.
+
+### Session Editor
+
+![Database Session Editor](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1150-database-session-editor.png)
+
+The **Session Editor** tab updates the notes stored with a completed observation session. It is laid out like **Live Tracker > Session**, showing the recorded receiver and tracking-profile context alongside the editable notes.
+
+The editor displays:
+
+- Tracking profile
+- Receiver host and port
+- The recorded tracking-profile snapshot, including receiver position, tracking limits, and included behaviours
+- Session start time
+- Editable session notes
+- The **Save session** action
+- The **Delete session** action
+
+Only the notes can be changed. The receiver host and port, tracking profile, profile snapshot, and other recorded parameters are fixed because they relate to the tracking profile and receiver connection used in the session.
+
+To edit a session:
+
+1. Make sure that no observation session is active.
+2. Open **Database > Sessions** and find the required session.
+3. Select its **Edit** action.
+4. Update the notes in **Session Editor**.
+5. Select **Save session** to persist the changes.
+
+To delete the loaded session, select **Delete session** and review the confirmation dialog. Confirming deletes the session, its tracked-aircraft records, and all positions stored for those records. Cancelling closes the dialog without changing the database.
+
+The **Session Editor** tab and the per-session Edit and Delete actions are unavailable while any observation session is active. This prevents historical sessions from being changed or removed during live tracking.
 
 ### Tracking Records
 
-![Database Tracking Records](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/011-database-tracking.png)
+![Database Tracking Records](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/100-database-tracking.png)
 
 The **Tracking Records** tab searches aircraft observations associated with sessions. Links from Live Tracker callsigns and ICAO addresses open this tab with the corresponding filter applied.
 
@@ -492,7 +533,7 @@ The database remains available for read-only browsing while live tracking and co
 
 ### Historical Aircraft Record
 
-![Aircraft Record](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/012-aircraft-record.png)
+![Aircraft Record](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1200-aircraft-record.png)
 
 The historical record combines the information captured during one tracked-aircraft observation.
 
@@ -527,7 +568,7 @@ Positions remain in chronological order, so a distance-based chart may move in b
 
 #### Flight Path
 
-![Three-Dimensional Flight Path](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/013-3D-flight-ribbon.png)
+![Three-Dimensional Flight Path](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1300-3D-flight-ribbon.png)
 
 Flight Path provides geographic and three-dimensional representations of stored position history.
 
@@ -562,7 +603,7 @@ If no access token is configured, or remote imagery cannot be retrieved, flight-
 
 ## Reference Data
 
-![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/014-reference-data-import.png)
+![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1400-reference-data-import.png)
 
 The **Reference Data** area contains **Import** and **Provenance** tabs.
 
@@ -594,7 +635,7 @@ Public availability does not necessarily imply permission for permanent storage.
 
 ### Provenance
 
-![Reference Data Provenance](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/015-reference-data-provenance.png)
+![Reference Data Provenance](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1500-reference-data-provenance.png)
 
 The **Provenance** tab records where imported data came from and the licence under which it is used.
 
