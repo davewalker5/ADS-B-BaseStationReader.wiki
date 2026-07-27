@@ -7,7 +7,7 @@ The Integrated UI brings together the main workflows involved in observing, insp
 1. **Live Tracker** — prepare and run an observation session, monitor aircraft, use receiver-centred radar, and review the current session
 2. **Lookup** — investigate aircraft and flights, airport schedules, routes, and aviation weather
 3. **Database** — browse previous observation sessions and search their tracking records
-4. **Reference Data** — import locally retained reference data and record its provenance
+4. **Reference Data** — import locally retained reference data, record its provenance, and maintain aircraft records
 
 The UI is hosted directly by the Tracker Hub, so starting the Tracker Hub also starts the browser application.
 
@@ -95,7 +95,7 @@ Each primary navigation area contains tabs for its major functions:
 | **Live Tracker**   | Session, Tracking, Radar, Summary              |
 | **Lookup**         | Aircraft and Flights, Schedule, Route, Weather |
 | **Database**       | Sessions, Tracking Records, Session Editor     |
-| **Reference Data** | Import, Provenance                             |
+| **Reference Data** | Import, Provenance, Aircraft                   |
 
 Several views provide contextual links that carry the current aircraft, flight, airport, or session into the next part of the workflow:
 
@@ -605,7 +605,7 @@ If no access token is configured, or remote imagery cannot be retrieved, flight-
 
 ![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1400-reference-data-import.png)
 
-The **Reference Data** area contains **Import** and **Provenance** tabs.
+The **Reference Data** area contains **Import**, **Provenance**, and **Aircraft** tabs.
 
 Reference data supports human-readable identification of observations, including:
 
@@ -668,6 +668,48 @@ Recording provenance makes it possible to determine where a value came from, whi
 > Where a source permits transient lookup but not permanent retention, use **Lookup > Aircraft and Flights** instead.
 
 For persistent enrichment, prefer sources that explicitly permit indefinite local retention and reuse. Sources with subscription-dependent or limited retention may be suitable for transient lookup, but should generally not populate the persistent reference-data model.
+
+### Aircraft
+
+![Reference Data Aircraft](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1600-reference-aircraft.png)
+
+The **Aircraft** tab searches and maintains the aircraft reference records used to turn received ICAO addresses into recognisable registrations, manufacturers, and models.
+
+Aircraft can be found by:
+
+- **ICAO address**
+- **Registration**
+- A combination of both values
+
+At least one filter is required. This prevents an unfiltered search from loading the complete aircraft reference table, which may contain hundreds of thousands of records. Search results are shown beneath the filters and include the ICAO address, registration, model, manufacture year, age, provenance reference, and a Delete action.
+
+Select a result row to load it into the aircraft editor. The editor contains:
+
+| Field            | Purpose                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| **ICAO address** | The aircraft's unique 24-bit ICAO address                                                    |
+| **Registration** | The aircraft registration or tail number                                                     |
+| **Manufactured** | The year in which the aircraft was manufactured, where known                                 |
+| **Age**          | The recorded aircraft age, where known                                                       |
+| **Manufacturer** | Selects the manufacturer and limits the available model choices                              |
+| **Model**        | Selects a model belonging to the chosen manufacturer                                         |
+| **Provenance**   | Records the source of the aircraft data as `<Source Reference> - <Source>`                    |
+
+Changing the manufacturer clears a model selection that does not belong to the newly selected manufacturer. This prevents an aircraft from being saved with an inconsistent manufacturer and model combination.
+
+The editor remains available when no search result is selected, allowing a new aircraft to be entered manually:
+
+1. Open **Reference Data > Aircraft**.
+2. Enter the aircraft properties.
+3. Select the manufacturer and then the corresponding model.
+4. Select the provenance record describing the source of the information.
+5. Select **Save aircraft**.
+
+To update an aircraft, find it using the filters, select its result row, change the required fields, and select **Save aircraft**. The **Clear** action resets the editor and returns it to add mode without changing the database.
+
+To delete an aircraft, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete aircraft** to continue, or cancel to leave the record unchanged.
+
+Aircraft can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends, preventing reference records from being changed while they may be in use by tracking.
 
 ---
 
