@@ -18,7 +18,6 @@ The lookup tool application settings file contains the following keys:
 | ------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | ApplicationSettings | LogFile             | Path and name of the log file. If this is blank, no log file is created                                               |
 | ApplicationSettings | MinimumLogLevel     | Minimum message severity to log (Debug, Info, Warning or Error)                                                       |
-| ApplicationSettings | CreateSightings     | Set to true to create sightings when tracked aircraft and flights are successfully resolved from local reference data |
 | ApplicationSettings | AircraftApi         | Specify the external service used for transient aircraft lookups                                                      |
 | ApplicationSettings | FlightApi           | Specify the external service used for transient flight lookups                                                        |
 | ApplicationSettings | WeatherApi          | Specify the name of the API to use for weather lookups - see the external API integration sections                    |
@@ -39,7 +38,6 @@ The lookup tool supports the following command line options:
 | --aircraft             | -a         | Look up and tabulate an aircraft using its ICAO address                      |
 | --aircraft-api         | -aapi      | Specify the external service used for transient aircraft lookups             |
 | --airport-schedule     | -as        | Look up and tabulate schedule information for an airport                     |
-| --create-sightings     | -cs        | Create sightings for tracked aircraft and flights using local reference data |
 | --exclude-address      | -exa       | Add an aircraft address to the excluded addresses list                       |
 | --exclude-callsign     | -exc       | Add a callsign to the excluded callsigns list                                |
 | --flight               | -f         | Look up and tabulate a flight using its callsign                             |
@@ -74,7 +72,7 @@ Locally stored reference data is used preferentially when resolving tracked airc
 
 For persistent enrichment data, avoid sources whose terms make continued storage dependent on an active subscription or impose a limited retention period, such as requiring cached data to be deleted after a fixed number of days.
 
-ADS-B BaseStation Reader may use enrichment data to identify aircraft and flights and to support permanent historical `SIGHTING` records. If the underlying enrichment data later has to be deleted, those historical records may lose part of the reference data on which their identification depends and may require related data to be removed or reconsidered.
+ADS-B BaseStation Reader uses enrichment data to identify aircraft and flights in its read-only `SIGHTING` view. If the underlying enrichment data is edited or deleted, the corresponding derived sightings change or disappear automatically.
 
 For this reason, persistent imports should preferably use sources whose licence or terms explicitly permit indefinite local retention and reuse.
 
