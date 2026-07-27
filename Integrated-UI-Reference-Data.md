@@ -1,6 +1,6 @@
 ![Import Reference Data](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1400-reference-data-import.png)
 
-The **Reference Data** area contains **Import**, **Provenance**, **Aircraft**, and **Airlines** tabs.
+The **Reference Data** area contains **Import**, **Provenance**, **Aircraft**, **Airlines**, and **Airports** tabs.
 
 Reference data supports human-readable identification of observations, including:
 
@@ -142,3 +142,42 @@ To update an airline, find it using the filters, select its result row, change t
 To delete an airline, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete airline** to continue, or cancel to leave the record unchanged.
 
 Airlines can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends.
+
+### Airports
+
+![Reference Data Airports](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1800-reference-airports.png)
+
+The **Airports** tab searches and maintains airport reference records used by flight routes, schedules, weather lookups, and historical identification.
+
+Airports can be found by:
+
+- **IATA code**
+- **ICAO code**
+- **Name**
+- A combination of these values
+
+At least one filter is required, preventing an unfiltered request from loading the complete airport table. Results are shown beneath the filters and include the IATA code, ICAO code, airport name, latitude, longitude, provenance reference, and a Delete action.
+
+Select a result row to load it into the airport editor. The editor contains:
+
+| Field          | Purpose                                                                   |
+| -------------- | ------------------------------------------------------------------------- |
+| **IATA code**  | The airport's three-character IATA location code                          |
+| **ICAO code**  | The airport's four-character ICAO location indicator                      |
+| **Name**       | The airport's recognisable name                                           |
+| **Latitude**   | The airport latitude in decimal degrees                                   |
+| **Longitude**  | The airport longitude in decimal degrees                                  |
+| **Provenance** | Records the source of the airport data as `<Source Reference> - <Source>` |
+
+The editor remains available when no result is selected, allowing a new airport to be entered manually:
+
+1. Open **Reference Data > Airports**.
+2. Enter the airport's IATA code, ICAO code, name, latitude, and longitude.
+3. Select the provenance record describing the source of the information.
+4. Select **Save airport**.
+
+To update an airport, find it using the filters, select its result row, change the required fields, and select **Save airport**. The **Clear** action resets the editor and returns it to add mode without changing the database.
+
+To delete an airport, select the trash icon in the result row's **Delete** column. Review the confirmation dialog and select **Delete airport** to continue, or cancel to leave the record unchanged. Deletion may be refused when another reference record still depends on the airport.
+
+Airports can still be searched and reviewed while a live tracking session is active. Editing, saving, and deletion are unavailable until the live session ends.
