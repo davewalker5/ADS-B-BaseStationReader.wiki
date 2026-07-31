@@ -6,7 +6,7 @@ The tabs follow the observation workflow:
 
 Before tracking starts, only **Session** is available. Starting a session enables **Tracking**, **Radar**, and **Summary**, then opens Tracking automatically. Radar is unavailable whenever there is no active session.
 
-Stopping a session disables Tracking and Radar, closes the session in memory, waits for outstanding tracking data to be persisted, and opens its completed Summary.
+Stopping a session disables Tracking and Radar, closes the session in memory, waits for outstanding tracking data to be persisted, and opens its completed Summary. Summary remains available until a new session is prepared.
 
 Each session stores a historical snapshot of the effective tracking configuration rather than a reference to a profile that could later change. New aircraft tracking records are associated with the active session. Records created before observation sessions were introduced remain valid without a session association.
 
@@ -173,8 +173,57 @@ It is available while a session is active and after it has stopped. During track
 The summary includes:
 
 - **Session** — start time, last recorded activity, observed duration, profile, receiver location, tracking limits, included behaviours, and notes
-- **Observation totals** — tracking records, distinct aircraft, distinct callsigns, aircraft with positions, and stored position records
-- **Identification** — aircraft identified from local reference data, flights resolved, unidentified aircraft, and resolution percentages
+- **Tracking** — distinct aircraft and callsigns, aircraft with positions, plus live aircraft, lifecycle, successful position-write, and processed-message counters
+- **Local aircraft identification** — current aircraft resolved from local reference data and current aircraft without a local match
+- **Local flight identification** — current callsigns resolved from local flight mappings, unresolved callsigns, and aircraft without a callsign
+- **Transient lookup** — distinct aircraft and flights still resolved in the process-memory API response cache
 - **Session highlights** — lowest and highest observed altitude, furthest observed aircraft, and longest observed aircraft
 
-All summary information is derived from SQLite rather than the in-memory live-aircraft collection. The summary is read-only and does not add reporting data or additional persistence to the tracking workflow.
+The Summary combines persisted SQLite aggregates with the current session's in-memory operational state. Select **Refresh** to rebuild both parts of the snapshot. It remains read-only and does not add reporting data or additional persistence to the tracking workflow.
+
+#### Tracking
+
+The Tracking section includes these operational counters:
+
+| Value                  | Description                                                                 |
+| ---------------------- | --------------------------------------------------------------------------- |
+| Distinct aircraft      | Unique ICAO addresses accepted since the session began                      |
+| Distinct callsigns     | Unique non-empty callsigns observed since the session began                 |
+| Aircraft with positions | Unique aircraft for which a position record was successfully written       |
+| Currently tracked      | Aircraft currently present in the tracker's live collection                 |
+| Added this session     | Aircraft lifecycle additions raised since the session began                 |
+| Removed this session   | Aircraft lifecycle removals raised since the session began                  |
+| Position records       | Aircraft positions successfully written during the session                  |
+| Messages processed     | Valid, accepted BaseStation messages processed during the session           |
+
+Distinct identity, addition, removal, position, and message counters are held in memory, increase monotonically during the session, and retain their final values after tracking stops. Addition and removal values count lifecycle events, so an aircraft removed and later observed again contributes another addition without increasing the distinct-aircraft count.
+
+#### Local Aircraft Identification
+
+This section compares the ICAO addresses of currently tracked aircraft with aircraft reference records in the local SQLite database:
+
+- **Aircraft locally resolved** — distinct current ICAO addresses found in local aircraft reference data
+- **Aircraft unresolved** — distinct current ICAO addresses without a local aircraft reference record
+
+These checks are read-only and are performed through the aircraft database manager. They do not trigger an external lookup or store new aircraft data.
+
+#### Local Flight Identification
+
+This section compares distinct callsigns from currently tracked aircraft with flight mappings in the local SQLite database:
+
+- **Flights locally resolved** — distinct current callsigns found in local flight reference data
+- **Flights unresolved** — distinct current callsigns without a local flight mapping
+- **Aircraft without callsign** — current aircraft for which flight matching cannot yet be attempted
+
+Local flight identification is deliberately separate from transient external lookup results.
+
+#### Transient Lookup
+
+The Transient Lookup section reports successful aircraft and flight API results that are still retained in the existing process-memory response cache:
+
+- **Aircraft transiently resolved**
+- **Flights transiently resolved**
+
+The values count distinct API-resolved identities, not local database matches. Cache entries expire according to their configured lifetime and are lost when Tracker Hub exits. Summary does not persist transient responses, introduce another cache, or make additional API requests.
+
+These operational Summary sections intentionally contain no charts, trends, historical comparisons, or cross-session reporting; those remain the responsibility of the historical Summary measures, Database browser, and external reporting notebooks.
