@@ -19,12 +19,24 @@ The reports are intended to answer questions such as:
 
 - How active has aircraft observation been over time?
 - Which aircraft are regularly observed?
+- Which flights and callsigns are regularly observed?
+- Where are aircraft most commonly observed?
+- How complete is the local aviation reference database?
 - When is local airspace busiest?
 - Which sessions were particularly productive?
 
 The reports deliberately focus on describing observations rather than predicting future activity.
 
 The reporting suite therefore complements the live application rather than duplicating it.
+
+Collectively, the reports provide historical perspectives on six aspects of aircraft observation:
+
+- Observation sessions
+- Aircraft
+- Flights and callsigns
+- Position history
+- Reference-data coverage
+- Temporal activity
 
 ## Observation Sessions
 
@@ -88,6 +100,31 @@ Because observations are accumulated across multiple sessions, a frequently obse
 
 Instead it often indicates an aircraft that regularly operates within reception range.
 
+## Callsign & Flight Activity Report
+
+The Callsign & Flight Activity report changes perspective from aircraft to flight operations.
+
+Rather than asking which aircraft have been observed, it examines the flights and callsigns that have been recorded across completed observation sessions.
+
+Where local reference data is available, observed callsigns may be associated with:
+
+- Airline
+- Flight number
+- Origin airport
+- Destination airport
+
+Typical questions answered include:
+
+- Which callsigns are observed most frequently?
+- Which airlines are most commonly observed?
+- Which routes regularly appear within reception range?
+- Which observed callsigns remain unresolved?
+- Which callsigns are suitable candidates for local reference-data enrichment?
+
+Because flight identification depends upon locally curated reference data, reports may contain unresolved callsigns where suitable local mappings do not yet exist.
+
+This should be interpreted as an indication of opportunities for future reference-data curation rather than incomplete observation.
+
 ## Temporal Activity Report
 
 The Temporal Activity report examines when observations occur.
@@ -112,6 +149,57 @@ The report describes when observations were made.
 It does not attempt to infer why those patterns exist.
 
 Activity levels may reflect both aircraft movements and the times at which observation sessions were undertaken.
+
+## Position & Flight Path Analysis Report
+
+The Position & Flight Path Analysis report examines the geographical characteristics of historical observations.
+
+Rather than concentrating on individual aircraft, it aggregates recorded position history to reveal larger spatial patterns.
+
+Typical visualisations include:
+
+- Recorded position density
+- Flight-path plots
+- Altitude versus distance
+- Position counts by altitude band
+- Richest recorded flight paths
+
+The report helps answer questions such as:
+
+- Where are aircraft most frequently observed?
+- Which air corridors are most commonly visible?
+- What altitude ranges dominate local observations?
+- How does observed altitude vary with distance from the receiver?
+
+Position-density visualisations represent accumulated observations across many completed sessions.
+
+As the observation database grows these visualisations progressively reveal the structure of the surrounding airspace rather than the movements of individual aircraft.
+
+Similarly, flight-path plots provide representative examples of recorded aircraft tracks rather than attempting to reproduce every historical movement.
+
+## Reference Data Coverage Report
+
+The Reference Data Coverage report examines the completeness of the locally curated aviation reference database.
+
+Unlike the operational reports, its primary purpose is to assess how successfully observed aircraft and flights can be resolved using local reference data.
+
+Typical information includes:
+
+- Aircraft identification coverage
+- Flight identification coverage
+- Reference-data provenance
+- Identified versus unresolved observations
+
+The report helps answer questions such as:
+
+- What proportion of observed aircraft are identified locally?
+- What proportion of observed flights are identified locally?
+- Which observations remain unresolved?
+- Which provenance sources contribute to the local reference database?
+
+The report is intended to support ongoing reference-data curation.
+
+It does not modify the database or automatically resolve missing information, instead highlighting areas where additional locally curated reference data would improve future identification.
 
 ## Understanding Aggregated Reports
 
@@ -160,6 +248,9 @@ The reporting notebooks answer different questions:
 
 - What has been observed historically?
 - Which aircraft appear regularly?
+- Which flights and callsigns recur?
+- Where are aircraft most commonly observed?
+- How complete is the local reference database?
 - How has observation activity changed over time?
 - What longer-term patterns can be identified?
 
