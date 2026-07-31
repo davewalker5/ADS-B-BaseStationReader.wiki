@@ -2,10 +2,10 @@ ADS-B BaseStation Reader includes an external reporting suite implemented using 
 
 The integrated application focuses on operational awareness during an observation session:
 
-- what is currently being observed;
-- which aircraft are active;
-- current tracking statistics; and
-- session progress.
+- What is currently being observed
+- Which aircraft are active
+- Current tracking statistics
+- Session progress
 
 The reporting notebooks serve a different purpose.
 
