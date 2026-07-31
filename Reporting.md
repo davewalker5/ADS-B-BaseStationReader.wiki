@@ -44,11 +44,11 @@ Rather than examining individual aircraft, it treats each session as a single ob
 
 Typical information includes:
 
-- number of sessions
-- observation duration
-- aircraft tracked
-- position records
-- session activity
+- Number of sessions
+- Observation duration
+- Aircraft tracked
+- Position records
+- Session activity
 
 The report helps answer questions such as:
 
@@ -72,10 +72,10 @@ Aircraft observations are aggregated using the aircraft's ICAO 24-bit address.
 
 Depending upon available local reference data, reports may additionally present:
 
-- registration
-- aircraft model
-- manufacturer
-- operator
+- Registration
+- Aircraft model
+- Manufacturer
+- Operator
 
 Typical questions answered include:
 
@@ -96,10 +96,10 @@ Observation data is grouped into time periods to reveal longer-term patterns.
 
 Examples include:
 
-- hour of day
-- day of week
-- month
-- observation frequency
+- Hour of day
+- Day of week
+- Month
+- Observation frequency
 
 This helps answer questions such as:
 
@@ -120,13 +120,7 @@ The reporting notebooks aggregate many individual ADS-B messages into progressiv
 A typical progression is:
 
 ```
-ADS-B messages
-        ↓
-Tracked aircraft
-        ↓
-Observation session
-        ↓
-Historical report
+ADS-B messages &rarr; Tracked aircraft &rarr; Observation session &rarr; Historical report
 ```
 
 Each level intentionally removes detail while making larger patterns easier to recognise.
@@ -141,12 +135,12 @@ Reports should be interpreted as summaries of observation activity rather than c
 
 Several factors influence reported results, including:
 
-- observation session duration;
-- receiver location;
-- antenna performance;
-- tracking profile configuration;
-- aircraft movements;
-- completeness of local reference data.
+- Observation session duration
+- Receiver location
+- Antenna performance
+- Tracking profile configuration
+- Aircraft movements
+- Completeness of local reference data
 
 Differences between reports therefore do not necessarily indicate changes in aircraft activity alone.
 
