@@ -2,15 +2,22 @@ The **Live Tracker** is organised around an observation session: a single tracki
 
 The tabs follow the observation workflow:
 
-> Session &rarr; Tracking &harr; Radar &rarr; Summary
+> Session &rarr; Tracking &harr; Radar &harr; Position Density &rarr; Summary
 
-Before tracking starts, only **Session** is available. Starting a session enables **Tracking**, **Radar**, and **Summary**, then opens Tracking automatically. Radar is unavailable whenever there is no active session.
+Before tracking starts, only **Session** is available. Starting a session enables **Tracking**, **Radar**, **Position Density**, and **Summary**, then opens Tracking automatically.
 
-Stopping a session disables Tracking and Radar, closes the session in memory, waits for outstanding tracking data to be persisted, and opens its completed Summary. Summary remains available until a new session is prepared.
+Stopping a session waits for outstanding tracking data to be persisted and opens its completed Summary. The results tabs remain available for the most recently completed session:
+
+- **Tracking** retains the final live-aircraft table.
+- **Radar** retains the final plotted aircraft positions and selected display range.
+- **Position Density** can recalculate the completed session's persisted density plot.
+- **Summary** continues to provide the persisted and operational session summary.
+
+The completed-session state is retained in process memory for the current browser UI session. Following links to Lookup, Database, or other integrated pages and then returning to Live Tracker restores the completed session and its last selected Live Tracker tab. It is not written to browser storage or the database as UI state, and is discarded when **New Session** is selected, the UI session ends, or Tracker Hub restarts. Without retained state, Live Tracker keeps its original default of showing only the Session tab.
 
 Each session stores a historical snapshot of the effective tracking configuration rather than a reference to a profile that could later change. New aircraft tracking records are associated with the active session. Records created before observation sessions were introduced remain valid without a session association.
 
-The Tracker connection indicator remains visible throughout the workflow.
+The Tracker connection indicator remains visible throughout the workflow. Once a session has started, the applicable operational tabs use a consistent status banner. During tracking it provides **Stop Session**; completed result tabs provide **New Session**. Session, Tracking, Radar, and Position Density also show cards for currently tracked aircraft, aircraft with positions, the active profile file, and the most recent update.
 
 ### Session
 
@@ -54,16 +61,19 @@ Select **Start Session** to:
 
 Once started, the profile and notes remain read-only for the lifetime of the session. This preserves an immutable account of the conditions under which its aircraft were observed.
 
+While a session is running, the Session tab shows the shared session-status banner and **Stop Session** action. It also shows the common aircraft, positioned-aircraft, profile, and latest-update cards. After stopping, the banner identifies the session as complete and the final card values remain available until a new session is prepared.
+
 ### Tracking
 
 ![Live Tracker — Tracking](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0200-live-tracker-tracking.png)
 
-The **Tracking** tab is the real-time operational view of aircraft currently maintained by the Tracker Hub. It reflects the tracker's current in-memory state rather than historical database records.
+The **Tracking** tab is the real-time operational view of aircraft currently maintained by the Tracker Hub. During an active session it reflects the tracker's current in-memory state rather than historical database records. When the session stops, Tracker Hub takes an independent snapshot before the authoritative live collection is cleared, allowing the final view to remain available.
 
 It shows:
 
 - Active-session status and profile
 - Number of currently tracked aircraft
+- Number of currently tracked aircraft with latitude and longitude
 - Active tracking-profile file
 - Time of the most recent tracker update
 - A filterable live-aircraft table
@@ -73,7 +83,7 @@ It shows:
 
 Configuration controls are deliberately unavailable while tracking.
 
-Select **Stop Session** to stop tracking, clear the active session from memory, flush outstanding persistence operations, and open the **Summary** tab.
+Select **Stop Session** to snapshot the final table, stop tracking, flush outstanding persistence operations, and open the **Summary** tab. The completed Tracking tab remains filterable and sortable, and its Database, Radar, and Lookup links continue to work. Select **New Session** from the completed view to discard the retained results and return to editable session preparation.
 
 #### Live Aircraft Table
 
@@ -114,13 +124,13 @@ Aircraft move through a defined lifecycle:
 | **Stale**    | No messages have been received for longer and removal is pending      |
 | **Locked**   | The persisted tracking record has been closed against further updates |
 
-When an aircraft is removed from the live tracking collection, it is also removed from the Tracking and Radar displays.
+During tracking, an aircraft removed from the live tracking collection is also removed from the Tracking and Radar displays. Stopping captures the aircraft still displayed at that point; this final snapshot is then stable for the completed-session view.
 
 ### Radar
 
 ![Live Radar](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0300-live-radar.png)
 
-The **Radar** tab provides a receiver-relative view of aircraft currently being tracked. It is enabled only during an active observation session and shares the Live Tracker connection and live-aircraft state.
+The **Radar** tab provides a receiver-relative view of aircraft currently being tracked. During tracking it shares the Live Tracker connection and live-aircraft state. After stopping, it remains available and plots the final aircraft snapshot retained for that completed session.
 
 It is intended as an observational display for a personally controlled ADS-B receiver. It is **not** an air-traffic-control system.
 
@@ -134,13 +144,13 @@ The radar displays:
 - Tracking status and recent trails
 - Tracked-aircraft and position-capable-aircraft counts
 - Active tracking profile
-- Current connection state
+- Most recent tracker update
 
 Only aircraft with sufficient position data can be plotted. Aircraft without a usable position remain part of the live tracking state but are not placed at an artificial location.
 
 #### Radar Range
 
-The displayed range can be changed without altering the active tracking profile. Available display ranges may include 10, 25, 50, 100, and 200 nautical miles.
+The displayed range can be changed without altering the active tracking profile. Available display ranges may include 10, 25, 50, 100, and 200 nautical miles. The final selected range is retained with the circuit-local completed-session view when navigating to other integrated pages.
 
 The range controls only the display. Tracking remains governed by the active profile and tracker configuration.
 
@@ -149,6 +159,8 @@ The range controls only the display. Tracking remains governed by the active pro
 Selecting a target displays its current telemetry in the radar detail panel.
 
 Selecting a distance in the Tracking table opens Radar with the corresponding aircraft selected. The detail panel also provides a **Lookup** action that carries the selected ICAO address and callsign into **Lookup > Aircraft and Flights**.
+
+Targets in the completed-session Radar remain selectable. The normal disconnected overlay is suppressed because disconnection is expected after stopping and the shared banner already identifies the session as complete. Select **New Session** to clear the retained Radar view.
 
 #### Radar Trails
 
@@ -162,13 +174,47 @@ MaximumTrailAircraft
 
 Old trail points are discarded automatically. When an aircraft leaves the live tracking collection, its target and trail are removed.
 
+### Position Density
+
+![Live Tracker — Position Density](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0350-live-position-density.png)
+
+The **Position Density** tab plots where persisted aircraft positions have been concentrated during the current observation session. It never combines the selected session with earlier or unrelated sessions.
+
+The tab provides:
+
+- The shared session-status banner and tracker cards
+- A **Refresh** action beside **Stop Session** while tracking
+- A **New Session** action after tracking has stopped
+- Persisted position, occupied-bin, and peak-density counts
+- A receiver-centred geographic hexagonal density plot
+- Loading, empty-session, no-position, and calculation-error states
+
+Entering Position Density performs a complete retrieval and recalculation, even if the tab was visited earlier in the same session. Select **Refresh** to repeat the query and include positions persisted since the previous calculation. Retrieval and aggregation run asynchronously, superseded requests are cancelled or discarded, and a response for an earlier session cannot overwrite the current result.
+
+Only persisted position rows linked to aircraft records from the explicit session identifier are included. Records without valid latitude and longitude are excluded. The calculation uses no external mapping, lookup, or charting service.
+
+#### Stable Density Grid
+
+The plot uses a stable 45-column hexagonal grid. Its geographic bounds come from the receiver location and maximum range stored with the session, so newly observed extrema do not move earlier observations into different cells. Legacy sessions without usable receiver configuration use fixed world bounds.
+
+Within the selected session, the displayed density snapshot is monotonic:
+
+- Once a cell is occupied, refresh does not make it empty.
+- A cell count can stay unchanged or increase, but cannot decrease.
+- New cells appear as newly persisted positions occupy them.
+- Fill colours may change as the peak count and colour scale increase.
+
+The minimum density colour and persistent cell outline keep low-count occupied cells visible against the dark background. The completed session can be revisited after navigating elsewhere; entering the tab recalculates from that session's persisted positions.
+
 ### Summary
 
 ![Live Tracker — Session Summary](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0400-live-tracker-session-summary.png)
 
 The **Summary** tab provides a read-only snapshot of observation data persisted for the current session.
 
-It is available while a session is active and after it has stopped. During tracking, select **Refresh** to update the snapshot from data persisted so far. After **Stop Session**, the summary is generated automatically once outstanding writes have completed and remains available until a new session starts.
+It is available while a session is active and after it has stopped. During tracking, select **Refresh** to update the snapshot from data persisted so far. After **Stop Session**, the summary is generated automatically once outstanding writes have completed and remains available as part of the retained completed session.
+
+The Summary status banner places **Refresh** beside **Stop Session** while tracking. Once complete, **New Session** replaces Stop Session and returns the workflow to editable session preparation.
 
 The summary includes:
 
