@@ -2,43 +2,45 @@
 
 - The appsettings.json file in the console application project contains the following keys and command line options for specifying them on-the-fly:
 
-| Option              | Short Form | Setting                      | Description                                                                    |
-| ------------------- | ---------- | ---------------------------- | ------------------------------------------------------------------------------ |
-| --help              | -h         | -                            | Show command line help                                                         |
-| --app-timeout       | -a         | ApplicationTimeout           | Timeout (ms) after which the application will quit of no messages are recieved |
-| --cleardown         | -cd        | ClearDown                    | Delete tracking records from the database before starting                      |
-| --enable-sql-writer | -w         | EnableSqlWriter              | Log file path and name                                                         |
-| --host              | -ho        | Host                         | Host to connect to for data stream                                             |
-| --log-file          | -l         | LogFile                      | Log file path and name                                                         |
-| --max-rows          | -m         | MaximumRows                  | Maximum number of rows displayed                                               |
-| --max-altitude      | -maxa      | MaximumTrackedAltitude       | Maximum altitude (ft) at which an aircraft will be tracked                     |
-| --max-distance      | -maxd      | MaximumTrackedDistance       | Maximum distance (Nm) at which an aircraft will be tracked                     |
-| --log-level         | -ll        | MinimumLogLevel              | Minimum logging level (Debug, Info, Warning or Error)                          |
-| --min-altitude      | -mina      | MinimumTrackedAltitude       | Minimum altitude (ft) at which an aircraft will be tracked                     |
-| --port              | -p         | Port                         | Port to connect to for data stream                                             |
-| --tracking-profile  | -tpro      | -                            | Specify a JSON format tracking profile                                         |
-| --latitude          | -la        | ReceiverLatitude             | Receiver latitude                                                              |
-| --longitude         | -lo        | ReceiverLongitude            | Receiver longitude                                                             |
-| --auto-restart      | -ar        | RestartOnTimeout             | Automatically restart the tracker after a timeout                              |
-| --settings          | -s         | -                            | Specify an alternative application settings file                               |
-| --read-timeout      | -t         | SocketReadTimeout            | Timeout (ms) for socket read operations                                        |
-| --lock              | -k         | TimeToLock                   | Time (ms) to locking of active database records                                |
-| --recent            | -r         | TimeToRecent                 | Time (ms) to 'recent' staleness                                                |
-| --remove            | -x         | TimeToRemoval                | Time (ms) to removal of stale records                                          |
-| --stale             | -st        | TimeToStale                  | Time (ms) to 'stale' staleness                                                 |
-| --behaviours        | -b         | TrackedBehaviours            | Specify a list of aircraft behaviours to track                                 |
-| --track-position    | -tpos      | TrackPosition                | Set to true to record aircraft position over time                              |
-| --aircraft-interval | -ai        | AircraftNotificationInterval | Interval, in ms, at which aircraft notifications are sent to the UI            |
-| --verbose           | -v         | VerboseLogging               | Enable verbose logging at debug log level                                      |
+| Option                      | Short Form | Setting                      | Description                                                                    |
+| --------------------------- | ---------- | ---------------------------- | ------------------------------------------------------------------------------ |
+| --help                      | -h         | -                            | Show command line help                                                         |
+| --app-timeout               | -a         | ApplicationTimeout           | Timeout (ms) after which the application will quit of no messages are recieved |
+| --cleardown                 | -cd        | ClearDown                    | Delete tracking records from the database before starting                      |
+| --enable-sql-writer         | -w         | EnableSqlWriter              | Log file path and name                                                         |
+| --host                      | -ho        | Host                         | Host to connect to for data stream                                             |
+| --log-file                  | -l         | LogFile                      | Log file path and name                                                         |
+| --max-rows                  | -m         | MaximumRows                  | Maximum number of rows displayed                                               |
+| --max-altitude              | -maxa      | MaximumTrackedAltitude       | Maximum altitude (ft) at which an aircraft will be tracked                     |
+| --max-distance              | -maxd      | MaximumTrackedDistance       | Maximum distance (Nm) at which an aircraft will be tracked                     |
+| --log-level                 | -ll        | MinimumLogLevel              | Minimum logging level (Debug, Info, Warning or Error)                          |
+| --min-altitude              | -mina      | MinimumTrackedAltitude       | Minimum altitude (ft) at which an aircraft will be tracked                     |
+| --port                      | -p         | Port                         | Port to connect to for data stream                                             |
+| --tracking-profile          | -tpro      | -                            | Specify a JSON format tracking profile                                         |
+| --latitude                  | -la        | ReceiverLatitude             | Receiver latitude                                                              |
+| --longitude                 | -lo        | ReceiverLongitude            | Receiver longitude                                                             |
+| --auto-restart              | -ar        | RestartOnTimeout             | Automatically restart the tracker after a timeout                              |
+| --settings                  | -s         | -                            | Specify an alternative application settings file                               |
+| --read-timeout              | -t         | SocketReadTimeout            | Timeout (ms) for socket read operations                                        |
+| --lock                      | -k         | TimeToLock                   | Time (ms) to locking of active database records                                |
+| --recent                    | -r         | TimeToRecent                 | Time (ms) to 'recent' staleness                                                |
+| --remove                    | -x         | TimeToRemoval                | Time (ms) to removal of stale records                                          |
+| --stale                     | -st        | TimeToStale                  | Time (ms) to 'stale' staleness                                                 |
+| --behaviours                | -b         | TrackedBehaviours            | Specify a list of aircraft behaviours to track                                 |
+| --track-position            | -tpos      | TrackPosition                | Set to true to record aircraft position over time                              |
+| --track-position-density    | -tpd       | TrackPositionDensity         | Set to true to record position-density snapshots                               |
+| --position-density-interval | -pdi       | PositionDensityInterval      | Interval, in ms, at which position-density snapshots are recorded              |
+| --aircraft-interval         | -ai        | AircraftNotificationInterval | Interval, in ms, at which aircraft notifications are sent to the UI            |
+| --verbose                   | -v         | VerboseLogging               | Enable verbose logging at debug log level                                      |
 
 ## Additional Settings and Database Connection String
 
 - The appsettings.json file in the console application project contains the following keys that are not mapped to command line options:
 
-| Section             | Key                 | Command Line | Short Name | Purpose                                                                                      |
-| ------------------- | ------------------- | ------------ | ---------- | -------------------------------------------------------------------------------------------- |
-| ApplicationSettings | Columns             | -            | -          | Set of column definitions for columns to be included in the output                           |
-| ConnectionStrings   | BaseStationReaderDB | -            | -          | SQLite connection string for the database                                                    |
+| Section             | Key                 | Command Line | Short Name | Purpose                                                            |
+| ------------------- | ------------------- | ------------ | ---------- | ------------------------------------------------------------------ |
+| ApplicationSettings | Columns             | -            | -          | Set of column definitions for columns to be included in the output |
+| ConnectionStrings   | BaseStationReaderDB | -            | -          | SQLite connection string for the database                          |
 
 - Values may also be passed using the indicated command line arguments, in which case the values are first read from the configuration file and then any values specified on the command line are then applied
 
