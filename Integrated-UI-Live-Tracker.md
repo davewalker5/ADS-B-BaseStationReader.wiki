@@ -6,14 +6,14 @@ The tabs follow the observation workflow:
 
 Before tracking starts, only **Session** is available. Starting a session enables **Tracking**, **Radar**, **Position Density**, and **Summary**, then opens Tracking automatically.
 
-Stopping a session waits for outstanding tracking data to be persisted and opens its completed Summary. The results tabs remain available for the most recently completed session:
+Stopping a session captures its final live state and opens its completed Summary. Pending persistence requests may be flushed immediately or retained in the durable spool for later replay, depending on configuration and the choice made when stopping. The results tabs remain available for the most recently completed session:
 
 - **Tracking** retains the final live-aircraft table.
 - **Radar** retains the final plotted aircraft positions and selected display range.
-- **Position Density** can recalculate the completed session's persisted density plot.
+- **Position Density** retains the completed density state and can reload the session's persisted positions.
 - **Summary** continues to provide the persisted and operational session summary.
 
-The completed-session state is retained in process memory for the current browser UI session. Following links to Lookup, Database, or other integrated pages and then returning to Live Tracker restores the completed session and its last selected Live Tracker tab. It is not written to browser storage or the database as UI state, and is discarded when **New Session** is selected, the UI session ends, or Tracker Hub restarts. Without retained state, Live Tracker keeps its original default of showing only the Session tab.
+The completed-session state is retained in Tracker Hub process memory for the current Blazor circuit. Following links to Lookup, Database, or other integrated pages and then returning to Live Tracker restores the completed session and its last selected Live Tracker tab. It is not written to browser storage or the database as UI state, and is discarded when **New Session** is selected, the UI session ends, or Tracker Hub restarts. Without retained state, Live Tracker keeps its original default of showing only the Session tab.
 
 Each session stores a historical snapshot of the effective tracking configuration rather than a reference to a profile that could later change. New aircraft tracking records are associated with the active session. Records created before observation sessions were introduced remain valid without a session association.
 
@@ -27,6 +27,7 @@ Use the **Session** tab to configure an observation before aircraft tracking beg
 
 The tab provides:
 
+- A required session name
 - Tracking-profile selection
 - Receiver host and port
 - A preview of the effective profile that will be recorded
@@ -48,20 +49,35 @@ If no named profile is selected, the configured default profile name is displaye
 
 The receiver host and port initially default to the BaseStation message-source values read from the applicable `appsettings` file. After a session is started, those values become the defaults for the next session and remain the last-used values until Tracker Hub is restarted. The host and port selected when the session starts are stored with the session.
 
-Session notes can record free-form context such as the purpose of the observation, weather conditions, or other relevant details.
+The session name is required and can contain up to 100 characters. It provides a short identity for the run in the Database session views. Session notes are optional, can contain up to 4,000 characters, and can record context such as the purpose of the observation, weather conditions, or other relevant details.
 
 Select **Start Session** to:
 
 1. Resolve the effective tracking profile.
 2. Connect to the configured receiver host and port.
 3. Create and persist a new observation session.
-4. Store the receiver details, effective profile snapshot, and optional notes.
+4. Store the session name, receiver details, effective profile snapshot, and optional notes.
 5. Begin aircraft tracking.
 6. Open the **Tracking** tab.
 
-Once started, the profile and notes remain read-only for the lifetime of the session. This preserves an immutable account of the conditions under which its aircraft were observed.
+Once started, the session name, profile, receiver endpoint, and notes remain read-only for the lifetime of the active session. This preserves an immutable account of the conditions under which its aircraft were observed. The name and notes can be edited later through the Database Session Editor after tracking has stopped.
 
 While a session is running, the Session tab shows the shared session-status banner and **Stop Session** action. It also shows the common aircraft, positioned-aircraft, profile, and latest-update cards. After stopping, the banner identifies the session as complete and the final card values remain available until a new session is prepared.
+
+### Stopping and Pending Writes
+
+When database writing is enabled, persistence requests first enter a durable, file-backed FIFO spool. What happens when **Stop Session** is selected depends on the queue and persistence settings:
+
+- If the queue is empty, the session stops immediately.
+- If entries are pending and `FlushOnStop` is enabled, the UI offers **Later** or **Flush now**.
+- **Later** stops the session and retains the pending entries on disk.
+- **Flush now** displays progress showing entries written and remaining.
+- **Cancel flush** stops draining the queue and retains all unprocessed entries.
+- If `FlushOnStop` is disabled, pending entries are retained without first showing the choice dialog.
+
+Whenever entries remain, the UI reports their count and directs the user to the standalone Spool Replayer. Retaining entries does not discard the observation; they remain in FIFO order for a later database attempt.
+
+This workflow is especially relevant when `FlushWhileActive` is disabled, because all aircraft, position, and position-density writes are deliberately accumulated in the spool during tracking. A completed Summary can therefore combine final in-memory operational counters with persisted aggregates that do not yet include the retained queue. Replaying the spool later brings the database up to date.
 
 ### Tracking
 
@@ -83,27 +99,28 @@ It shows:
 
 Configuration controls are deliberately unavailable while tracking.
 
-Select **Stop Session** to snapshot the final table, stop tracking, flush outstanding persistence operations, and open the **Summary** tab. The completed Tracking tab remains filterable and sortable, and its Database, Radar, and Lookup links continue to work. Select **New Session** from the completed view to discard the retained results and return to editable session preparation.
+Select **Stop Session** to snapshot the final table, complete the configured queue workflow, and open the **Summary** tab. The completed Tracking tab remains filterable and sortable, and its Database, Radar, and Lookup links continue to work. Select **New Session** from the completed view to discard the retained UI results and return to editable session preparation. This does not delete the observation session or its database records.
 
 #### Live Aircraft Table
 
 Aircraft are identified internally by their ICAO 24-bit address.
 
-| Column    | Description                                 |
-| --------- | ------------------------------------------- |
-| Callsign  | Current operational callsign when available |
-| ICAO      | ICAO 24-bit aircraft address                |
-| Status    | Current aircraft lifecycle state            |
-| Altitude  | Reported altitude                           |
-| V/S       | Vertical rate                               |
-| Speed     | Ground speed                                |
-| Heading   | Reported track or heading                   |
-| Distance  | Distance from the configured receiver       |
-| Messages  | Number of messages processed                |
-| Last seen | Time of the most recent message             |
-| Lookup    | Opens transient aircraft and flight lookup  |
+| Column    | Description                                   |
+| --------- | --------------------------------------------- |
+| Callsign  | Current operational callsign when available   |
+| ICAO      | ICAO 24-bit aircraft address                  |
+| Status    | Current aircraft lifecycle state              |
+| Altitude  | Reported altitude                             |
+| V/S       | Vertical rate                                 |
+| Speed     | Ground speed                                  |
+| Lat/Lng   | Most recently reported latitude and longitude |
+| Heading   | Reported track or heading                     |
+| Distance  | Distance from the configured receiver         |
+| Messages  | Number of messages processed                  |
+| Last seen | Time of the most recent message               |
+| Lookup    | Opens transient aircraft and flight lookup    |
 
-The table can be filtered by callsign or ICAO address. Aircraft normally retain stable row positions while being updated so that changing telemetry does not cause the display to jump continuously.
+The table can be filtered by callsign or ICAO address and sorted by callsign, ICAO address, altitude, distance, or last-seen time. Its default arrival order keeps aircraft in stable row positions while telemetry changes. Select a row to open a detail panel containing its current status, squawk, assessed behaviour, position, speed, vertical rate, track, and distance.
 
 The callsign, ICAO address, and distance values are navigation links:
 
@@ -117,12 +134,12 @@ Selecting **Lookup** opens **Lookup > Aircraft and Flights** with the aircraft i
 
 Aircraft move through a defined lifecycle:
 
-| Status       | Meaning                                                               |
-| ------------ | --------------------------------------------------------------------- |
-| **Active**   | Messages are currently being received                                 |
-| **Inactive** | Messages were received recently but are not currently arriving        |
-| **Stale**    | No messages have been received for longer and removal is pending      |
-| **Locked**   | The persisted tracking record has been closed against further updates |
+| Status       | Meaning                                                                                                                                                        |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Active**   | Messages are currently being received                                                                                                                          |
+| **Inactive** | Messages were received recently but are not currently arriving                                                                                                 |
+| **Stale**    | No messages have been received for longer and removal is pending                                                                                               |
+| **Locked**   | The persisted tracking record has been closed against further database updates; this is primarily a persistence state rather than a normal live-row transition |
 
 During tracking, an aircraft removed from the live tracking collection is also removed from the Tracking and Radar displays. Stopping captures the aircraft still displayed at that point; this final snapshot is then stable for the completed-session view.
 
@@ -178,48 +195,50 @@ Old trail points are discarded automatically. When an aircraft leaves the live t
 
 ![Live Tracker — Position Density](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0350-live-position-density.png)
 
-The **Position Density** tab plots where persisted aircraft positions have been concentrated during the current observation session. It never combines the selected session with earlier or unrelated sessions.
+The **Position Density** tab plots where accepted aircraft positions have been concentrated during the represented observation session. It never combines the selected session with earlier or unrelated sessions.
 
 The tab provides:
 
 - The shared session-status banner and tracker cards
-- A **Refresh** action beside **Stop Session** while tracking
+- Automatic recalculation while the tab is open and tracking is active
 - A **New Session** action after tracking has stopped
-- Persisted position, occupied-bin, and peak-density counts
+- Position, occupied-bin, and peak-density counts
 - A receiver-centred geographic hexagonal density plot
 - Loading, empty-session, no-position, and calculation-error states
 
-Entering Position Density performs a complete retrieval and recalculation, even if the tab was visited earlier in the same session. Select **Refresh** to repeat the query and include positions persisted since the previous calculation. Retrieval and aggregation run asynchronously, superseded requests are cancelled or discarded, and a response for an earlier session cannot overwrite the current result.
+Entering Position Density refreshes the active in-memory density state and performs a complete, session-scoped retrieval of positions already persisted. While tracking remains active and this tab is selected, incoming live-state changes trigger automatic in-memory recalculation; there is no separate Refresh button. Retrieval and aggregation run asynchronously, superseded requests are cancelled or discarded, and a response for an earlier session cannot overwrite the current result.
 
-Only persisted position rows linked to aircraft records from the explicit session identifier are included. Records without valid latitude and longitude are excluded. The calculation uses no external mapping, lookup, or charting service.
+Only positions belonging to the explicit session identifier are included. Persisted rows are linked through that session's aircraft records, while the active-session accumulator receives accepted positions directly from the tracking lifecycle. Records without valid latitude and longitude are excluded. The calculation uses no external mapping, lookup, or charting service.
+
+Position-density tracking requires aircraft-position tracking and position-density tracking to be enabled. Periodic complete density snapshots may also be queued for persistence at `PositionDensityInterval`; these snapshots support later replay and reporting but are separate from rendering the current plot.
 
 #### Stable Density Grid
 
 The plot uses a stable 45-column hexagonal grid. Its geographic bounds come from the receiver location and maximum range stored with the session, so newly observed extrema do not move earlier observations into different cells. Legacy sessions without usable receiver configuration use fixed world bounds.
 
-Within the selected session, the displayed density snapshot is monotonic:
+Within the selected session, the displayed density state is monotonic:
 
-- Once a cell is occupied, refresh does not make it empty.
+- Once a cell is occupied, recalculation does not make it empty.
 - A cell count can stay unchanged or increase, but cannot decrease.
-- New cells appear as newly persisted positions occupy them.
+- New cells appear as accepted or newly persisted positions occupy them.
 - Fill colours may change as the peak count and colour scale increase.
 
-The minimum density colour and persistent cell outline keep low-count occupied cells visible against the dark background. The completed session can be revisited after navigating elsewhere; entering the tab recalculates from that session's persisted positions.
+The minimum density colour and persistent cell outline keep low-count occupied cells visible against the dark background. The completed session can be revisited after navigating elsewhere in the same UI circuit. Entering the tab reloads persisted positions for that session and merges them with any retained in-memory density state. If writes were deferred and Tracker Hub is restarted before replay, only positions already present in SQLite are available to reconstruct the plot.
 
 ### Summary
 
 ![Live Tracker — Session Summary](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0400-live-tracker-session-summary.png)
 
-The **Summary** tab provides a read-only snapshot of observation data persisted for the current session.
+The **Summary** tab provides a read-only snapshot combining persisted observation data with operational counters retained for the current session.
 
-It is available while a session is active and after it has stopped. During tracking, select **Refresh** to update the snapshot from data persisted so far. After **Stop Session**, the summary is generated automatically once outstanding writes have completed and remains available as part of the retained completed session.
+It is available while a session is active and after it has stopped. Select **Refresh** to rebuild the snapshot from the database and current operational state. After **Stop Session**, the summary is generated automatically after the selected queue workflow completes and remains available as part of the retained completed session. If writes were retained for later replay, persisted measures can temporarily lag the operational counters.
 
 The Summary status banner places **Refresh** beside **Stop Session** while tracking. Once complete, **New Session** replaces Stop Session and returns the workflow to editable session preparation.
 
 The summary includes:
 
 - **Session** — start time, last recorded activity, observed duration, profile, receiver location, tracking limits, included behaviours, and notes
-- **Tracking** — distinct aircraft and callsigns, aircraft with positions, plus live aircraft, lifecycle, successful position-write, and processed-message counters
+- **Tracking** — distinct aircraft and callsigns, currently tracked aircraft, aircraft with accepted positions, accepted position records, and processed messages
 - **Local aircraft identification** — current aircraft resolved from local reference data and current aircraft without a local match
 - **Local flight identification** — current callsigns resolved from local flight mappings, unresolved callsigns, and aircraft without a callsign
 - **Transient lookup** — distinct aircraft and flights still resolved in the process-memory API response cache
@@ -231,18 +250,16 @@ The Summary combines persisted SQLite aggregates with the current session's in-m
 
 The Tracking section includes these operational counters:
 
-| Value                  | Description                                                                 |
-| ---------------------- | --------------------------------------------------------------------------- |
-| Distinct aircraft      | Unique ICAO addresses accepted since the session began                      |
-| Distinct callsigns     | Unique non-empty callsigns observed since the session began                 |
-| Aircraft with positions | Unique aircraft for which a position record was successfully written       |
-| Currently tracked      | Aircraft currently present in the tracker's live collection                 |
-| Added this session     | Aircraft lifecycle additions raised since the session began                 |
-| Removed this session   | Aircraft lifecycle removals raised since the session began                  |
-| Position records       | Aircraft positions successfully written during the session                  |
-| Messages processed     | Valid, accepted BaseStation messages processed during the session           |
+| Value                   | Description                                                       |
+| ----------------------- | ----------------------------------------------------------------- |
+| Distinct aircraft       | Unique ICAO addresses accepted since the session began            |
+| Distinct callsigns      | Unique non-empty callsigns observed since the session began       |
+| Aircraft with positions | Unique aircraft for which an accepted position was observed       |
+| Currently tracked       | Aircraft currently present in the tracker's live collection       |
+| Position records        | Accepted aircraft-position observations during the session        |
+| Messages processed      | Valid, accepted BaseStation messages processed during the session |
 
-Distinct identity, addition, removal, position, and message counters are held in memory, increase monotonically during the session, and retain their final values after tracking stops. Addition and removal values count lifecycle events, so an aircraft removed and later observed again contributes another addition without increasing the distinct-aircraft count.
+Distinct identity, position-observation, and message counters are held in memory, increase monotonically during the session, and retain their final values after tracking stops. Because the position measures count accepted observations rather than successful SQLite writes, they remain representative when persistence is deferred or a queue backlog exists.
 
 #### Local Aircraft Identification
 
