@@ -188,4 +188,4 @@ The tracking applications control when work reaches or leaves the spool through:
 - `TrackPosition`
 - `TrackPositionDensity`
 
-See [Tracking Application Configuration File](Tracking%20Application%20Configuration%20File.md), [Integrated UI Live Tracker](Integrated%20UI%20Live%20Tracker.md), and [SQLite Database](SQLite%20Database.md) for the wider persistence workflow.
+See the sections on the _Tracking Application Configuration File_, and _SQLite Database_ for the wider persistence workflow.
