@@ -40,6 +40,11 @@ Each reference-data record is linked to a `PROVENANCE` record. This records wher
 
 The application resolves aircraft and flight information from this local reference data before attempting a configured transient external lookup.
 
+> [!IMPORTANT]
+> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data without checking the provider's licence and terms of service. Permanent storage, caching, transformation, redistribution or reuse may be restricted.
+>
+> The presence of an import, lookup or storage feature does not imply that data from a particular source may legally be retained. Users are responsible for ensuring that their use of source data complies with the applicable terms.
+
 ### Supporting Data and Views
 
 | Object              | Contents                                                                                      |
@@ -54,11 +59,6 @@ The application resolves aircraft and flight information from this local referen
 Because it is a view, a sighting can change or disappear when tracking records, reference data or exclusions change; it is not a frozen historical copy.
 
 `API_LOG` stores request audit metadata. Business data returned by an API remains transient and is not copied into the reference tables or used to populate a persistent response cache.
-
-> [!IMPORTANT]
-> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data without checking the provider's licence and terms of service. Permanent storage, caching, transformation, redistribution or reuse may be restricted.
->
-> The presence of an import, lookup or storage feature does not imply that data from a particular source may legally be retained. Users are responsible for ensuring that their use of source data complies with the applicable terms.
 
 ## Database Creation and Migration
 
@@ -80,6 +80,11 @@ The Lookup and Data Import Tool can import locally managed definitions for:
 Imported rows reference an existing provenance source and are stored persistently. Related datasets must be imported in dependency order; see [Command Line Lookup and Data Import Tool](Lookup%20and%20Data%20Import%20Tool.md) for file formats and relationships.
 
 Import is deliberately separate from external API lookup. API responses may be represented as in-memory domain objects for the current operation, but are not automatically written to or used to update the local reference tables.
+
+> [!IMPORTANT]
+> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data without checking the provider's licence and terms of service. Permanent storage, caching, transformation, redistribution or reuse may be restricted.
+>
+> The presence of an import, lookup or storage feature does not imply that data from a particular source may legally be retained. Users are responsible for ensuring that their use of source data complies with the applicable terms.
 
 ## Tracking Records and Locking
 
