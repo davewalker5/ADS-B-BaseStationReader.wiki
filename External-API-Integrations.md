@@ -23,15 +23,18 @@ External API features are transient lookup and enrichment operations. They are a
 3. Departure and arrival schedules are presented transiently by the Lookup Tool and the integrated UI. Schedule data returned by an API is not persisted.
 4. Airport weather is available through the Lookup Tool and **Lookup > Weather** in the integrated UI. Weather data returned by an API is not persisted.
 
-
-## Transient Lookup Surfaces
+## Transient Lookup
 
 The term **transient lookup** describes how API-returned business data is used, not whether the lookup is performed inside or outside the main UI.
 
 - The **Lookup Tool** performs transient lookups from the command line. This is useful for scripts, terminal-based workflows and lookup outside Tracker Hub.
 - The **integrated UI** exposes transient aircraft, flight, schedule and weather workflows under **Lookup**. These can be used directly or opened with context from live tracking and other UI pages.
 
-Neither surface uses API responses to populate or update the persistent reference database. The integrated UI may retain successful responses temporarily in bounded Tracker Hub process-memory caches to reduce repeated requests. Aircraft and flight results expire after one hour, schedules after 15 minutes, and weather after five minutes. All entries are lost when Tracker Hub exits. The Lookup Tool normally retains a response only for the lifetime of its current operation.
+Neither surface uses API responses to populate or update the persistent reference database.
+
+The integrated UI may retain successful responses temporarily in bounded Tracker Hub process-memory caches to reduce repeated requests. Aircraft and flight results expire after one hour, schedules after 15 minutes, and weather after five minutes. All entries are lost when Tracker Hub exits.
+
+The Lookup Tool normally retains a response only for the lifetime of its current operation.
 
 ## Local-First Strategy
 
