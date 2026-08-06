@@ -99,6 +99,11 @@ Additional reference information used to make an observation more recognisable, 
 
 Locally managed reference data is preferred wherever possible. External API responses are treated as transient and are not used to populate or update the local reference database.
 
+> [!IMPORTANT]
+> Only import or retain data that you are permitted to store and reuse.
+>
+> The availability of an import, lookup or storage feature does not imply that data from a particular source may legally be persisted, transformed, redistributed or reused. Check the applicable licence and terms of service before importing or retaining third-party data.
+
 ## Data Provenance
 
 Imported reference data is associated with a provenance record identifying its source, dataset, version and licence.
