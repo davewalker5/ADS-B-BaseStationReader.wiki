@@ -75,6 +75,33 @@ When database writing is enabled, persistence requests first enter a durable, fi
 - **Cancel flush** stops draining the queue and retains all unprocessed entries.
 - If `FlushOnStop` is disabled, pending entries are retained without first showing the choice dialog.
 
+#### Choosing Whether to Flush
+
+![Pending database writes](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0425-live-tracker-session-stop.png)
+
+When pending entries are detected and `FlushOnStop` is enabled, the **Flush queued entries?** dialog shows the current FIFO queue size and asks whether those entries should be written before the session finishes stopping.
+
+- **Later** completes the stop without draining the queue. The entries remain in the durable spool in FIFO order and can be processed during a later tracking run or with the Spool Replayer.
+- **Flush now** begins an immediate serial write of the queued entries and replaces the choice dialog with the flush-progress view.
+
+Choosing **Later** does not abandon or delete the pending observations. It controls only whether the database work is attempted as part of the current stop operation.
+
+The number shown in the choice dialog is a snapshot taken when **Stop Session** is selected. The total shown by the progress view is established when draining actually begins, after the tracker and writer have entered their stop sequence, so the two totals can differ if final persistence requests enter the spool during that transition.
+
+#### Monitoring or Cancelling the Flush
+
+![FIFO queue flush progress](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0450-live-tracker-fifo-flush.png)
+
+The **Flushing queued entries** dialog remains open while the FIFO is drained. Its progress bar and status text show:
+
+- The total number of entries present when flushing began
+- How many entries have been written
+- How many remain in the spool
+
+Entries are attempted one at a time in their original queue order. The session completes normally when the queue has been drained.
+
+Select **Cancel flush** to request cancellation of the remaining work. The button changes to **Cancelling…** while the current operation reaches a safe stopping point. Entries already processed remain processed; entries not yet processed stay in the durable spool and the UI reports that they are available for later replay. Cancelling the flush does not cancel or delete the completed observation session.
+
 Whenever entries remain, the UI reports their count and directs the user to the standalone Spool Replayer. Retaining entries does not discard the observation; they remain in FIFO order for a later database attempt.
 
 This workflow is especially relevant when `FlushWhileActive` is disabled, because all aircraft, position, and position-density writes are deliberately accumulated in the spool during tracking. A completed Summary can therefore combine final in-memory operational counters with persisted aggregates that do not yet include the retained queue. Replaying the spool later brings the database up to date.
