@@ -1,140 +1,124 @@
+## Overview
+
+ADS-B BaseStation Reader uses a shared SQLite database for observation history, locally managed aviation reference data, lookup audit information and supporting application data. Entity Framework Core defines the model and applies versioned migrations.
+
+The database location is configured through the `ConnectionStrings:BaseStationReaderDB` connection string. The supplied applications use `aircrafttracker.db` in their working directory by default.
+
 ## Database Schema
 
 ![Database Schema](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/database-schema.png)
 
-## Live Tracking Data
+The current database objects fall into the following groups.
 
-Live tracking data is derived from BaseStation messages received by ADS-B BaseStation Reader and is written to the following tables:
+### Observation and Tracking Data
 
-| Table Name       | Contents                                                                          |
-| ---------------- | --------------------------------------------------------------------------------- |
-| TRACKED_AIRCRAFT | Aircraft 24-bit ICAO address and latest tracking details for an observed aircraft |
-| POSITION         | Timestamped position records, including latitude, longitude and altitude changes  |
+| Object                           | Contents                                                                                                                                                  |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SESSION`                        | One observation session, including its name, start time, profile, receiver endpoint and location, tracking limits, included behaviours and optional notes |
+| `TRACKED_AIRCRAFT`               | The latest values recorded for an aircraft during a particular observation session                                                                        |
+| `POSITION`                       | Timestamped position, altitude and distance observations belonging to a tracked-aircraft record                                                           |
+| `POSITION_DENSITY_SNAPSHOT`      | Metadata and geographic bounds for a position-density snapshot captured during a session                                                                  |
+| `POSITION_DENSITY_SNAPSHOT_CELL` | The populated geographic bins and counts belonging to a density snapshot                                                                                  |
 
-Each aircraft tracked during a session has a record in the `TRACKED_AIRCRAFT` table. The record is created when the aircraft is first seen and updated as further messages are received.
+A session is created when tracking starts. New tracked-aircraft records are associated with that session, and position records are associated with the relevant tracked-aircraft record. This preserves separate observations of the same ICAO address across different sessions.
 
-When position tracking is enabled, new records are written to the `POSITION` table as position or altitude changes are reported, providing a history of the aircraft's movement.
+Position history and position-density snapshots are optional. They are written only when their corresponding tracking settings are enabled. Density snapshot headers and cells are persisted as a single unit and deleting a session also removes its density snapshots and cells.
 
-Recording of position data can be enabled or disabled through the tracking application configuration and command-line options.
+### Reference Data
 
-## Reference and Sighting Data
+| Object         | Contents                                                                            |
+| -------------- | ----------------------------------------------------------------------------------- |
+| `PROVENANCE`   | Source, dataset, version, URL and licence metadata for persistent reference data    |
+| `AIRLINE`      | Airline names and ICAO/IATA codes                                                   |
+| `AIRPORT`      | Airport names, ICAO/IATA codes and coordinates                                      |
+| `MANUFACTURER` | Aircraft manufacturer definitions                                                   |
+| `MODEL`        | Aircraft model names and ICAO/IATA codes, linked to a manufacturer                  |
+| `AIRCRAFT`     | Aircraft addresses, registrations, manufacture details and models                   |
+| `FLIGHT`       | Callsigns and flight codes linked to an airline and origin and destination airports |
 
-The database also contains locally managed reference data and a derived sighting view:
+Each reference-data record is linked to a `PROVENANCE` record. This records where retained data came from; it does not itself grant permission to store or reuse that data.
 
-| Object Name  | Contents                                                                               |
-| ------------ | -------------------------------------------------------------------------------------- |
-| AIRCRAFT     | Aircraft registration and manufacturing details                                        |
-| MODEL        | Aircraft model codes and names                                                         |
-| MANUFACTURER | Aircraft manufacturer details                                                          |
-| FLIGHT       | Flight identifiers, number and route                                                   |
-| AIRLINE      | Airline codes and names                                                                |
-| SIGHTING     | View of tracked observations that match the current aircraft and flight reference data |
+The application resolves aircraft and flight information from this local reference data before attempting a configured transient external lookup.
 
-Reference data in these tables is managed locally and may be populated through the application's supported import mechanisms.
+### Supporting Data and Views
 
-ADS-B BaseStation Reader preferentially uses this locally stored reference data when resolving tracked aircraft and flight details.
+| Object              | Contents                                                                                      |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| `EXCLUDED_ADDRESS`  | Aircraft addresses excluded from derived sightings                                            |
+| `EXCLUDED_CALLSIGN` | Callsigns excluded from derived sightings                                                     |
+| `API_LOG`           | Audit records describing external API requests and the property used for each lookup          |
+| `SIGHTING`          | Read-only view joining tracked observations to matching aircraft and flight reference records |
 
-`SIGHTING` is read-only. It joins each `TRACKED_AIRCRAFT` record to the current `AIRCRAFT` and `FLIGHT` definitions using address and callsign. A sighting therefore changes or disappears when its tracking or reference data changes; it is not a frozen historical copy.
+`SIGHTING` is derived rather than stored. It matches `TRACKED_AIRCRAFT.Address` to `AIRCRAFT.Address` and `TRACKED_AIRCRAFT.Callsign` to `FLIGHT.Callsign`, excluding blank or placeholder addresses and configured exclusions. If duplicate reference records match, the first record by identifier is selected.
 
-External API responses may be used transiently during a lookup where local data is unavailable, but API-returned business data is not written to the reference tables or used to populate a persistent cache.
+Because it is a view, a sighting can change or disappear when tracking records, reference data or exclusions change; it is not a frozen historical copy.
+
+`API_LOG` stores request audit metadata. Business data returned by an API remains transient and is not copied into the reference tables or used to populate a persistent response cache.
 
 > [!IMPORTANT]
-> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data or caches without checking the provider's licence and terms of service to ensure that permanent storage, caching, transformation, or reuse of the returned data is permitted.
+> Do not use data obtained from an external API to populate ADS-B BaseStation Reader's local reference data without checking the provider's licence and terms of service. Permanent storage, caching, transformation, redistribution or reuse may be restricted.
 >
-> The presence of an import, lookup, or storage feature in ADS-B BaseStation Reader does not imply that data from any particular source may legally be retained, transformed, redistributed, or reused. Users are responsible for ensuring that their use of source data complies with the applicable terms.
+> The presence of an import, lookup or storage feature does not imply that data from a particular source may legally be retained. Users are responsible for ensuring that their use of source data complies with the applicable terms.
 
-## Database Management
+## Database Creation and Migration
 
-The application uses Entity Framework Core for database creation and schema management.
+The Terminal tracker, integrated Tracker Hub, Lookup and Data Import Tool, and Spool Replayer apply pending Entity Framework Core migrations when they start. This creates the database when it is absent and upgrades an older schema before the application accesses it.
 
-Both the tracking application and Lookup Tool apply the latest database migrations on startup.
-
-This will:
-
-* Create the database if it does not already exist
-* Apply any outstanding schema changes
+The integrated Tracker Hub also enables SQLite WAL journal mode and configures a five-second busy timeout at startup. WAL permits readers to continue while the application's single writer commits changes.
 
 ## Data Import
 
-The Lookup Tool provides options to import locally managed reference data, including:
+The Lookup and Data Import Tool can import locally managed definitions for:
 
-* Airlines
-* Manufacturers
-* Aircraft models
-* Aircraft
-* Flight number/callsign mappings
+- Airlines
+- Airports
+- Manufacturers
+- Aircraft models
+- Aircraft
+- Flights
 
-Imported data is stored in the local database and is used preferentially when resolving tracked aircraft and flights.
+Imported rows reference an existing provenance source and are stored persistently. Related datasets must be imported in dependency order; see [Command Line Lookup and Data Import Tool](Lookup%20and%20Data%20Import%20Tool.md) for file formats and relationships.
 
-The import mechanisms are deliberately independent of the external API integrations. Data should only be imported from sources whose licence and terms permit local retention and reuse.
+Import is deliberately separate from external API lookup. API responses may be represented as in-memory domain objects for the current operation, but are not automatically written to or used to update the local reference tables.
 
-External API responses are not used automatically to populate or update the local reference tables.
+## Tracking Records and Locking
 
-## Transient API Data
+An ICAO 24-bit address identifies an aircraft, but the same address may be observed repeatedly over time. A `TRACKED_AIRCRAFT` record therefore represents an address within one observation session rather than a permanent aircraft identity.
 
-Where a lookup cannot be satisfied from locally stored reference data, a configured external API may be queried where supported.
+Within a session, persistence looks for the most recent record with the same address:
 
-Business data returned by an API is treated as transient:
+1. If the record is still within the configured lock timeout, subsequent updates continue to use it.
+2. If its last-seen time exceeds the timeout, it is marked `Locked` and is no longer eligible for updates.
+3. A later observation then creates a new tracked-aircraft record.
+4. A new observation session always creates session-specific tracking records, even for addresses seen in an earlier session.
 
-* It may be parsed and represented as in-memory domain objects
-* It may be used during the current lookup operation
-* It is not written to the local reference database
-* It is not used to populate or update persistent caches
-* It is discarded when the operation completes
+The timeout check is performed when persistence next tries to resolve that address; there is no separate database lock-timer process.
 
-This separation keeps persisted reference data distinct from transient third-party API responses and allows the application to respect provider-specific licence and terms-of-service restrictions.
+## Durable Serial Writing
 
-## Record Locking
+[SQLite](https://sqlite.org/index.html) permits multiple readers but only one writer at a time. Tracker events can generate aircraft updates, position observations and density snapshots in rapid succession, so the tracking applications do not write those objects concurrently.
 
-The [ICAO 24-bit address](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes) is used as the identifier for an aircraft when writing tracking updates to the database.
+Persistence uses a durable, file-backed FIFO spool:
 
-Consequently, if an aircraft goes out of range and later comes back into range, the same ICAO address may be observed again even though the later observation may represent a different flight or session.
+1. Supported objects are serialized to the spool in their original order.
+2. The `ContinuousWriter` takes one entry at a time and performs the corresponding database operation.
+3. After a database attempt reaches an outcome, the entry is acknowledged and removed from the spool.
+4. If processing is interrupted before the database attempt completes, the unacknowledged entry remains available for a later run.
 
-Further, from [this article](https://en.wikipedia.org/wiki/Aviation_transponder_interrogation_modes):
+The configured `SpoolFolder` is resolved relative to the SQLite database directory unless it is an absolute path. `FlushWhileActive` controls whether writes are processed during tracking, and `FlushOnStop` controls whether pending entries are drained when tracking stops. The standalone Spool Replayer can process entries left in the spool after an interrupted or deliberately deferred run.
 
-> Mode S equipped aircraft are assigned a unique ICAO 24-bit address or (informally) Mode-S "hex code" upon national registration and this address becomes a part of the aircraft's Certificate of Registration. Normally, the address is never changed, however, the transponders are reprogrammable and, occasionally, are moved from one aircraft to another (presumably for operational or cost purposes), either by maintenance or by changing the appropriate entry in the aircraft's Flight management system.
-
-The record for a given ICAO address should only be updated while it represents the current observation.
-
-Once an aircraft passes out of range, or when a new tracking session is started, a later observation of the same address should result in a new tracking record rather than updating an old one.
-
-This is managed using the `Locked` status:
-
-* When an aircraft moves out of range and is removed from the tracking collection, a lock timer begins
-* If the aircraft is seen again within the timeout period, the existing record remains available for update
-* Once the timeout is reached, the record is locked
-* Any later observation of the same ICAO address results in a new tracking record
-* When the `ContinuousWriter` starts, it queues updates to mark any previously unlocked records as locked before accepting new tracking updates
-
-Records marked as `Locked` are not considered candidates for further tracking updates.
-
-## Serial Writing
-
-[SQLite](https://sqlite.org/index.html) is used as the database management system.
-
-SQLite supports multiple concurrent readers but only a single writer at a time.
-
-The `AircraftTracker` can generate multiple persistence requests in rapid succession through its event notifications. Writing directly from those event handlers could result in concurrent write attempts and `database is locked` errors.
-
-ADS-B BaseStation Reader therefore uses asynchronous serial writing:
-
-1. Database actions are placed into a FIFO queue
-2. The `ContinuousWriter` processes queued actions
-3. Actions are executed one at a time
-4. Write ordering is preserved
-
-This architecture avoids concurrent-writer conflicts and separates database persistence from the components that generate tracking events.
+This design preserves write ordering, prevents competing application writer tasks, and allows queued work to survive process interruption. A database operation that completes with an error is logged and its spool entry is discarded so that it cannot block later entries indefinitely.
 
 ## Querying the Database
 
-When querying the database while the tracking application is running, WAL journal mode should be used to reduce conflicts between readers and the application's writer.
+The integrated UI provides bounded, read-only browsing of sessions, tracking records and positions. External SQLite tools can also inspect the database; use read-only connections where possible and avoid manual writes while an application is tracking.
 
-The following example enables WAL mode and lists locally stored aircraft reference records matching a specified ICAO 24-bit address:
+For example:
 
 ```sql
-PRAGMA journal_mode=WAL;
-
 SELECT *
 FROM AIRCRAFT
 WHERE Address = '3949F8';
 ```
+
+If another client manages journal settings, WAL should be selected for the database rather than repeatedly changed during active tracking. Back up the database and its `-wal` and `-shm` files together when WAL contains uncheckpointed changes.
