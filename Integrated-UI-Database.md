@@ -1,6 +1,6 @@
 ![Database Sessions](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1000-database-session.png)
 
-The **Database** area provides access to persisted observation sessions and aircraft tracking records. It opens on **Sessions** and also contains **Tracking Records** and **Session Editor**.
+The **Database** area provides access to persisted observation sessions, aircraft tracking records, and tracking exclusions. It opens on **Sessions** and also contains **Tracking Records**, **Session Editor**, **Excluded Addresses**, and **Excluded Callsigns**.
 
 These views represent observations written to the Tracker Hub SQLite database and remain separate from the current in-memory aircraft collection. Historical sessions can be edited or deleted only while no observation session is active.
 
@@ -175,3 +175,34 @@ Mapbox imagery can provide geographic context beneath flight-path visualisations
 ```
 
 If no access token is configured, or remote imagery cannot be retrieved, flight-path analysis remains usable without it.
+
+
+### Excluded Addresses
+
+![Database Excluded Addresses](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1325-database-excluded-addresses.png)
+
+The **Excluded Addresses** tab manages ICAO aircraft addresses that should be ignored by tracking. Enter a full or partial address and select **Search addresses** to filter the list. Searches are normalised to uppercase, and **Clear filter** restores the complete list.
+
+To add an exclusion, select **Add**. The dialog accepts a six-character hexadecimal ICAO address:
+
+![Add Excluded Address](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1335-add-excluded-address.png)
+
+Select **Save** to persist the exclusion or **Cancel** to close the dialog without making a change. Addresses are trimmed and normalised to uppercase before saving. Adding an address that is already present does not create a duplicate.
+
+Each result row has a trash action. Select it and confirm the removal to allow that address to be tracked in a subsequent observation session. Cancelling the confirmation leaves the exclusion unchanged.
+
+### Excluded Callsigns
+
+![Database Excluded Callsigns](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1350-database-excluded-callsigns.png)
+
+The **Excluded Callsigns** tab manages flight callsigns that should be ignored by tracking. Enter a full or partial callsign and select **Search callsigns** to filter the list. Searches are normalised to uppercase, and **Clear filter** restores the complete list.
+
+To add an exclusion, select **Add** and enter the callsign:
+
+![Add Excluded Callsign](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1360-add-excluded-address.png)
+
+Select **Save** to persist the exclusion or **Cancel** to close the dialog without making a change. Callsigns are trimmed and normalised to uppercase before saving. Adding a callsign that is already present does not create a duplicate.
+
+Each result row has a trash action. Select it and confirm the removal to allow that callsign to be tracked in a subsequent observation session. Cancelling the confirmation leaves the exclusion unchanged.
+
+The tracker loads both exclusion lists when a tracking session starts. Additions and removals made during an active session therefore take effect when the next session starts. Removing an exclusion changes future tracking behaviour only; it does not delete existing sessions or historical aircraft records.
