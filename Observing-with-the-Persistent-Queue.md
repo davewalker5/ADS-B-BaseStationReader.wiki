@@ -1,5 +1,3 @@
-# Observing with the Persistent Queue
-
 ADS-B BaseStation Reader uses a durable, file-backed queue to separate aircraft observation from database writing. This allows an observation to be captured safely even when SQLite cannot process persistence requests as quickly as they are generated.
 
 For a long or busy observation, it is useful to treat capture and persistence as two separate activities:
