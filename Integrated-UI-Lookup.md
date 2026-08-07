@@ -1,13 +1,14 @@
 ![Aircraft and Flight Lookup](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0500-aircraft-lookup.png)
 
-The **Lookup** area groups four related contextual aviation tools:
+The **Lookup** area groups five related contextual aviation tools:
 
 - **Aircraft and Flights**
 - **Schedule**
 - **Route**
 - **Weather**
+- **Log**
 
-Existing direct addresses for Schedule, Route, and Weather remain supported, while links within the UI use the tabbed Lookup addresses.
+Existing direct addresses for Schedule, Route, and Weather remain supported, while links within the UI use the tabbed Lookup addresses. The API log is available from the **Log** tab.
 
 ### Aircraft and Flights
 
@@ -111,3 +112,22 @@ Only services with the appropriate endpoint are available for the selected repor
 When Weather is opened from a Schedule row, the linked IATA code is resolved through local reference data. The tab selects METAR, chooses an available service, and retrieves the current report. An explanatory error is displayed if the airport cannot be resolved, has no valid ICAO code, or no METAR service is configured.
 
 Weather data is transient and is not persisted. Successful responses are cached in Tracker Hub process memory for five minutes.
+
+### Log
+
+![API Log](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0950-api-log.png)
+
+The **Log** tab displays a persistent record of requests made to external aviation data services. It records request metadata separately from the transient business data returned by those services.
+
+Log entries can be filtered by:
+
+- Service, such as AeroDataBox or CheckWXApi
+- Endpoint type, such as Aircraft, Flights, Schedules, METAR, or TAF
+- From date
+- To date
+
+Both date filters include the whole selected day. Select **Search log** to apply the filters or **Clear filters** to return to all entries.
+
+Matching entries are shown newest first and include the request timestamp, service, endpoint, lookup property, property value, and URL. The table is paginated. Use **Previous** and **Next** to move between pages and **Rows per page** to select 10, 25, 50, or 100 entries.
+
+Select **Clear log** to permanently delete the complete API log. A confirmation dialog is displayed before deletion. Clearing applies to all log entries, including entries outside the current filters, and cannot be undone.
