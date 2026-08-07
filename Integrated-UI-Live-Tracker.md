@@ -19,6 +19,9 @@ Each session stores a historical snapshot of the effective tracking configuratio
 
 The Tracker connection indicator remains visible throughout the workflow. Once a session has started, the applicable operational tabs use a consistent status banner. During tracking it provides **Stop Session**; completed result tabs provide **New Session**. Session, Tracking, Radar, and Position Density also show cards for currently tracked aircraft, aircraft with positions, the active profile file, and the most recent update.
 
+>[!IMPORTANT]
+> For advice on recommended application settings to use while observing, please see the [Observing with the Persistent Queue](https://github.com/davewalker5/ADS-B-BaseStationReader/wiki/Observing-with-the-Persistent-Queue) section.
+
 ### Session
 
 ![Live Tracker — Session](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0100-live-tracker-session.png)
