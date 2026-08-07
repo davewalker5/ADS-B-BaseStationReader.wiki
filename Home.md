@@ -140,6 +140,9 @@ The Live Tracker brings the active observation workflow together in five tabs:
 
 Each session records its name and notes, the receiver host and port, a snapshot of the effective tracking profile, and the aircraft records created during that run. Receiver details initially default to the values configured in `appsettings` and then retain the last-used values until Tracker Hub is restarted. Observing parameters become fixed when tracking starts; after the session has stopped, its name and notes can be updated through the Database Session Editor. When tracking stops, outstanding observations may be flushed immediately or retained in the durable spool for later replay before the completed summary is displayed.
 
+>[!IMPORTANT]
+> For advice on recommended application settings to use while observing, please see the [Observing with the Persistent Queue](https://github.com/davewalker5/ADS-B-BaseStationReader/wiki/Observing-with-the-Persistent-Queue) section.
+
 ### Observation and Investigation
 
 The primary observation tools used while tracking aircraft:
