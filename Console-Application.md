@@ -101,6 +101,8 @@ Setting `FlushWhileActive` to `false` allows the terminal to capture traffic whi
 
 The time required to flush at shutdown depends on the number of pending writes and the host hardware. The application reports the pending count before processing the queue.
 
+>[!IMPORTANT]
+> For advice on recommended application settings to use while observing, please see the [Observing with the Persistent Queue](https://github.com/davewalker5/ADS-B-BaseStationReader/wiki/Observing-with-the-Persistent-Queue) section.
 
 ## Timeouts, Restart and Exit
 
