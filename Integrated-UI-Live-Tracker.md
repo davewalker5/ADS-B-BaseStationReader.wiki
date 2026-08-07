@@ -69,6 +69,9 @@ While a session is running, the Session tab shows the shared session-status bann
 
 ### Stopping and Pending Writes
 
+>[!IMPORTANT]
+> For advice on recommended application settings to use while observing, please see the [Observing with the Persistent Queue](https://github.com/davewalker5/ADS-B-BaseStationReader/wiki/Observing-with-the-Persistent-Queue) section.
+
 When database writing is enabled, persistence requests first enter a durable, file-backed FIFO spool. What happens when **Stop Session** is selected depends on the queue and persistence settings:
 
 - If the queue is empty, the session stops immediately.
