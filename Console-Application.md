@@ -65,7 +65,7 @@ The row colour communicates the age of the latest aircraft message:
 | Yellow     | Inactive | The aircraft has not been updated within the recent threshold                        |
 | Red        | Stale    | The aircraft has not been updated within the stale threshold and is awaiting removal |
 
-The `TimeToRecent`, `TimeToStale` and `TimeToRemoval` settings control these transitions. Removed aircraft disappear from the table. Persisted aircraft records are locked against later updates after the separately configured `TimeToLock` interval.
+The `TimeToRecent`, `TimeToStale` and `TimeToRemoval` settings control these transitions. Removed aircraft disappear from the table. Persisted aircraft records remain reusable until the gap between observation timestamps reaches the separately configured `TimeToLock` interval.
 
 
 ## Tracking Scope
