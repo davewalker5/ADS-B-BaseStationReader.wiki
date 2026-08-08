@@ -71,13 +71,10 @@ The supplied configuration is:
 | `ApplicationSettings` | `MinimumLogLevel`     | `Info`                           | Minimum log severity: `Debug`, `Info`, `Warning` or `Error`                                                 |
 | `ApplicationSettings` | `VerboseLogging`      | `false`                          | Enables additional diagnostic logging                                                                       |
 | `ApplicationSettings` | `SpoolFolder`         | `spool`                          | Directory containing the durable FIFO                                                                       |
-| `ApplicationSettings` | `TimeToLock`          | `900000`                         | Age after which an existing tracked-aircraft record is locked when its address is resolved, in milliseconds |
+| `ApplicationSettings` | `TimeToLock`          | `900000`                         | Observation gap that locks the previous tracked-aircraft lifetime and starts a new one, in milliseconds      |
 | `ConnectionStrings`   | `BaseStationReaderDB` | `Data Source=aircrafttracker.db` | SQLite database that receives the replayed records                                                          |
 
-`TimeToLock` should normally match the tracking application's setting so replay uses the same tracked-aircraft lifecycle rules as live persistence.
-
-> [!IMPORTANT]
-> The current lock check compares a queued aircraft's persisted `LastSeen` value with the wall-clock time at which replay occurs. If a backlog is already older than `TimeToLock`, an aircraft record can be locked before its later queued updates and positions are processed. Replay deferred for longer than the normal lock interval should therefore use a carefully chosen `TimeToLock` that exceeds the age of the backlog, or be performed promptly. Review the resulting records and replay log after processing an old queue.
+`TimeToLock` should normally match the tracking application's setting so replay uses the same tracked-aircraft lifecycle rules as live persistence. The boundary is calculated between observation timestamps, so the age of the backlog when it is replayed does not change tracking-record continuity.
 
 ### Resolving the Database and Spool
 
