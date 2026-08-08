@@ -18,6 +18,8 @@ Use `FlushWhileActive = true` for both applications so that the database writer 
 
 The writer may keep pace with the observation or a backlog may still develop during a busy session. A non-empty queue is therefore not necessarily an error and does not indicate that observation data has been lost.
 
+Tracked-aircraft lifetime boundaries are calculated from the timestamps carried by consecutive observations. Delaying a flush or replaying an older queue therefore does not create additional aircraft lifetimes merely because persistence occurs later.
+
 ## Why Use Deferred Persistence?
 
 During a long airport observation:
