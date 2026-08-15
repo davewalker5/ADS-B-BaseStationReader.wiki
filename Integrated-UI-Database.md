@@ -128,12 +128,23 @@ It may include:
 - Locally resolved aircraft, manufacturer, and model information
 - Locally resolved flight, airline, embarkation, and destination information
 - First and final stored positions
+- Notes associated with the aircraft's ICAO address
 
 Aircraft and flight identification are independent. A historical observation remains useful even when some enrichment data is unavailable.
 
 First and final stored positions are the boundaries of the persisted position history; they do not imply that the aircraft was physically first or last present at those exact locations.
 
 Where sufficient position history exists, the record links to **Flight Profile** and **Flight Path**.
+
+#### Aircraft Notes
+
+The **Aircraft notes** panel records information about the aircraft identified by the historical record's 24-bit ICAO address. Because notes are associated with the address rather than an individual tracking-record identifier, the same notes appear whenever that aircraft is viewed across different records and observation sessions.
+
+Each row shows the date and local time at which the note was added and a preview of its text. Notes of up to 120 characters are shown in full; longer notes show the first 120 characters followed by an ellipsis. Select the preview to open the complete note.
+
+![Aircraft Note](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1220-aircraft-note.png)
+
+When no tracking session is active, select **Add** to enter a new note. The current date and time are recorded automatically when the note is saved. To remove a note, select its trash icon and confirm the deletion. Adding and deleting notes are unavailable while a tracking session is in progress; existing notes remain available to read.
 
 #### Flight Profile
 
