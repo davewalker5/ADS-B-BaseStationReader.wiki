@@ -19,6 +19,8 @@ Each session stores a historical snapshot of the effective tracking configuratio
 
 The Tracker connection indicator remains visible throughout the workflow. Once a session has started, the applicable operational tabs use a consistent status banner. During tracking it provides **Stop Session**; completed result tabs provide **New Session**. Session, Tracking, Radar, and Position Density also show cards for currently tracked aircraft, aircraft with positions, the active profile file, and the most recent update.
 
+Feed liveness is measured from every non-empty raw BaseStation message, independently of aircraft filtering and the UI notification interval. When `ApplicationTimeout` expires, the log records the last raw-message time, elapsed period and configured timeout. Connection attempts, successful opens, end-of-stream, read timeouts and timeout-driven reconnect requests are also logged.
+
 ### Session
 
 ![Live Tracker — Session](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0100-live-tracker-session.png)
@@ -31,6 +33,7 @@ The tab provides:
 - Tracking-profile selection
 - Receiver host and port
 - A preview of the effective profile that will be recorded
+- Equipment used for the observation
 - Optional session notes
 - The **Start Session** action
 
@@ -51,16 +54,28 @@ The receiver host and port initially default to the BaseStation message-source v
 
 The session name is required and can contain up to 100 characters. It provides a short identity for the run in the Database session views. Session notes are optional, can contain up to 4,000 characters, and can record context such as the purpose of the observation, weather conditions, or other relevant details.
 
+#### Session Equipment
+
+The **Equipment** table records the receiver hardware and other equipment used for the observation. Its rows show the equipment type and equipment name. Select **Add** to open the equipment picker:
+
+![Add Session Equipment](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/0120-live-tracker-equipment.png)
+
+Choose an equipment type to list registered equipment of that type that has not already been selected. Select an equipment row to add it to the session and close the dialog. Use the trash action in the Equipment table to remove an item before the session starts.
+
+Equipment types and equipment records are maintained under **Database > Equipment Type** and **Database > Equipment**. If the required item is not available in the picker, add it to the equipment register before preparing the session.
+
+Selected equipment is associated with the persisted observation session when tracking starts. Equipment cannot be changed from Live Tracker after the session has started, but its associations can be updated later through **Database > Session Editor** while no observation session is active.
+
 Select **Start Session** to:
 
 1. Resolve the effective tracking profile.
 2. Connect to the configured receiver host and port.
 3. Create and persist a new observation session.
-4. Store the session name, receiver details, effective profile snapshot, and optional notes.
+4. Store the session name, receiver details, effective profile snapshot, selected equipment, and optional notes.
 5. Begin aircraft tracking.
 6. Open the **Tracking** tab.
 
-Once started, the session name, profile, receiver endpoint, and notes remain read-only for the lifetime of the active session. This preserves an immutable account of the conditions under which its aircraft were observed. The name and notes can be edited later through the Database Session Editor after tracking has stopped.
+Once started, the session name, profile, receiver endpoint, equipment, and notes remain read-only for the lifetime of the active session. This preserves a stable account of the conditions under which its aircraft were observed. The name, equipment associations, and notes can be edited later through the Database Session Editor after tracking has stopped. The recorded tracking profile and receiver endpoint remain fixed.
 
 While a session is running, the Session tab shows the shared session-status banner and **Stop Session** action. It also shows the common aircraft, positioned-aircraft, profile, and latest-update cards. After stopping, the banner identifies the session as complete and the final card values remain available until a new session is prepared.
 
@@ -88,6 +103,8 @@ When pending entries are detected and `FlushOnStop` is enabled, the **Flush queu
 - **Flush now** begins an immediate serial write of the queued entries and replaces the choice dialog with the flush-progress view.
 
 Choosing **Later** does not abandon or delete the pending observations. It controls only whether the database work is attempted as part of the current stop operation.
+
+Choosing **Later** also closes the writer intake and cancels its active database operation before the remaining session components are awaited. The wait is bounded by `StopTimeout` (10 seconds by default). If a component does not release its resources within that period, the page reports a timeout instead of remaining indefinitely at **Stopping…**; cancellation remains active and the Spool Replayer must not be started until Tracker Hub has released the spool.
 
 The number shown in the choice dialog is a snapshot taken when **Stop Session** is selected. The total shown by the progress view is established when draining actually begins, after the tracker and writer have entered their stop sequence, so the two totals can differ if final persistence requests enter the spool during that transition.
 
