@@ -1,6 +1,6 @@
 ![Database Sessions](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1000-database-session.png)
 
-The **Database** area provides access to persisted observation sessions, aircraft tracking records, and tracking exclusions. It opens on **Sessions** and also contains **Tracking Records**, **Session Editor**, **Excluded Addresses**, and **Excluded Callsigns**.
+The **Database** area provides access to persisted observation sessions, aircraft tracking records, tracking exclusions, and the equipment register. It opens on **Sessions** and also contains **Tracking Records**, **Session Editor**, **Excluded Addresses**, **Excluded Callsigns**, **Equipment Type**, and **Equipment**.
 
 These views represent observations written to the Tracker Hub SQLite database and remain separate from the current in-memory aircraft collection. Historical sessions can be edited or deleted only while no observation session is active.
 
@@ -26,8 +26,9 @@ Results show the persisted session data other than internal identifiers:
 - Maximum distance
 - Included behaviours
 - Session notes
+- Whether equipment is associated with the session
 
-The notebook action opens notes in a modal. The chart action opens the same persisted analysis used by Live Tracker Summary: session context, observation totals, identification coverage, and session highlights.
+The notebook action opens notes in a modal. The equipment action appears between Notes and Analysis. It is greyed out when the session has no associated equipment; otherwise, select it to open a dialog listing the equipment type and name for every associated item. The chart action opens the same persisted analysis used by Live Tracker Summary: session context, observation totals, identification coverage, and session highlights.
 
 When no session is active, the **Edit** action appears immediately after the analysis action. Select it to open **Database > Session Editor** with that session loaded.
 
@@ -41,7 +42,7 @@ Select **Records** to open Tracking Records filtered to that session. This also 
 
 ![Database Session Editor](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1150-database-session-editor.png)
 
-The **Session Editor** tab updates the notes stored with a completed observation session. It is laid out like **Live Tracker > Session**, showing the recorded receiver and tracking-profile context alongside the editable notes.
+The **Session Editor** tab updates the name, equipment associations, and notes stored with a completed observation session. It is laid out like **Live Tracker > Session**, showing the recorded receiver and tracking-profile context alongside the editable values.
 
 The editor displays:
 
@@ -49,23 +50,27 @@ The editor displays:
 - Receiver host and port
 - The recorded tracking-profile snapshot, including receiver position, tracking limits, and included behaviours
 - Session start time
+- Editable session name
+- Editable session equipment
 - Editable session notes
 - The **Save session** action
 - The **Delete session** action
 
-Only the notes can be changed. The receiver host and port, tracking profile, profile snapshot, and other recorded parameters are fixed because they relate to the tracking profile and receiver connection used in the session.
+The session name, equipment associations, and notes can be changed. The receiver host and port, tracking profile, profile snapshot, and other recorded parameters remain fixed because they describe the tracking configuration and receiver connection used during the observation.
+
+The Equipment table shows each associated equipment type and equipment name. Select **Add** to choose an equipment type and then select an unassociated equipment item from the dialog. The association is saved immediately. Use a row's trash action to remove an association immediately. Equipment choices are drawn from the records maintained under **Equipment Type** and **Equipment**.
 
 To edit a session:
 
 1. Make sure that no observation session is active.
 2. Open **Database > Sessions** and find the required session.
 3. Select its **Edit** action.
-4. Update the notes in **Session Editor**.
-5. Select **Save session** to persist the changes.
+4. Update the session name or notes and select **Save session** to persist those fields.
+5. Add or remove equipment as required; equipment association changes are persisted as they are made.
 
 To delete the loaded session, select **Delete session** and review the confirmation dialog. Confirming deletes the session, its tracked-aircraft records, and all positions stored for those records. Cancelling closes the dialog without changing the database.
 
-The **Session Editor** tab and the per-session Edit and Delete actions are unavailable while any observation session is active. This prevents historical sessions from being changed or removed during live tracking.
+The **Session Editor** tab and the per-session Edit and Delete actions are unavailable while any observation session is active. This prevents historical session names, notes, and equipment associations from being changed or removed during live tracking.
 
 ### Tracking Records
 
@@ -206,3 +211,23 @@ Select **Save** to persist the exclusion or **Cancel** to close the dialog witho
 Each result row has a trash action. Select it and confirm the removal to allow that callsign to be tracked in a subsequent observation session. Cancelling the confirmation leaves the exclusion unchanged.
 
 The tracker loads both exclusion lists when a tracking session starts. Additions and removals made during an active session therefore take effect when the next session starts. Removing an exclusion changes future tracking behaviour only; it does not delete existing sessions or historical aircraft records.
+
+### Equipment Type
+
+![Database Equipment Types](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1365-database-equipment-types.png)
+
+The **Equipment Type** tab maintains the categories used to organise equipment, such as Antenna, Computer, or SDR Dongle.
+
+Search by a full or partial name, or leave the filter empty to list all types. Select **Add** to open an empty editor, enter a name, and select **Save**. The pencil action loads an existing type into the editor; update its name and save the change. **Cancel** clears the editor without saving.
+
+Equipment type names must be unique. The trash action deletes an unused type. A type cannot be deleted while equipment records refer to it; edit or delete those equipment records first.
+
+### Equipment
+
+![Database Equipment](https://github.com/davewalker5/ADS-B-BaseStationReader/blob/main/Diagrams/1370-database-equipment.png)
+
+The **Equipment** tab maintains the individual items that can be associated with observation sessions.
+
+Search by a full or partial equipment name and optionally restrict results to one equipment type. Select **Add**, enter the equipment name, choose its type, and save the record. The pencil action loads an existing item so that its name or type can be changed. **Cancel** clears the editor without saving.
+
+Equipment names must be unique. The trash action deletes an equipment record only when it is not associated with any observation session. Historical associations must be removed through **Session Editor** before the equipment record can be deleted.
